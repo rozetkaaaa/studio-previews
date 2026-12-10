@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html data-build="v7-1796891224" lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Шоурил и монтаж Reels — V7</title>
+  <meta name="description" content="Примеры вертикального монтажа Reels 9:16: реальные спикеры, вырезанные паузы, нишевый визуал и чистый звук." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#060608" />
+  <link rel="canonical" href="https://rozetkaaaa.github.io/studio-previews/showreel/" />
+  <meta property="og:type" content="video.other" />
+  <meta property="og:title" content="Шоурил и монтаж Reels — 9:16" />
+  <meta property="og:description" content="Пять примеров вертикального монтажа 9:16: шоурил и четыре нишевых ролика с реальными спикерами." />
+  <meta property="og:url" content="https://rozetkaaaa.github.io/studio-previews/showreel/" />
+  <meta property="og:image" content="https://rozetkaaaa.github.io/studio-previews/showreel/sample_frame.png" />
+  <meta property="og:video" content="https://rozetkaaaa.github.io/studio-previews/showreel/showreel_commercial_1080x1920.mp4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Вертикальный шоурил и монтаж Reels 9:16",
+    "url": "https://rozetkaaaa.github.io/studio-previews/showreel/",
+    "description": "Примеры коммерческого монтажа вертикальных роликов 9:16 с реальными спикерами для косметики, стройки, tech-стартапов и лайфстайла."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #060608;
+      --ink: #f5f5f7;
+      --ink-soft: rgba(245, 245, 247, 0.72);
+      --muted: rgba(245, 245, 247, 0.48);
+      --hairline: rgba(255, 255, 255, 0.08);
+      --hairline-strong: rgba(255, 255, 255, 0.16);
+      --glass: rgba(255, 255, 255, 0.045);
+      --glass-hover: rgba(255, 255, 255, 0.085);
+      --accent: #f3efe8;
+      --glow-rgb: 243, 239, 232;
+      --glow-secondary-rgb: 196, 188, 174;
+      --radius-stage: 22px;
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: var(--bg);
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      max-width: 100%;
+      overflow-x: clip;
+      display: flex;
+      flex-direction: column;
+      isolation: isolate;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Ambient Cinema Studio Backdrop */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      will-change: background, transform, opacity;
+      transition: background 0.75s var(--ease-cinema), opacity 0.75s var(--ease-cinema);
+    }
+
+    .ambient-orb--primary {
+      width: min(780px, 88vw);
+      height: min(780px, 88vw);
+      left: 24%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(var(--glow-rgb), 0.24) 0%, rgba(var(--glow-rgb), 0.07) 46%, transparent 72%);
+    }
+
+    .ambient-orb--secondary {
+      width: min(640px, 78vw);
+      height: min(640px, 78vw);
+      right: -8%;
+      top: -12%;
+      background: radial-gradient(circle, rgba(var(--glow-secondary-rgb), 0.14) 0%, transparent 70%);
+    }
+
+    .grain-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.026;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* Slim Top Navigation Bar (56px) */
+    .topbar {
+      height: 56px;
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      padding: 8px 0;
+      transition: color 0.2s ease, transform 0.2s var(--ease-cinema);
+    }
+
+    .back-link:hover {
+      color: var(--ink);
+    }
+
+    .back-link:hover .back-arrow {
+      transform: translateX(-3px);
+    }
+
+    .back-arrow {
+      display: inline-flex;
+      transition: transform 0.22s var(--ease-cinema);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--hairline);
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--ink);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: rgba(255, 255, 255, 0.11);
+      color: var(--ink);
+    }
+
+    /* Main Asymmetric Cinema Stage */
+    .stage-shell {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: clamp(20px, 3.5vh, 42px) clamp(20px, 4vw, 48px) clamp(28px, 4vh, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cinema-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: auto minmax(0, 512px);
+      align-items: center;
+      justify-content: center;
+      gap: clamp(36px, 6vw, 88px);
+    }
+
+    /* Left Column: Near-Bezel-Less 9:16 Cinema Player */
+    .player-column {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cinema-frame {
+      position: relative;
+      height: min(78vh, 710px);
+      aspect-ratio: 9 / 16;
+      max-width: min(400px, 100%);
+      border-radius: var(--radius-stage);
+      overflow: hidden;
+      background: #0b0b0e;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        0 38px 92px -20px rgba(0, 0, 0, 0.92),
+        0 0 96px -28px rgba(var(--glow-rgb), 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: box-shadow 0.75s var(--ease-cinema), border-color 0.5s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cinema-frame:hover {
+      border-color: rgba(var(--glow-rgb), 0.28);
+    }
+
+    .cinema-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #08080a;
+      cursor: pointer;
+    }
+
+    /* Center Glass Play Orb */
+    .play-orb {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(10, 10, 14, 0.46);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.26s var(--ease-cinema), transform 0.28s var(--ease-cinema), background 0.2s ease, border-color 0.2s ease;
+      z-index: 3;
+    }
+
+    .play-orb:hover {
+      transform: scale(1.06);
+      background: rgba(18, 18, 24, 0.62);
+      border-color: rgba(var(--glow-rgb), 0.55);
+    }
+
+    .play-orb svg {
+      width: 22px;
+      height: 22px;
+      margin-left: 3px;
+    }
+
+    .cinema-frame.is-playing .play-orb {
+      opacity: 0;
+      transform: scale(0.88);
+      pointer-events: none;
+    }
+
+    /* Subtle Bottom Cinema Scrubber Overlay */
+    .cinema-controls {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(to top, rgba(6, 6, 8, 0.84) 0%, rgba(6, 6, 8, 0.34) 58%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 4;
+      opacity: 1;
+      transition: opacity 0.32s var(--ease-cinema);
+    }
+
+    .cinema-frame.is-playing:not(:hover):not(:focus-within):not(.controls-visible) .cinema-controls {
+      opacity: 0;
+    }
+
+    .scrubber-hit {
+      position: relative;
+      width: 100%;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .scrubber-track {
+      position: relative;
+      width: 100%;
+      height: 2.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+      transition: height 0.16s ease;
+    }
+
+    .scrubber-hit:hover .scrubber-track {
+      height: 4px;
+    }
+
+    .scrubber-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: background 0.5s ease;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .controls-left,
+    .controls-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-ctrl {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.86);
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .icon-ctrl:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .icon-ctrl svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .timecode {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Right Column: Floating Editorial Column (Zero SaaS Card Boxes) */
+    .editorial-column {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    .copy-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: opacity 0.2s ease, transform 0.24s var(--ease-cinema);
+    }
+
+    .copy-block.is-switching {
+      opacity: 0.25;
+      transform: translateY(4px);
+    }
+
+    .reel-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    .reel-index-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(var(--glow-rgb), 0.85);
+      transition: background 0.55s ease, box-shadow 0.55s ease;
+    }
+
+    .reel-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.1vw, 2.7rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.032em;
+      color: var(--ink);
+    }
+
+    .reel-caption {
+      font-size: clamp(0.98rem, 1.15vw, 1.04rem);
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: -0.008em;
+      color: var(--ink-soft);
+      max-width: 48ch;
+      text-wrap: balance;
+    }
+
+    /* Compact Single-Row Before -> After Real Edit Strip */
+    .edit-strip {
+      width: 100%;
+      padding: 13px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 9px;
+      font-size: 0.815rem;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-soft);
+      transition: opacity 0.2s ease;
+    }
+
+    .edit-strip.is-switching {
+      opacity: 0.3;
+    }
+
+    .edit-strip strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .strip-sep {
+      color: rgba(255, 255, 255, 0.22);
+      user-select: none;
+    }
+
+    .strip-arrow {
+      color: var(--accent);
+      margin: 0 5px;
+      transition: color 0.5s ease;
+    }
+
+    /* 5 Tactile Minimalist Niche Selector Pills */
+    .niche-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .niche-pill {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition:
+        background 0.24s var(--ease-cinema),
+        border-color 0.24s var(--ease-cinema),
+        color 0.2s ease,
+        transform 0.2s var(--ease-cinema);
+    }
+
+    .niche-pill:hover {
+      background: rgba(255, 255, 255, 0.065);
+      border-color: var(--hairline-strong);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .niche-pill[aria-selected="true"] {
+      background: rgba(var(--pill-rgb), 0.14);
+      border-color: rgba(var(--pill-rgb), 0.52);
+      color: #ffffff;
+      box-shadow: 0 0 24px -8px rgba(var(--pill-rgb), 0.45);
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pill-color);
+      opacity: 0.78;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .niche-pill[aria-selected="true"] .pill-dot {
+      opacity: 1;
+      transform: scale(1.12);
+      box-shadow: 0 0 10px var(--pill-color);
+    }
+
+    /* Clean Primary Action Row */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding-top: 4px;
+    }
+
+    .cta-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      height: 46px;
+      padding: 0 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.89rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s var(--ease-cinema), background 0.2s ease, border-color 0.2s ease, box-shadow 0.24s ease;
+    }
+
+    .cta-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .cta-tg {
+      background: #f5f5f7;
+      color: #060608;
+      border: 1px solid #f5f5f7;
+      box-shadow: 0 10px 28px -10px rgba(255, 255, 255, 0.28);
+    }
+
+    .cta-tg:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px -10px rgba(var(--glow-rgb), 0.36);
+    }
+
+    .cta-wa {
+      background: var(--glass);
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+    }
+
+    .cta-wa:hover {
+      background: var(--glass-hover);
+      border-color: rgba(52, 211, 153, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .cta-wa svg {
+      color: #4ade80;
+    }
+
+    .download-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 46px;
+      padding: 0 13px;
+      border-radius: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      margin-left: auto;
+    }
+
+    .download-link:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--hairline);
+    }
+
+    .download-link svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Accessible Focus States */
+    :is(a, button):focus-visible {
+      outline: 2px solid rgba(var(--glow-rgb), 0.72);
+      outline-offset: 2px;
+    }
+
+    /* Subtle Minimalist Contact Fallback Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(4, 4, 6, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease-cinema), visibility 0.24s var(--ease-cinema);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      background: #0e0f13;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.26s var(--ease-cinema);
+    }
+
+    .modal-backdrop.is-open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: transparent;
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .modal-close:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .modal-note {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .modal-preview {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--hairline);
+      color: var(--ink-soft);
+      font-size: 0.87rem;
+      line-height: 1.5;
+      user-select: all;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-actions .cta-btn {
+      flex: 1;
+      height: 42px;
+      font-size: 0.85rem;
+      padding: 0 14px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 14px);
+      z-index: 50;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(22, 23, 29, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.26s var(--ease-cinema);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .cinema-grid {
+        grid-template-columns: auto minmax(0, 400px);
+        gap: 36px;
+      }
+      .cinema-frame {
+        height: min(70vh, 610px);
+      }
+    }
+
+    @media (max-width: 780px) {
+      .ambient-orb--primary {
+        left: 50%;
+        top: 32%;
+      }
+      .stage-shell {
+        align-items: flex-start;
+        padding: 16px 18px 40px;
+      }
+      .cinema-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .player-column {
+        width: 100%;
+      }
+      .cinema-frame {
+        height: min(56vh, 476px);
+        width: auto;
+        max-width: 100%;
+        aspect-ratio: 9 / 16;
+        border-radius: 20px;
+      }
+      .editorial-column {
+        gap: 20px;
+      }
+      .reel-title {
+        font-size: 1.72rem;
+      }
+      .reel-caption {
+        font-size: 0.94rem;
+      }
+      .edit-strip {
+        font-size: 0.8rem;
+        padding: 11px 0;
+      }
+      .niche-pill {
+        height: 36px;
+        padding: 0 13px;
+        font-size: 0.81rem;
+      }
+      .action-row {
+        gap: 8px;
+      }
+      .cta-tg,
+      .cta-wa {
+        flex: 1 1 auto;
+        padding: 0 12px;
+        height: 44px;
+        font-size: 0.83rem;
+        gap: 7px;
+      }
+      .download-link {
+        margin-left: 0;
+        height: 44px;
+        width: 44px;
+        padding: 0;
+        border-color: var(--hairline);
+        flex-shrink: 0;
+      }
+      .download-link span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--primary"></div>
+    <div class="ambient-orb ambient-orb--secondary"></div>
+  </div>
+  <div class="grain-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="back-link" id="back-link" href="../portfolio/">
+      <span class="back-arrow" aria-hidden="true">&larr;</span>
+      <span id="back-label">Портфолио</span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" id="lang-ru" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="stage-shell">
+    <section class="cinema-grid" aria-label="Просмотр роликов 9:16">
+      <!-- Left: Near-bezel-less 9:16 Cinema Video Player -->
+      <div class="player-column">
+        <div class="cinema-frame" id="cinema-frame">
+          <video
+            id="reel-player"
+            class="cinema-video"
+            playsinline
+            preload="metadata"
+            poster="./sample_frame.png"
+            src="./showreel_commercial_1080x1920.mp4"
+            aria-label="Плеер вертикального ролика 9:16"
+          ></video>
+
+          <button type="button" class="play-orb" id="play-orb" aria-label="Воспроизвести видео">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+            </svg>
+          </button>
+
+          <div class="cinema-controls" id="cinema-controls">
+            <div class="scrubber-hit" id="scrubber" role="slider" tabindex="0" aria-label="Позиция видео" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="scrubber-track">
+                <div class="scrubber-fill" id="scrubber-fill"></div>
+              </div>
+            </div>
+            <div class="controls-row">
+              <div class="controls-left">
+                <button type="button" class="icon-ctrl" id="ctrl-play" aria-label="Пауза или воспроизведение">
+                  <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
+                  </svg>
+                  <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none;">
+                    <rect x="6" y="5" width="4" height="14" rx="1" />
+                    <rect x="14" y="5" width="4" height="14" rx="1" />
+                  </svg>
+                </button>
+                <span class="timecode" id="timecode">0:00 / 0:00</span>
+              </div>
+              <div class="controls-right">
+                <button type="button" class="icon-ctrl" id="ctrl-mute" aria-label="Звук">
+                  <svg id="icon-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 5L6 9H3v6h3l5 4V5z" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                  <svg id="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+                    <path d="M11 5L6 9H3v6h3l5 4V5z" />
+                    <line x1="22" y1="9" x2="16" y2="15" />
+                    <line x1="16" y1="9" x2="22" y2="15" />
+                  </svg>
+                </button>
+                <button type="button" class="icon-ctrl" id="ctrl-fs" aria-label="На весь экран">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 3 21 3 21 9" />
+                    <polyline points="9 21 3 21 3 15" />
+                    <line x1="21" y1="3" x2="14" y2="10" />
+                    <line x1="3" y1="21" x2="10" y2="14" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Minimalist Editorial Column -->
+      <div class="editorial-column">
+        <div class="copy-block" id="copy-block" aria-live="polite">
+          <div class="reel-index">
+            <span class="reel-index-dot" aria-hidden="true"></span>
+            <span id="reel-counter">01 / 05</span>
+          </div>
+          <h1 class="reel-title" id="reel-title">Главный шоурил</h1>
+          <p class="reel-caption" id="reel-caption">Четыре живых спикера, чистый темп и свой стиль.</p>
+        </div>
+
+        <div class="edit-strip" id="edit-strip" aria-live="polite"></div>
+
+        <div class="niche-pills" id="niche-pills" role="tablist" aria-label="Выбор ролика"></div>
+
+        <div class="action-row">
+          <a class="cta-btn cta-tg" id="btn-tg" href="https://t.me/share/url" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.42 4.31a1.1 1.1 0 0 0-1.15-.17L2.9 11.17a1.05 1.05 0 0 0 .06 1.97l4.38 1.54 1.66 5.23a1.02 1.02 0 0 0 1.71.4l2.43-2.5 4.46 3.27a1.12 1.12 0 0 0 1.75-.67l2.63-14.95a1.1 1.1 0 0 0-.56-1.15zM9.2 14.37l8.58-6.48-6.64 7.75-.34 2.75-1.14-3.63-.46-.39z" />
+            </svg>
+            <span id="tg-label">Написать в Telegram</span>
+          </a>
+
+          <a class="cta-btn cta-wa" id="btn-wa" href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2a9.94 9.94 0 0 0-8.6 14.9L2 22l5.26-1.38A9.95 9.95 0 1 0 12.04 2zm5.8 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.68-.63-2.96-1.28-4.9-4.27-5.05-4.47-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.78-.37h.57c.18 0 .43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.26 1.64 2.04 1.13 1 2.08 1.31 2.38 1.46.3.15.47.12.64-.08.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.57.34.07.13.07.73-.17 1.41z" />
+            </svg>
+            <span id="wa-label">WhatsApp</span>
+          </a>
+
+          <a class="download-link" id="btn-download" href="./showreel_commercial_1080x1920.mp4" download="showreel_commercial_1080x1920.mp4" title="Скачать MP4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span id="dl-label">MP4</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Fallback Modal (only shown when direct TG/WA handle is not configured) -->
+  <div class="modal-backdrop" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="modal-title">Текст сообщения скопирован</h2>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Закрыть">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <p class="modal-note" id="modal-note">Откройте мессенджер и вставьте сообщение в наш диалог, либо выберите чат ниже.</p>
+      <div class="modal-preview" id="modal-preview"></div>
+      <div class="modal-actions">
+        <a class="cta-btn cta-tg" id="modal-open-app" href="#" target="_blank" rel="noopener noreferrer">Открыть</a>
+        <button type="button" class="cta-btn cta-wa" id="modal-copy-btn">Скопировать</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Direct contact config (override anytime via ?tg=handle&wa=77001234567)
+    const DIRECT_CONTACT = {
+      tg: "",
+      wa: ""
+    };
+
+    // Real V7 Reels catalog & verified EDL cut stats (from stock_media_v7/edls/edls_summary.json)
+    const REELS_CATALOG = [
+      {
+        id: "flagship",
+        index: "01 / 05",
+        accent: "#F3EFE8",
+        glowRgb: "243, 239, 232",
+        glowSecondaryRgb: "196, 188, 174",
+        src: "./showreel_commercial_1080x1920.mp4",
+        poster: "./sample_frame.png",
+        downloadName: "showreel_commercial_1080x1920.mp4",
+        stats: {
+          mode: "aggregate",
+          rawSec: 282,
+          finalSec: 20,
+          pausesCut: 18,
+          fillersCut: 1,
+          nicheCount: 4
+        },
+        ru: {
+          pill: "Шоурил",
+          title: "Главный шоурил",
+          caption: "Четыре живых спикера, чистый темп и свой стиль.",
+          styleTag: "4 нишевых стиля",
+          inquiry: "Здравствуйте! Посмотрел примеры монтажа, хочу обсудить ролики для моего проекта."
+        },
+        en: {
+          pill: "Showreel",
+          title: "Flagship Showreel",
+          caption: "Four live speakers, tight pacing, custom visual style.",
+          styleTag: "4 niche styles",
+          inquiry: "Hi! I just watched your Reels showcase and would like to discuss short-form edits for my project."
+        }
+      },
+      {
+        id: "beauty",
+        index: "02 / 05",
+        accent: "#E9B8C2",
+        glowRgb: "233, 184, 194",
+        glowSecondaryRgb: "222, 194, 155",
+        src: "./reel_beauty_cosmetics_v7.mp4",
+        poster: "./frame_beauty.png",
+        downloadName: "reel_beauty_cosmetics_v7.mp4",
+        stats: {
+          mode: "single",
+          rawSec: 75,
+          finalSec: 33,
+          pausesCut: 3,
+          fillersCut: 0,
+          breathingPct: 62.5
+        },
+        ru: {
+          pill: "Косметика",
+          title: "Косметика и уход",
+          caption: "Мягкий свет, чистая речь и 3D\u2011акценты.",
+          styleTag: "Свой стиль и SFX",
+          inquiry: "Здравствуйте! Посмотрел примеры монтажа (косметика и уход), хочу обсудить ролики для своего бренда."
+        },
+        en: {
+          pill: "Beauty",
+          title: "Beauty & Skincare",
+          caption: "Soft luminous grade with frosted 3D glass accents.",
+          styleTag: "Custom style & SFX",
+          inquiry: "Hi! I watched your Beauty & Skincare edit and would like to discuss Reels for my brand."
+        }
+      },
+      {
+        id: "construction",
+        index: "03 / 05",
+        accent: "#E08330",
+        glowRgb: "217, 119, 36",
+        glowSecondaryRgb: "120, 134, 156",
+        src: "./reel_construction_biz_v7.mp4",
+        poster: "./frame_construction.png",
+        downloadName: "reel_construction_biz_v7.mp4",
+        stats: {
+          mode: "single",
+          rawSec: 75,
+          finalSec: 30,
+          pausesCut: 6,
+          fillersCut: 0,
+          breathingPct: 60.5
+        },
+        ru: {
+          pill: "Стройка и бизнес",
+          title: "Стройка и бизнес",
+          caption: "Чёткий ритм, чистая речь без пауз и плотный звук.",
+          styleTag: "Свой стиль и SFX",
+          inquiry: "Здравствуйте! Посмотрел примеры монтажа (стройка и бизнес), хочу обсудить ролики для своей компании."
+        },
+        en: {
+          pill: "Construction",
+          title: "Construction & Business",
+          caption: "Sharp rhythm with dead air cut and grounded sound.",
+          styleTag: "Custom style & SFX",
+          inquiry: "Hi! I watched your Construction & Business edit and would like to discuss Reels for our company."
+        }
+      },
+      {
+        id: "tech",
+        index: "04 / 05",
+        accent: "#38BDF8",
+        glowRgb: "56, 189, 248",
+        glowSecondaryRgb: "125, 211, 252",
+        src: "./reel_tech_founder_v7.mp4",
+        poster: "./frame_tech.png",
+        downloadName: "reel_tech_founder_v7.mp4",
+        stats: {
+          mode: "single",
+          rawSec: 80,
+          finalSec: 27,
+          pausesCut: 5,
+          fillersCut: 1,
+          breathingPct: 59.7
+        },
+        ru: {
+          pill: "Tech и стартап",
+          title: "Tech и стартап",
+          caption: "Динамика для основателей и лёгкая 3D\u2011графика.",
+          styleTag: "Свой стиль и SFX",
+          inquiry: "Здравствуйте! Посмотрел примеры монтажа (tech и стартап), хочу обсудить ролики для нашего продукта."
+        },
+        en: {
+          pill: "Tech",
+          title: "Tech & Startup",
+          caption: "Crisp founder pacing with subtle 3D glass accents.",
+          styleTag: "Custom style & SFX",
+          inquiry: "Hi! I watched your Tech & Startup edit and would like to discuss Reels for our product."
+        }
+      },
+      {
+        id: "lifestyle",
+        index: "05 / 05",
+        accent: "#D97A57",
+        glowRgb: "217, 122, 87",
+        glowSecondaryRgb: "140, 163, 137",
+        src: "./reel_lifestyle_creator_v7.mp4",
+        poster: "./frame_lifestyle.png",
+        downloadName: "reel_lifestyle_creator_v7.mp4",
+        stats: {
+          mode: "single",
+          rawSec: 52,
+          finalSec: 31,
+          pausesCut: 4,
+          fillersCut: 0,
+          breathingPct: 62.6
+        },
+        ru: {
+          pill: "Лайфстайл",
+          title: "Лайфстайл и ритм",
+          caption: "Тёплая плёночная картинка, живой ритм и звук.",
+          styleTag: "Свой стиль и SFX",
+          inquiry: "Здравствуйте! Посмотрел примеры монтажа (лайфстайл), хочу обсудить ролики для своего блога."
+        },
+        en: {
+          pill: "Lifestyle",
+          title: "Lifestyle & Creator",
+          caption: "Warm film color with natural, effortless flow.",
+          styleTag: "Custom style & SFX",
+          inquiry: "Hi! I watched your Lifestyle edit and would like to discuss Reels for my channel."
+        }
+      }
+    ];
+
+    const UI_STRINGS = {
+      ru: {
+        pageTitle: "Шоурил и монтаж Reels — 9:16",
+        back: "Портфолио",
+        tg: "Написать в Telegram",
+        wa: "WhatsApp",
+        dlTitle: "Скачать MP4",
+        rawLabel: "Исходник",
+        finalLabel: "Готовый",
+        aggPrefix: "4 спикера",
+        aggFinal: "шоурил",
+        secUnit: "с",
+        pausesWord: (n) => {
+          const mod10 = n % 10;
+          const mod100 = n % 100;
+          if (mod10 === 1 && mod100 !== 11) return `Вырезана ${n} пауза`;
+          if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `Вырезано ${n} паузы`;
+          return `Вырезано ${n} пауз`;
+        },
+        modalTitle: "Текст сообщения скопирован",
+        modalNoteTg: "Выберите диалог в Telegram ниже или просто вставьте скопированный текст в нашу переписку.",
+        modalNoteWa: "Откройте WhatsApp ниже или вставьте скопированный текст в наш диалог.",
+        openTg: "Открыть Telegram",
+        openWa: "Открыть WhatsApp",
+        copyAgain: "Скопировать",
+        copiedToast: "Сообщение скопировано"
+      },
+      en: {
+        pageTitle: "Reels Showreel & Editing — 9:16",
+        back: "Portfolio",
+        tg: "Message on Telegram",
+        wa: "WhatsApp",
+        dlTitle: "Download MP4",
+        rawLabel: "Raw",
+        finalLabel: "Final",
+        aggPrefix: "4 speakers",
+        aggFinal: "showreel",
+        secUnit: "s",
+        pausesWord: (n) => (n === 1 ? "1 pause cut" : `${n} pauses cut`),
+        modalTitle: "Message copied to clipboard",
+        modalNoteTg: "Pick a chat in Telegram below or paste the message directly into our thread.",
+        modalNoteWa: "Open WhatsApp below or paste the message directly into our chat.",
+        openTg: "Open Telegram",
+        openWa: "Open WhatsApp",
+        copyAgain: "Copy again",
+        copiedToast: "Message copied"
+      }
+    };
+
+    const state = {
+      lang: "ru",
+      activeId: "flagship",
+      contact: { tg: "", wa: "" },
+      hasInteracted: false,
+      controlsTimer: null,
+      toastTimer: null
+    };
+
+    // DOM refs
+    const rootEl = document.documentElement;
+    const frameEl = document.getElementById("cinema-frame");
+    const videoEl = document.getElementById("reel-player");
+    const playOrbEl = document.getElementById("play-orb");
+    const ctrlPlayEl = document.getElementById("ctrl-play");
+    const iconPlayEl = document.getElementById("icon-play");
+    const iconPauseEl = document.getElementById("icon-pause");
+    const ctrlMuteEl = document.getElementById("ctrl-mute");
+    const iconVolEl = document.getElementById("icon-vol");
+    const iconMutedEl = document.getElementById("icon-muted");
+    const ctrlFsEl = document.getElementById("ctrl-fs");
+    const scrubberEl = document.getElementById("scrubber");
+    const scrubberFillEl = document.getElementById("scrubber-fill");
+    const timecodeEl = document.getElementById("timecode");
+    const copyBlockEl = document.getElementById("copy-block");
+    const counterEl = document.getElementById("reel-counter");
+    const titleEl = document.getElementById("reel-title");
+    const captionEl = document.getElementById("reel-caption");
+    const editStripEl = document.getElementById("edit-strip");
+    const pillsEl = document.getElementById("niche-pills");
+    const backLinkEl = document.getElementById("back-link");
+    const backLabelEl = document.getElementById("back-label");
+    const btnTgEl = document.getElementById("btn-tg");
+    const btnWaEl = document.getElementById("btn-wa");
+    const tgLabelEl = document.getElementById("tg-label");
+    const waLabelEl = document.getElementById("wa-label");
+    const btnDownloadEl = document.getElementById("btn-download");
+    const langRuBtn = document.getElementById("lang-ru");
+    const langEnBtn = document.getElementById("lang-en");
+    const modalEl = document.getElementById("contact-modal");
+    const modalTitleEl = document.getElementById("modal-title");
+    const modalNoteEl = document.getElementById("modal-note");
+    const modalPreviewEl = document.getElementById("modal-preview");
+    const modalOpenAppEl = document.getElementById("modal-open-app");
+    const modalCopyBtnEl = document.getElementById("modal-copy-btn");
+    const modalCloseEl = document.getElementById("modal-close");
+    const toastEl = document.getElementById("toast");
+
+    function sanitizeTgHandle(raw) {
+      if (!raw) return "";
+      return String(raw)
+        .trim()
+        .replace(/^https?:\/\/(www\.)?(t\.me|telegram\.me)\//i, "")
+        .replace(/^@+/, "")
+        .split(/[/?#]/)[0]
+        .replace(/[^A-Za-z0-9_]/g, "");
+    }
+
+    function sanitizeWaPhone(raw) {
+      if (!raw) return "";
+      return String(raw).replace(/[^\d]/g, "");
+    }
+
+    function resolveInitialParams() {
+      const params = new URLSearchParams(window.location.search);
+
+      // Language
+      const qLang = (params.get("lang") || "").toLowerCase();
+      if (qLang === "en" || qLang === "ru") {
+        state.lang = qLang;
+      }
+
+      // Initial Reel selection
+      const qReel = (params.get("reel") || window.location.hash.replace(/^#/, "") || "").toLowerCase();
+      if (REELS_CATALOG.some((item) => item.id === qReel)) {
+        state.activeId = qReel;
+      }
+
+      // Direct Contact resolution: URL params > DIRECT_CONTACT > shared localStorage
+      let savedTg = "";
+      let savedWa = "";
+      try {
+        const packed = localStorage.getItem("v7_direct_contact");
+        if (packed) {
+          const obj = JSON.parse(packed);
+          savedTg = obj.tg || obj.telegram || "";
+          savedWa = obj.wa || obj.whatsapp || "";
+        }
+        savedTg = savedTg || localStorage.getItem("studio_direct_tg") || localStorage.getItem("direct_contact_tg") || "";
+        savedWa = savedWa || localStorage.getItem("studio_direct_wa") || localStorage.getItem("direct_contact_wa") || "";
+      } catch (_) {}
+
+      const urlTg = params.get("tg") || params.get("telegram") || "";
+      const urlWa = params.get("wa") || params.get("whatsapp") || "";
+
+      state.contact.tg = sanitizeTgHandle(urlTg || DIRECT_CONTACT.tg || savedTg);
+      state.contact.wa = sanitizeWaPhone(urlWa || DIRECT_CONTACT.wa || savedWa);
+
+      if (urlTg || urlWa) {
+        try {
+          if (state.contact.tg) localStorage.setItem("studio_direct_tg", state.contact.tg);
+          if (state.contact.wa) localStorage.setItem("studio_direct_wa", state.contact.wa);
+          localStorage.setItem(
+            "v7_direct_contact",
+            JSON.stringify({ tg: state.contact.tg, wa: state.contact.wa, telegram: state.contact.tg, whatsapp: state.contact.wa })
+          );
+        } catch (_) {}
+      }
+
+      // Forward ?tg=&wa= back to portfolio seamlessly
+      const backParams = new URLSearchParams();
+      if (state.contact.tg) backParams.set("tg", state.contact.tg);
+      if (state.contact.wa) backParams.set("wa", state.contact.wa);
+      if (state.lang === "en") backParams.set("lang", "en");
+      const qs = backParams.toString();
+      backLinkEl.href = qs ? `../portfolio/?${qs}` : "../portfolio/";
+    }
+
+    function getActiveReel() {
+      return REELS_CATALOG.find((item) => item.id === state.activeId) || REELS_CATALOG[0];
+    }
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const total = Math.floor(sec);
+      const mins = Math.floor(total / 60);
+      const secs = total % 60;
+      return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+    }
+
+    function buildEditStripHtml(reel, lang) {
+      const ui = UI_STRINGS[lang];
+      const copy = reel[lang];
+      const st = reel.stats;
+      const u = ui.secUnit;
+
+      if (st.mode === "aggregate") {
+        return (
+          `<span><strong>${ui.aggPrefix}</strong><span class="strip-arrow">&rarr;</span><strong>${st.finalSec}${u}</strong> ${ui.aggFinal}</span>` +
+          `<span class="strip-sep" aria-hidden="true">&middot;</span>` +
+          `<span>${ui.pausesWord(st.pausesCut)}</span>` +
+          `<span class="strip-sep" aria-hidden="true">&middot;</span>` +
+          `<span>${copy.styleTag}</span>`
+        );
+      }
+      return (
+        `<span>${ui.rawLabel} <strong>${st.rawSec}${u}</strong><span class="strip-arrow">&rarr;</span>${ui.finalLabel} <strong>${st.finalSec}${u}</strong></span>` +
+        `<span class="strip-sep" aria-hidden="true">&middot;</span>` +
+        `<span>${ui.pausesWord(st.pausesCut)}</span>` +
+        `<span class="strip-sep" aria-hidden="true">&middot;</span>` +
+        `<span>${copy.styleTag}</span>`
+      );
+    }
+
+    function buildContactUrls(reel) {
+      const msg = reel[state.lang].inquiry;
+      const encodedMsg = encodeURIComponent(msg);
+      const sharePageUrl = encodeURIComponent(window.location.href.split("#")[0]);
+
+      const tgDirect = state.contact.tg
+        ? `https://t.me/${state.contact.tg}?text=${encodedMsg}`
+        : `https://t.me/share/url?url=${sharePageUrl}&text=${encodedMsg}`;
+
+      const waDirect = state.contact.wa
+        ? `https://wa.me/${state.contact.wa}?text=${encodedMsg}`
+        : `https://api.whatsapp.com/send?text=${encodedMsg}`;
+
+      return { msg, tgDirect, waDirect };
+    }
+
+    function updateContactLinks() {
+      const reel = getActiveReel();
+      const { tgDirect, waDirect } = buildContactUrls(reel);
+      btnTgEl.href = tgDirect;
+      btnWaEl.href = waDirect;
+    }
+
+    function renderPills() {
+      pillsEl.innerHTML = "";
+      REELS_CATALOG.forEach((reel) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "niche-pill";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("data-reel-id", reel.id);
+        btn.setAttribute("aria-selected", reel.id === state.activeId ? "true" : "false");
+        btn.style.setProperty("--pill-color", reel.accent);
+        btn.style.setProperty("--pill-rgb", reel.glowRgb);
+
+        const dot = document.createElement("span");
+        dot.className = "pill-dot";
+        dot.setAttribute("aria-hidden", "true");
+
+        const label = document.createElement("span");
+        label.textContent = reel[state.lang].pill;
+
+        btn.appendChild(dot);
+        btn.appendChild(label);
+        btn.addEventListener("click", () => selectReel(reel.id, { userTriggered: true }));
+        pillsEl.appendChild(btn);
+      });
+    }
+
+    function syncPlayStateUI() {
+      const playing = !videoEl.paused && !videoEl.ended;
+      frameEl.classList.toggle("is-playing", playing);
+      iconPlayEl.style.display = playing ? "none" : "block";
+      iconPauseEl.style.display = playing ? "block" : "none";
+    }
+
+    function syncMuteUI() {
+      const muted = videoEl.muted || videoEl.volume === 0;
+      iconVolEl.style.display = muted ? "none" : "block";
+      iconMutedEl.style.display = muted ? "block" : "none";
+    }
+
+    function syncProgressUI() {
+      const dur = Number.isFinite(videoEl.duration) && videoEl.duration > 0 ? videoEl.duration : getActiveReel().stats.finalSec;
+      const cur = Number.isFinite(videoEl.currentTime) ? videoEl.currentTime : 0;
+      const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+      scrubberFillEl.style.width = `${pct.toFixed(2)}%`;
+      scrubberEl.setAttribute("aria-valuenow", String(Math.round(pct)));
+      timecodeEl.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+    }
+
+    function applyReelVisuals(reel, animate) {
+      rootEl.style.setProperty("--accent", reel.accent);
+      rootEl.style.setProperty("--glow-rgb", reel.glowRgb);
+      rootEl.style.setProperty("--glow-secondary-rgb", reel.glowSecondaryRgb);
+
+      const updateText = () => {
+        const copy = reel[state.lang];
+        counterEl.textContent = reel.index;
+        titleEl.textContent = copy.title;
+        captionEl.textContent = copy.caption;
+        editStripEl.innerHTML = buildEditStripHtml(reel, state.lang);
+        btnDownloadEl.href = reel.src;
+        btnDownloadEl.setAttribute("download", reel.downloadName);
+        updateContactLinks();
+      };
+
+      if (animate) {
+        copyBlockEl.classList.add("is-switching");
+        editStripEl.classList.add("is-switching");
+        window.setTimeout(() => {
+          updateText();
+          copyBlockEl.classList.remove("is-switching");
+          editStripEl.classList.remove("is-switching");
+        }, 120);
+      } else {
+        updateText();
+      }
+
+      // Highlight active pill
+      pillsEl.querySelectorAll(".niche-pill").forEach((pill) => {
+        pill.setAttribute("aria-selected", pill.getAttribute("data-reel-id") === reel.id ? "true" : "false");
+      });
+    }
+
+    function selectReel(id, options = {}) {
+      const target = REELS_CATALOG.find((item) => item.id === id);
+      if (!target) return;
+
+      const changed = state.activeId !== target.id;
+      const wasPlaying = !videoEl.paused && !videoEl.ended;
+      state.activeId = target.id;
+
+      applyReelVisuals(target, changed && Boolean(options.userTriggered));
+
+      if (changed || options.forceReload) {
+        videoEl.pause();
+        videoEl.poster = target.poster;
+        videoEl.src = target.src;
+        videoEl.currentTime = 0;
+        videoEl.load();
+        syncPlayStateUI();
+        syncProgressUI();
+
+        if (options.userTriggered && (wasPlaying || state.hasInteracted)) {
+          const playAttempt = videoEl.play();
+          if (playAttempt && typeof playAttempt.catch === "function") {
+            playAttempt.catch(() => {});
+          }
+        }
+      }
+    }
+
+    function setLanguage(lang) {
+      if (lang !== "ru" && lang !== "en") return;
+      state.lang = lang;
+      rootEl.lang = lang;
+
+      const ui = UI_STRINGS[lang];
+      document.title = ui.pageTitle;
+      backLabelEl.textContent = ui.back;
+      tgLabelEl.textContent = ui.tg;
+      waLabelEl.textContent = ui.wa;
+      btnDownloadEl.title = ui.dlTitle;
+      langRuBtn.setAttribute("aria-pressed", lang === "ru" ? "true" : "false");
+      langEnBtn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+
+      // Preserve language in back link
+      const backParams = new URLSearchParams();
+      if (state.contact.tg) backParams.set("tg", state.contact.tg);
+      if (state.contact.wa) backParams.set("wa", state.contact.wa);
+      if (lang === "en") backParams.set("lang", "en");
+      const qs = backParams.toString();
+      backLinkEl.href = qs ? `../portfolio/?${qs}` : "../portfolio/";
+
+      renderPills();
+      applyReelVisuals(getActiveReel(), false);
+    }
+
+    function togglePlay() {
+      state.hasInteracted = true;
+      if (videoEl.paused || videoEl.ended) {
+        const p = videoEl.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {});
+        }
+      } else {
+        videoEl.pause();
+      }
+      flashControls();
+    }
+
+    function flashControls() {
+      frameEl.classList.add("controls-visible");
+      window.clearTimeout(state.controlsTimer);
+      state.controlsTimer = window.setTimeout(() => {
+        frameEl.classList.remove("controls-visible");
+      }, 2200);
+    }
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.add("is-visible");
+      window.clearTimeout(state.toastTimer);
+      state.toastTimer = window.setTimeout(() => {
+        toastEl.classList.remove("is-visible");
+      }, 2400);
+    }
+
+    async function openFallbackModal(channel) {
+      const ui = UI_STRINGS[state.lang];
+      const reel = getActiveReel();
+      const { msg, tgDirect, waDirect } = buildContactUrls(reel);
+
+      await copyToClipboard(msg);
+
+      modalTitleEl.textContent = ui.modalTitle;
+      modalNoteEl.textContent = channel === "tg" ? ui.modalNoteTg : ui.modalNoteWa;
+      modalPreviewEl.textContent = msg;
+      modalOpenAppEl.textContent = channel === "tg" ? ui.openTg : ui.openWa;
+      modalOpenAppEl.href = channel === "tg" ? tgDirect : waDirect;
+      modalCopyBtnEl.textContent = ui.copyAgain;
+
+      modalEl.classList.add("is-open");
+      modalEl.setAttribute("aria-hidden", "false");
+      modalCloseEl.focus();
+    }
+
+    function closeFallbackModal() {
+      modalEl.classList.remove("is-open");
+      modalEl.setAttribute("aria-hidden", "true");
+    }
+
+    // Bind player events
+    playOrbEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePlay();
+    });
+
+    videoEl.addEventListener("click", () => togglePlay());
+    ctrlPlayEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePlay();
+    });
+
+    ctrlMuteEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      videoEl.muted = !videoEl.muted;
+      syncMuteUI();
+      flashControls();
+    });
+
+    ctrlFsEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (frameEl.requestFullscreen) {
+        frameEl.requestFullscreen().catch(() => {});
+      } else if (videoEl.webkitEnterFullscreen) {
+        videoEl.webkitEnterFullscreen();
+      }
+    });
+
+    scrubberEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const rect = scrubberEl.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      if (Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
+        videoEl.currentTime = ratio * videoEl.duration;
+        syncProgressUI();
+      }
+      flashControls();
+    });
+
+    videoEl.addEventListener("play", syncPlayStateUI);
+    videoEl.addEventListener("pause", syncPlayStateUI);
+    videoEl.addEventListener("ended", syncPlayStateUI);
+    videoEl.addEventListener("loadedmetadata", syncProgressUI);
+    videoEl.addEventListener("timeupdate", syncProgressUI);
+    videoEl.addEventListener("volumechange", syncMuteUI);
+    videoEl.addEventListener("error", () => {
+      syncPlayStateUI();
+      syncProgressUI();
+    });
+
+    // Language switch
+    langRuBtn.addEventListener("click", () => setLanguage("ru"));
+    langEnBtn.addEventListener("click", () => setLanguage("en"));
+
+    // Direct TG & WA buttons (direct jump when configured, subtle copy + fallback modal otherwise)
+    btnTgEl.addEventListener("click", (e) => {
+      if (!state.contact.tg) {
+        e.preventDefault();
+        openFallbackModal("tg");
+      }
+    });
+
+    btnWaEl.addEventListener("click", (e) => {
+      if (!state.contact.wa) {
+        e.preventDefault();
+        openFallbackModal("wa");
+      }
+    });
+
+    // Modal controls
+    modalCloseEl.addEventListener("click", closeFallbackModal);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) closeFallbackModal();
+    });
+    modalCopyBtnEl.addEventListener("click", async () => {
+      const ok = await copyToClipboard(modalPreviewEl.textContent || "");
+      if (ok) showToast(UI_STRINGS[state.lang].copiedToast);
+    });
+
+    // Keyboard navigation (Space = play/pause, M = mute, Left/Right = switch Reel, Esc = close modal)
+    document.addEventListener("keydown", (e) => {
+      if (modalEl.classList.contains("is-open")) {
+        if (e.key === "Escape") closeFallbackModal();
+        return;
+      }
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+      if (e.code === "Space" && tag !== "BUTTON" && tag !== "A") {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === "m" || e.key === "M") {
+        videoEl.muted = !videoEl.muted;
+        syncMuteUI();
+      } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const idx = REELS_CATALOG.findIndex((item) => item.id === state.activeId);
+        const nextIdx = e.key === "ArrowRight"
+          ? (idx + 1) % REELS_CATALOG.length
+          : (idx - 1 + REELS_CATALOG.length) % REELS_CATALOG.length;
+        selectReel(REELS_CATALOG[nextIdx].id, { userTriggered: true });
+      }
+    });
+
+    // Initialize stage
+    resolveInitialParams();
+    setLanguage(state.lang);
+    selectReel(state.activeId, { forceReload: true });
+    syncPlayStateUI();
+    syncMuteUI();
+    syncProgressUI();
+  </script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Коллекция сайтов для бизнеса Алматы и Астаны (16 проектов)</title>
+<meta name="description" content="16 индивидуальных сайтов для клиник, салонов, доставки суши, барбершопов и автосервисов Алматы и Астаны с живыми фото, калькуляторами и записью в WhatsApp.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://rozetkaaaa.github.io/studio-previews/kz/">
+<meta property="og:title" content="Коллекция сайтов для бизнеса Алматы и Астаны">
+<meta property="og:description" content="16 индивидуальных клиентских сайтов для бизнеса Алматы и Астаны с калькуляторами, корзинами заказа и мгновенной записью.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rozetkaaaa.github.io/studio-previews/kz/">
+<meta property="og:locale" content="ru_KZ">
+<meta name="theme-color" content="#0B0F17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #0A0D14;
+  --surface: #121722;
+  --surface-2: #1A2233;
+  --ink: #F5F7FA;
+  --muted: #9AA6BC;
+  --border: #242E42;
+  --accent: #38BDF8;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  font-family: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
+  background: radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.10), transparent 36%), var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 40px 20px 68px; }
+.hero {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+  margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+}
+.kicker {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+}
+h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.1rem, 4.2vw, 3.3rem); font-weight: 700; line-height: 1.06; margin: 0 0 8px;
+}
+.sub { margin: 0; color: var(--muted); font-size: 15px; max-width: 62ch; }
+.stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 18px; min-width: 112px; }
+.stat strong { display: block; font-size: 22px; line-height: 1.1; }
+.stat span { font-size: 12px; color: var(--muted); }
+
+.controls {
+  display: grid; gap: 12px; margin-bottom: 26px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+}
+.search-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.search-input {
+  flex: 1; min-width: 220px; background: var(--bg); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 14.5px;
+}
+.counter { font-size: 13px; color: var(--muted); }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  background: var(--surface-2); color: var(--muted);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); }
+.site-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+  overflow: hidden; display: flex; flex-direction: column;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.site-card:hover { transform: translateY(-3px); border-color: #475569; }
+.site-card[hidden] { display: none; }
+.card-thumb { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #182030; }
+.card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-pill {
+  position: absolute; left: 12px; top: 12px;
+  background: rgba(10, 13, 20, 0.82); backdrop-filter: blur(8px);
+  color: #FFFFFF; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; gap: 9px; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+.city-dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+.city-dot i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.card-title { margin: 0; font-size: 19px; line-height: 1.25; }
+.card-desc { margin: 0; font-size: 13.8px; color: var(--muted); flex: 1; }
+.card-addr { font-size: 12.5px; color: var(--muted); }
+.card-foot { padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; }
+.btn-open {
+  color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
+}
+.foot { margin-top: 40px; text-align: center; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <span class="kicker">Витрина проектов · Казахстан</span>
+      <h1>Сайты для бизнеса Алматы и Астаны</h1>
+      <p class="sub">Шестнадцать готовых решений для стоматологий, ветклиник, салонов красоты, барбершопов, доставки суши и автосервисов с калькуляторами, корзинами заказа и мгновенной записью в WhatsApp.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>16</strong><span>готовых сайтов</span></div>
+      <div class="stat"><strong>2</strong><span>города: Алматы и Астана</span></div>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Фильтры">
+    <div class="search-row">
+      <input class="search-input" id="searchBox" type="search" placeholder="Поиск по названию, городу или направлению...">
+      <span class="counter" id="resultCounter">Показано: 16 из 16</span>
+    </div>
+    <div class="pill-row" id="nichePills">
+      <button type="button" class="pill active" data-niche="all">Все сферы</button>
+      <button type="button" class="pill" data-niche="dental">Стоматология</button>
+      <button type="button" class="pill" data-niche="vet">Ветеринария</button>
+      <button type="button" class="pill" data-niche="beauty">Салоны и барбершопы</button>
+      <button type="button" class="pill" data-niche="food">Суши и доставка</button>
+      <button type="button" class="pill" data-niche="auto">Авто и детейлинг</button>
+    </div>
+    <div class="pill-row" id="cityPills">
+      <button type="button" class="pill active" data-city="all">Оба города</button>
+      <button type="button" class="pill" data-city="Алматы">Алматы</button>
+      <button type="button" class="pill" data-city="Астана">Астана</button>
+    </div>
+  </section>
+
+  <main class="grid" id="cardsGrid">
+    <article class="site-card" data-niche="dental" data-city="Алматы" data-search="alfa stom алматы стоматология г. алматы, пр. аль-фараби 13 alfa-stom-almaty">
+  <a class="card-thumb" href="./alfa-stom-almaty/">
+    <img src="../assets/photos/dental_clinic_1.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="ALFA STOM (Алматы)">
+    <span class="thumb-pill">Стоматология</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#146AA2;"></i>Алматы</span>
+      <span class="hours-tag">Пн–Вс 9:00–20:00</span>
+    </div>
+    <h2 class="card-title">ALFA STOM</h2>
+    <p class="card-desc">Стоматология и имплантация на пр. Аль-Фараби в Алматы</p>
+    <div class="card-addr">г. Алматы, пр. Аль-Фараби 13</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #146AA2, #2D903A);" href="./alfa-stom-almaty/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="dental" data-city="Астана" data-search="astana dent астана стоматология г. астана, левый берег astana-dent-astana">
+  <a class="card-thumb" href="./astana-dent-astana/">
+    <img src="../assets/photos/dental_clinic_2.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Astana Dent (Астана)">
+    <span class="thumb-pill">Стоматология</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#422DC9;"></i>Астана</span>
+      <span class="hours-tag">Пн–Сб 09:00–20:00</span>
+    </div>
+    <h2 class="card-title">Astana Dent</h2>
+    <p class="card-desc">Многопрофильная стоматология Astana Dent на Левом берегу</p>
+    <div class="card-addr">г. Астана, Левый берег</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #422DC9, #9C26A1);" href="./astana-dent-astana/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="auto" data-city="Алматы" data-search="автосервис auto-service.kz алматы авто и детейлинг ул. серке кожамкулова, 39, алматы auto-service-almaty">
+  <a class="card-thumb" href="./auto-service-almaty/">
+    <img src="../assets/photos/auto_repair.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="Автосервис Auto-Service.kz (Алматы)">
+    <span class="thumb-pill">Авто и детейлинг</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#0E2A47;"></i>Алматы</span>
+      <span class="hours-tag">Ежедневно 09:00-20:00</span>
+    </div>
+    <h2 class="card-title">Автосервис Auto-Service.kz</h2>
+    <p class="card-desc">Автосервис на Кожамкулова, 39 — диагностика и ремонт в Алматы</p>
+    <div class="card-addr">ул. Серке Кожамкулова, 39, Алматы</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #0E2A47, #129230);" href="./auto-service-almaty/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="beauty" data-city="Алматы" data-search="barberhouse алматы барбершоп г. алматы, улица берегового 35 barberhouse-almaty">
+  <a class="card-thumb" href="./barberhouse-almaty/">
+    <img src="../assets/photos/barbershop_interior.jpg" width="1280" height="849" loading="lazy" decoding="async" alt="BarberHouse (Алматы)">
+    <span class="thumb-pill">Барбершоп</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#DF9E1C;"></i>Алматы</span>
+      <span class="hours-tag">Ежедневно 10:00–21:00</span>
+    </div>
+    <h2 class="card-title">BarberHouse</h2>
+    <p class="card-desc">Мужские стрижки и уход за бородой в BarberHouse Алматы</p>
+    <div class="card-addr">г. Алматы, улица Берегового 35</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #DF9E1C, #4197E7);" href="./barberhouse-almaty/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="vet" data-city="Алматы" data-search="центр ветеринарной медицины цвм алматы ветеринарная клиника г. алматы, ул. жамакаева 32 cvm-vetklinika-almaty">
+  <a class="card-thumb" href="./cvm-vetklinika-almaty/">
+    <img src="../assets/photos/vet_clinic_1.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Центр ветеринарной медицины ЦВМ (Алматы)">
+    <span class="thumb-pill">Ветеринарная клиника</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#BA3317;"></i>Алматы</span>
+      <span class="hours-tag">Круглосуточно 24/7</span>
+    </div>
+    <h2 class="card-title">Центр ветеринарной медицины ЦВМ</h2>
+    <p class="card-desc">Центр ветеринарной медицины ЦВМ 24/7 в Алматы с 2011 года</p>
+    <div class="card-addr">г. Алматы, ул. Жамакаева 32</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #BA3317, #202935);" href="./cvm-vetklinika-almaty/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="beauty" data-city="Алматы" data-search="barbershop лесоруб алматы барбершоп г. алматы, пр. жибек-жолы, 37 lesorub-almaty">
+  <a class="card-thumb" href="./lesorub-almaty/">
+    <img src="../assets/photos/barbershop_craft.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Barbershop Лесоруб (Алматы)">
+    <span class="thumb-pill">Барбершоп</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#EB5E5E;"></i>Алматы</span>
+      <span class="hours-tag">Ежедневно 10:00–22:00</span>
+    </div>
+    <h2 class="card-title">Barbershop Лесоруб</h2>
+    <p class="card-desc">Классический барбершоп на Жибек-Жолы в Алматы</p>
+    <div class="card-addr">г. Алматы, пр. Жибек-Жолы, 37</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #EB5E5E, #1BDADA);" href="./lesorub-almaty/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="food" data-city="Алматы" data-search="maki maki алматы суши и доставка алматы, 3-й микрорайон, 29а makimaki-almaty">
+  <a class="card-thumb" href="./makimaki-almaty/">
+    <img src="../assets/photos/sushi_platter.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Maki Maki (Алматы)">
+    <span class="thumb-pill">Суши и доставка</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#E4C425;"></i>Алматы</span>
+      <span class="hours-tag">Ежедневно 10:00-02:00</span>
+    </div>
+    <h2 class="card-title">Maki Maki</h2>
+    <p class="card-desc">Доставка суши, роллов и пиццы по Алматы до 02:00 ночи</p>
+    <div class="card-addr">Алматы, 3-й микрорайон, 29а</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #E4C425, #E65156);" href="./makimaki-almaty/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="food" data-city="Алматы" data-search="mysato sushi алматы суши и доставка г. алматы, центральный район mysato-sushi-almaty">
+  <a class="card-thumb" href="./mysato-sushi-almaty/">
+    <img src="../assets/photos/sushi_platter.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Mysato Sushi (Алматы)">
+    <span class="thumb-pill">Суши и доставка</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#6092C8;"></i>Алматы</span>
+      <span class="hours-tag">Ежедневно 10:00–23:00</span>
+    </div>
+    <h2 class="card-title">Mysato Sushi</h2>
+    <p class="card-desc">Суши, роллы, WOK, пицца и бургеры с доставкой по Алматы</p>
+    <div class="card-addr">г. Алматы, центральный район</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #6092C8, #E8485E);" href="./mysato-sushi-almaty/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="auto" data-city="Астана" data-search="nnn detailing астана детейлинг-центр г. астана, ул. нажимеденова 17 nnn-detailing-astana">
+  <a class="card-thumb" href="./nnn-detailing-astana/">
+    <img src="../assets/photos/auto_detailing.jpg" width="1280" height="790" loading="lazy" decoding="async" alt="NNN Detailing (Астана)">
+    <span class="thumb-pill">Детейлинг-центр</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#E8EA52;"></i>Астана</span>
+      <span class="hours-tag">Пн–Сб 09:00–19:00</span>
+    </div>
+    <h2 class="card-title">NNN Detailing</h2>
+    <p class="card-desc">Детейлинг-центр и оклейка PPF в Астане с гарантией 10 лет</p>
+    <div class="card-addr">г. Астана, ул. Нажимеденова 17</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #E8EA52, #4AE638);" href="./nnn-detailing-astana/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="auto" data-city="Алматы" data-search="сто serviceauto алматы авто и детейлинг ул. омская 125 а, уг. пр. рыскулова, г. алматы, 050018 serviceauto-almaty">
+  <a class="card-thumb" href="./serviceauto-almaty/">
+    <img src="../assets/photos/auto_repair.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="СТО ServiceAuto (Алматы)">
+    <span class="thumb-pill">Авто и детейлинг</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#CA1C19;"></i>Алматы</span>
+      <span class="hours-tag">Пн–Сб 09:00-18:00</span>
+    </div>
+    <h2 class="card-title">СТО ServiceAuto</h2>
+    <p class="card-desc">СТО ServiceAuto на Омской уг. Рыскулова в Алматы</p>
+    <div class="card-addr">ул. Омская 125 А, уг. пр. Рыскулова, г. Алматы, 050018</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #CA1C19, #997033);" href="./serviceauto-almaty/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="beauty" data-city="Алматы" data-search="star nails алматы салон красоты г. алматы, ул. желтоксан, 129 starnails-almaty">
+  <a class="card-thumb" href="./starnails-almaty/">
+    <img src="../assets/photos/beauty_salon.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="Star Nails (Алматы)">
+    <span class="thumb-pill">Салон красоты</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#6B3A4D;"></i>Алматы</span>
+      <span class="hours-tag">Ежедневно 9:00–21:00</span>
+    </div>
+    <h2 class="card-title">Star Nails</h2>
+    <p class="card-desc">Сеть ногтевых студий Star Nails в Алматы с 1998 года</p>
+    <div class="card-addr">г. Алматы, ул. Желтоксан, 129</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #6B3A4D, #A17551);" href="./starnails-almaty/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="dental" data-city="Астана" data-search="стоматология стоминвест астана стоматология г. астана, ул. сарайшык, 36 stominvest-astana">
+  <a class="card-thumb" href="./stominvest-astana/">
+    <img src="../assets/photos/dental_smile.jpg" width="1280" height="848" loading="lazy" decoding="async" alt="Стоматология Стоминвест (Астана)">
+    <span class="thumb-pill">Стоматология</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#1669B5;"></i>Астана</span>
+      <span class="hours-tag">Пн–Сб 09:00–20:00</span>
+    </div>
+    <h2 class="card-title">Стоматология Стоминвест</h2>
+    <p class="card-desc">Профессорская стоматологическая клиника «Стоминвест» в Астане</p>
+    <div class="card-addr">г. Астана, ул. Сарайшык, 36</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #1669B5, #997033);" href="./stominvest-astana/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="beauty" data-city="Астана" data-search="студия красоты sakura астана салон красоты г. астана, ул. иманбаевой, 9 studiosakura-astana">
+  <a class="card-thumb" href="./studiosakura-astana/">
+    <img src="../assets/photos/medspa_aesthetic.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Студия красоты Sakura (Астана)">
+    <span class="thumb-pill">Салон красоты</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#CC191E;"></i>Астана</span>
+      <span class="hours-tag">Ежедневно 10:00–21:00</span>
+    </div>
+    <h2 class="card-title">Студия красоты Sakura</h2>
+    <p class="card-desc">Студия красоты Sakura на Иманбаевой, 9 в Астане</p>
+    <div class="card-addr">г. Астана, ул. Иманбаевой, 9</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #CC191E, #708B23);" href="./studiosakura-astana/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="vet" data-city="Алматы" data-search="ветеринарная клиника талисман алматы ветеринарная клиника алматы, ауэзова, 145/8 talisman-vetclinic-almaty">
+  <a class="card-thumb" href="./talisman-vetclinic-almaty/">
+    <img src="../assets/photos/vet_clinic_2.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="Ветеринарная клиника Талисман (Алматы)">
+    <span class="thumb-pill">Ветеринарная клиника</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#197472;"></i>Алматы</span>
+      <span class="hours-tag">Круглосуточно 24/7</span>
+    </div>
+    <h2 class="card-title">Ветеринарная клиника Талисман</h2>
+    <p class="card-desc">Круглосуточная ветеринарная клиника «Талисман» в Алматы</p>
+    <div class="card-addr">Алматы, Ауэзова, 145/8</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #197472, #E53384);" href="./talisman-vetclinic-almaty/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="vet" data-city="Астана" data-search="ветклиника vetspectr астана ветеринарная клиника алексея петрова, 18/1, астана vetspectr-astana">
+  <a class="card-thumb" href="./vetspectr-astana/">
+    <img src="../assets/photos/vet_clinic_1.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Ветклиника VetSpectr (Астана)">
+    <span class="thumb-pill">Ветеринарная клиника</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#12645C;"></i>Астана</span>
+      <span class="hours-tag">Пн–Пт 10:00-18:00 · Сб–Вс 11:00-17:00</span>
+    </div>
+    <h2 class="card-title">Ветклиника VetSpectr</h2>
+    <p class="card-desc">Ветклиника VetSpectr в Астане — забота, пакеты ухода и вызов на дом</p>
+    <div class="card-addr">Алексея Петрова, 18/1, Астана</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #12645C, #E54C2A);" href="./vetspectr-astana/">Открыть сайт →</a>
+    </div>
+  </div>
+</article><article class="site-card" data-niche="food" data-city="Астана" data-search="yummy maki астана суши и доставка г. астана, левый берег yummymaki-astana">
+  <a class="card-thumb" href="./yummymaki-astana/">
+    <img src="../assets/photos/sushi_platter.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Yummy Maki (Астана)">
+    <span class="thumb-pill">Суши и доставка</span>
+  </a>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="city-dot"><i style="background:#EABC53;"></i>Астана</span>
+      <span class="hours-tag">Ежедневно 11:00–23:30</span>
+    </div>
+    <h2 class="card-title">Yummy Maki</h2>
+    <p class="card-desc">Свежие роллы, суши и горячая пицца с доставкой по Астане</p>
+    <div class="card-addr">г. Астана, Левый берег</div>
+    <div class="card-foot">
+      <a class="btn-open" style="background:linear-gradient(135deg, #EABC53, #EB5E5E);" href="./yummymaki-astana/">Открыть сайт →</a>
+    </div>
+  </div>
+</article>
+  </main>
+
+  <footer class="foot">
+    <div>© 2026 Витрина клиентских сайтов для бизнеса Алматы и Астаны</div>
+  </footer>
+</div>
+<script>
+(function() {
+  const cards = Array.from(document.querySelectorAll('.site-card'));
+  const searchBox = document.getElementById('searchBox');
+  const counter = document.getElementById('resultCounter');
+  let activeNiche = 'all';
+  let activeCity = 'all';
+
+  function apply() {
+    const q = (searchBox.value || '').trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(function(c) {
+      const okN = activeNiche === 'all' || c.getAttribute('data-niche') === activeNiche;
+      const okC = activeCity === 'all' || c.getAttribute('data-city') === activeCity;
+      const okQ = !q || (c.getAttribute('data-search') || '').indexOf(q) !== -1;
+      const show = okN && okC && okQ;
+      c.hidden = !show;
+      if (show) shown += 1;
+    });
+    counter.textContent = 'Показано: ' + shown + ' из ' + cards.length;
+  }
+
+  document.getElementById('nichePills').addEventListener('click', function(e) {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    activeNiche = btn.getAttribute('data-niche');
+    this.querySelectorAll('.pill').forEach(function(p) { p.classList.toggle('active', p === btn); });
+    apply();
+  });
+  document.getElementById('cityPills').addEventListener('click', function(e) {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    activeCity = btn.getAttribute('data-city');
+    this.querySelectorAll('.pill').forEach(function(p) { p.classList.toggle('active', p === btn); });
+    apply();
+  });
+  searchBox.addEventListener('input', apply);
+})();
+</script>
+</body>
+</html>

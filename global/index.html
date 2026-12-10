@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Global Client Website Showcase | 15 Local Business Sites</title>
+<meta name="description" content="Explore 15 tailored local business websites built for clinics, fine dining, plumbing, roofing, law, and accounting practices in the US, UK, Canada, Australia, and Dubai." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://rozetkaaaa.github.io/studio-previews/global/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Global Client Website Showcase | 15 Local Business Sites" />
+<meta property="og:description" content="Explore 15 tailored websites across dental, dining, aesthetic medicine, trades, law, and accounting." />
+<meta property="og:url" content="https://rozetkaaaa.github.io/studio-previews/global/" />
+<meta property="og:image" content="https://rozetkaaaa.github.io/studio-previews/assets/photos/bistro_table.jpg" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Global Local Business Website Showcase","url":"https://rozetkaaaa.github.io/studio-previews/global/","description":"Fifteen custom websites built for dental clinics, restaurants, aesthetic clinics, trades, law firms, and accountants across the US, UK, Canada, Australia, and Dubai.","numberOfItems":15}</script>
+<style>
+:root {
+  --bg: #0B0E14;
+  --surface: #131823;
+  --surface-2: #1A2130;
+  --line: rgba(255,255,255,0.10);
+  --ink: #F4F6FA;
+  --muted: #9BA7BE;
+  --gold: #E4C488;
+  --gold-ink: #14110B;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; max-width: 100%; }
+body {
+  background: radial-gradient(880px 440px at 85% -10%, rgba(228,196,136,0.10), transparent 60%), var(--bg);
+  color: var(--ink);
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.55; padding: 44px 24px 72px;
+}
+.wrap { max-width: 1260px; margin: 0 auto; }
+.hero-head {
+  display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px;
+  padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 28px;
+}
+.eyebrow { font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-size: clamp(32px, 4.2vw, 48px); font-weight: 500; line-height: 1.08; }
+.sub { color: var(--muted); font-size: 15.5px; margin-top: 10px; max-width: 640px; }
+.stats { display: flex; gap: 12px; flex-wrap: wrap; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; min-width: 116px; }
+.stat strong { display: block; font-size: 22px; color: var(--gold); }
+.stat span { font-size: 12px; color: var(--muted); }
+
+.controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+  padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+}
+.pill.active { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+.search {
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+  padding: 10px 16px; border-radius: 999px; font-size: 13.5px; min-width: 240px;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px; }
+.site-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+  display: flex; flex-direction: column; transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.site-card:hover { transform: translateY(-3px); border-color: rgba(228,196,136,0.38); }
+.site-card.hidden { display: none; }
+.card-media { position: relative; display: block; overflow: hidden; height: 210px; background: var(--surface-2); }
+.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.25s ease; }
+.site-card:hover .card-media img { transform: scale(1.03); }
+.region-tag {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(11,14,20,0.82); backdrop-filter: blur(6px); color: #FFFFFF;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px;
+}
+.card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cat-tag { font-size: 11.5px; font-weight: 700; color: var(--gold); background: rgba(228,196,136,0.12); padding: 4px 10px; border-radius: 6px; }
+.city-tag { font-size: 12px; color: var(--muted); }
+.card-body h2 { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.card-body h2 a { color: var(--ink); text-decoration: none; }
+.card-tag { font-size: 14px; color: var(--muted); flex: 1; }
+.card-foot { margin-top: 6px; }
+.open-btn {
+  display: block; text-align: center; background: var(--gold); color: var(--gold-ink);
+  padding: 11px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 800; text-decoration: none;
+}
+@media (max-width: 640px) {
+  body { padding: 24px 16px 48px; }
+  .search { width: 100%; min-width: 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero-head">
+    <div>
+      <div class="eyebrow">Selected Global Client Websites</div>
+      <h1>Local Business Web Showcase</h1>
+      <p class="sub">Fifteen custom-built client websites across dental clinics, fine dining, aesthetic medicine, licensed trades, commercial law, and accounting in five countries.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>15</strong><span>Client Sites</span></div>
+      <div class="stat"><strong>6</strong><span>Industries</span></div>
+      <div class="stat"><strong>5</strong><span>Countries</span></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="pills" id="filterPills">
+      <button type="button" class="pill active" data-type="all" data-val="all">All (15)</button>
+      <button type="button" class="pill" data-type="cat" data-val="Dental Clinics">Dental</button>
+      <button type="button" class="pill" data-type="cat" data-val="Dining &amp; Hospitality">Dining</button>
+      <button type="button" class="pill" data-type="cat" data-val="Plumbing &amp; HVAC">Plumbing &amp; HVAC</button>
+      <button type="button" class="pill" data-type="cat" data-val="Roofing &amp; Exterior">Roofing</button>
+      <button type="button" class="pill" data-type="cat" data-val="Aesthetic MedSpa">MedSpa</button>
+      <button type="button" class="pill" data-type="cat" data-val="Law &amp; Accounting">Law &amp; Accounting</button>
+      <button type="button" class="pill" data-type="region" data-val="US">US</button>
+      <button type="button" class="pill" data-type="region" data-val="UK">UK</button>
+      <button type="button" class="pill" data-type="region" data-val="CA">CA</button>
+      <button type="button" class="pill" data-type="region" data-val="AU">AU</button>
+      <button type="button" class="pill" data-type="region" data-val="UAE">UAE</button>
+    </div>
+    <input type="search" id="searchInput" class="search" placeholder="Search business, city, or niche..." aria-label="Search client showcase" />
+  </div>
+
+  <main class="grid" id="showcaseGrid">
+    
+      <article class="site-card" data-cat="Dining &amp; Hospitality" data-region="AU" data-search="bistro moncur sydney, australia dining &amp; hospitality au">
+        <a class="card-media" href="./bistro-moncur-sydney-au/">
+          <img src="../assets/photos/bistro_table.jpg" alt="Warm wooden bistro table with wine and craft glassware at Bistro Moncur Woollahra" width="1280" height="855" loading="lazy" decoding="async" />
+          <span class="region-tag">AU</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Dining &amp; Hospitality</span>
+            <span class="city-tag">Sydney, Australia</span>
+          </div>
+          <h2><a href="./bistro-moncur-sydney-au/">Bistro Moncur</a></h2>
+          <p class="card-tag">Classic French Bistro Dining on Queen St, Woollahra</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./bistro-moncur-sydney-au/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card" data-cat="Plumbing &amp; HVAC" data-region="CA" data-search="plumb inc. toronto, canada plumbing &amp; hvac ca">
+        <a class="card-media" href="./plumb-inc-toronto-ca/">
+          <img src="../assets/photos/plumbing_hvac.jpg" alt="Licensed emergency plumbing tools ready for 24/7 dispatch at Plumb Inc. Toronto" width="1160" height="870" loading="lazy" decoding="async" />
+          <span class="region-tag">CA</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Plumbing &amp; HVAC</span>
+            <span class="city-tag">Toronto, Canada</span>
+          </div>
+          <h2><a href="./plumb-inc-toronto-ca/">Plumb Inc.</a></h2>
+          <p class="card-tag">Licensed Toronto Plumbers for Leaks, Drains &amp; Waterproofing</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./plumb-inc-toronto-ca/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card" data-cat="Dining &amp; Hospitality" data-region="UAE" data-search="firuzeh restaurant dubai, uae dining &amp; hospitality uae">
+        <a class="card-media" href="./firuzeh-restaurant-dubai-uae/">
+          <img src="../assets/photos/restaurant_fine.jpg" alt="Evening fine-dining ambiance with candlelight and gourmet table spread at Firuzeh Dubai" width="1280" height="853" loading="lazy" decoding="async" />
+          <span class="region-tag">UAE</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Dining &amp; Hospitality</span>
+            <span class="city-tag">Dubai, UAE</span>
+          </div>
+          <h2><a href="./firuzeh-restaurant-dubai-uae/">Firuzeh Restaurant</a></h2>
+          <p class="card-tag">Persian Charcoal Grills &amp; Late-Night Dining on Dubai Marina Walk</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./firuzeh-restaurant-dubai-uae/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card" data-cat="Plumbing &amp; HVAC" data-region="UK" data-search="gas engineer london london, uk plumbing &amp; hvac uk">
+        <a class="card-media" href="./gas-engineer-london-uk/">
+          <img src="../assets/photos/plumbing_hvac.jpg" alt="Gas Safe heating and boiler service wrenches used by Gas Engineer London" width="1160" height="870" loading="lazy" decoding="async" />
+          <span class="region-tag">UK</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Plumbing &amp; HVAC</span>
+            <span class="city-tag">London, UK</span>
+          </div>
+          <h2><a href="./gas-engineer-london-uk/">Gas Engineer London</a></h2>
+          <p class="card-tag">The London Gas Safe Engineer Who Actually Answers the Phone</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./gas-engineer-london-uk/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card" data-cat="Dental Clinics" data-region="UK" data-search="old street dental clinic london, uk dental clinics uk">
+        <a class="card-media" href="./old-street-dental-london-uk/">
+          <img src="../assets/photos/dental_clinic_2.jpg" alt="Consultant-led cosmetic dentistry in action at Old Street Dental Clinic London" width="1280" height="853" loading="lazy" decoding="async" />
+          <span class="region-tag">UK</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Dental Clinics</span>
+            <span class="city-tag">London, UK</span>
+          </div>
+          <h2><a href="./old-street-dental-london-uk/">Old Street Dental Clinic</a></h2>
+          <p class="card-tag">Consultant-Led Dentistry Steps From Old Street Station</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./old-street-dental-london-uk/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card" data-cat="Dental Clinics" data-region="US" data-search="atx family dental austin, tx, usa dental clinics us">
+        <a class="card-media" href="./atx-family-dental-us/">
+          <img src="../assets/photos/dental_clinic_1.jpg" alt="Sunlit modern treatment suite at ATX Family Dental in Austin, Texas" width="1280" height="853" loading="lazy" decoding="async" />
+          <span class="region-tag">US</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Dental Clinics</span>
+            <span class="city-tag">Austin, TX, USA</span>
+          </div>
+          <h2><a href="./atx-family-dental-us/">ATX Family Dental</a></h2>
+          <p class="card-tag">Calm Family &amp; Restorative Dentistry in Austin, TX</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./atx-family-dental-us/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card" data-cat="Dental Clinics" data-region="UAE" data-search="dr. paul&#x27;s dental clinic dubai, uae dental clinics uae">
+        <a class="card-media" href="./dr-pauls-dental-dubai-uae/">
+          <img src="../assets/photos/dental_clinic_2.jpg" alt="Specialist dentist performing precision care at Dr. Paul&#x27;s Dental Clinic in Dubai" width="1280" height="853" loading="lazy" decoding="async" />
+          <span class="region-tag">UAE</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Dental Clinics</span>
+            <span class="city-tag">Dubai, UAE</span>
+          </div>
+          <h2><a href="./dr-pauls-dental-dubai-uae/">Dr. Paul&#x27;s Dental Clinic</a></h2>
+          <p class="card-tag">7-Day Dental Specialists at Al Nasr Plaza, Dubai</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./dr-pauls-dental-dubai-uae/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card" data-cat="Law &amp; Accounting" data-region="UK" data-search="s&amp;b accountants london, uk law &amp; accounting uk">
+        <a class="card-media" href="./sb-accountants-london-uk/">
+          <img src="../assets/photos/accounting_office.jpg" alt="Financial ledger review and SME tax calculation at S&amp;B Accountants London" width="1280" height="850" loading="lazy" decoding="async" />
+          <span class="region-tag">UK</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Law &amp; Accounting</span>
+            <span class="city-tag">London, UK</span>
+          </div>
+          <h2><a href="./sb-accountants-london-uk/">S&amp;B Accountants</a></h2>
+          <p class="card-tag">Fixed-Fee Small Business Accountants on Mile End Road, London</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./sb-accountants-london-uk/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card" data-cat="Dental Clinics" data-region="CA" data-search="li family dental toronto, canada dental clinics ca">
+        <a class="card-media" href="./li-family-dental-toronto-ca/">
+          <img src="../assets/photos/dental_clinic_1.jpg" alt="Bright contemporary family dental room at Li Family Dental in Etobicoke, Toronto" width="1280" height="853" loading="lazy" decoding="async" />
+          <span class="region-tag">CA</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Dental Clinics</span>
+            <span class="city-tag">Toronto, Canada</span>
+          </div>
+          <h2><a href="./li-family-dental-toronto-ca/">Li Family Dental</a></h2>
+          <p class="card-tag">Caring Etobicoke Family Dentistry on The Queensway</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./li-family-dental-toronto-ca/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card" data-cat="Aesthetic MedSpa" data-region="UAE" data-search="milena aesthetic clinic dubai, uae aesthetic medspa uae">
+        <a class="card-media" href="./milena-aesthetic-dubai-uae/">
+          <img src="../assets/photos/medspa_aesthetic.jpg" alt="Radiant glowing complexion after luxury facial rejuvenation at Milena Aesthetic Dubai" width="1280" height="853" loading="lazy" decoding="async" />
+          <span class="region-tag">UAE</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Aesthetic MedSpa</span>
+            <span class="city-tag">Dubai, UAE</span>
+          </div>
+          <h2><a href="./milena-aesthetic-dubai-uae/">Milena Aesthetic Clinic</a></h2>
+          <p class="card-tag">Physician-Led Aesthetic Medicine in Umm Suqeim 1, Dubai</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./milena-aesthetic-dubai-uae/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card" data-cat="Dental Clinics" data-region="AU" data-search="east melbourne dental group melbourne, australia dental clinics au">
+        <a class="card-media" href="./east-melbourne-dental-au/">
+          <img src="../assets/photos/dental_smile.jpg" alt="Clinical dental examination and personalized care at East Melbourne Dental Group" width="1280" height="848" loading="lazy" decoding="async" />
+          <span class="region-tag">AU</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Dental Clinics</span>
+            <span class="city-tag">Melbourne, Australia</span>
+          </div>
+          <h2><a href="./east-melbourne-dental-au/">East Melbourne Dental Group</a></h2>
+          <p class="card-tag">Gentle Family &amp; Cosmetic Dentistry on Wellington Parade</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./east-melbourne-dental-au/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card" data-cat="Roofing &amp; Exterior" data-region="US" data-search="isaacs roofing &amp; insulation corp. miami, fl, usa roofing &amp; exterior us">
+        <a class="card-media" href="./isaacs-roofing-miami-us/">
+          <img src="../assets/photos/roofing_home.jpg" alt="Architectural roofline and storm-ready exterior craftsmanship by Isaacs Roofing Miami" width="1280" height="960" loading="lazy" decoding="async" />
+          <span class="region-tag">US</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Roofing &amp; Exterior</span>
+            <span class="city-tag">Miami, FL, USA</span>
+          </div>
+          <h2><a href="./isaacs-roofing-miami-us/">Isaacs Roofing &amp; Insulation Corp.</a></h2>
+          <p class="card-tag">Miami Licensed Roofing &amp; Storm Protection Since the 1990s</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./isaacs-roofing-miami-us/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card" data-cat="Plumbing &amp; HVAC" data-region="AU" data-search="all day plumbing sydney, australia plumbing &amp; hvac au">
+        <a class="card-media" href="./all-day-plumbing-sydney-au/">
+          <img src="../assets/photos/plumbing_hvac.jpg" alt="Precision plumbing wrenches and pipe service tools at All Day Plumbing Sydney" width="1160" height="870" loading="lazy" decoding="async" />
+          <span class="region-tag">AU</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Plumbing &amp; HVAC</span>
+            <span class="city-tag">Sydney, Australia</span>
+          </div>
+          <h2><a href="./all-day-plumbing-sydney-au/">All Day Plumbing</a></h2>
+          <p class="card-tag">24/7 Seven Hills Plumbers Serving Western Sydney &amp; Hills District</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./all-day-plumbing-sydney-au/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card" data-cat="Law &amp; Accounting" data-region="CA" data-search="rosemount law toronto, canada law &amp; accounting ca">
+        <a class="card-media" href="./rosemount-law-toronto-ca/">
+          <img src="../assets/photos/law_office.jpg" alt="Carved wood gavel and bound legal volumes representing Rosemount Law in Toronto" width="1280" height="853" loading="lazy" decoding="async" />
+          <span class="region-tag">CA</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Law &amp; Accounting</span>
+            <span class="city-tag">Toronto, Canada</span>
+          </div>
+          <h2><a href="./rosemount-law-toronto-ca/">Rosemount Law</a></h2>
+          <p class="card-tag">Commercial Litigation &amp; Business Counsel on King St, Toronto</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./rosemount-law-toronto-ca/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+      <article class="site-card" data-cat="Plumbing &amp; HVAC" data-region="US" data-search="hobaica services phoenix, az, usa plumbing &amp; hvac us">
+        <a class="card-media" href="./hobaica-services-phoenix-us/">
+          <img src="../assets/photos/plumbing_hvac.jpg" alt="Professional HVAC and plumbing repair tools from Hobaica Services Phoenix" width="1160" height="870" loading="lazy" decoding="async" />
+          <span class="region-tag">US</span>
+        </a>
+        <div class="card-body">
+          <div class="card-top">
+            <span class="cat-tag">Plumbing &amp; HVAC</span>
+            <span class="city-tag">Phoenix, AZ, USA</span>
+          </div>
+          <h2><a href="./hobaica-services-phoenix-us/">Hobaica Services</a></h2>
+          <p class="card-tag">Phoenix AC, Heating, Plumbing &amp; Electrical Since 1952</p>
+          <div class="card-foot">
+            <a class="open-btn" href="./hobaica-services-phoenix-us/">Open Website &rarr;</a>
+          </div>
+        </div>
+      </article>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var pills = document.querySelectorAll(".pill");
+  var cards = document.querySelectorAll(".site-card");
+  var search = document.getElementById("searchInput");
+  var fType = "all";
+  var fVal = "all";
+
+  function apply() {
+    var q = search ? search.value.trim().toLowerCase() : "";
+    cards.forEach(function (card) {
+      var ok = fType === "all"
+        || (fType === "cat" && card.getAttribute("data-cat") === fVal)
+        || (fType === "region" && card.getAttribute("data-region") === fVal);
+      var okQ = !q || (card.getAttribute("data-search") || "").indexOf(q) !== -1;
+      card.classList.toggle("hidden", !(ok && okQ));
+    });
+  }
+
+  pills.forEach(function (p) {
+    p.addEventListener("click", function () {
+      pills.forEach(function (x) { x.classList.remove("active"); });
+      p.classList.add("active");
+      fType = p.getAttribute("data-type") || "all";
+      fVal = p.getAttribute("data-val") || "all";
+      apply();
+    });
+  });
+  if (search) search.addEventListener("input", apply);
+})();
+</script>
+</body>
+</html>
