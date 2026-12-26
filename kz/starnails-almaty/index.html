@@ -36,7 +36,7 @@
   --primary-hover: #542B3B;
   --primary-ink: #FFFFFF;
   --primary-soft: rgba(107, 58, 77, 0.10);
-  --accent: #9A6D48;
+  --accent: #7C5332;
   --radius: 14px;
   --radius-btn: 999px;
   --font-display: 'Cormorant Garamond', Georgia, serif;
@@ -558,7 +558,7 @@ details.faq-item p {
   <span class="check-box" aria-hidden="true"></span>
   <span>
     <span class="b-name">SPA-уход и парафинотерапия</span>
-    <span class="b-detail">Теплый питательный уход, маска и мягкий массаж для сухой кожи рук и стоп.</span>
+    <span class="b-detail">Теплый питательный уход с маской и мягким массаж для сухой кожи рук и стоп.</span>
   </span>
   <span class="b-right">
     <span class="b-price" data-base-price="11000">от 11 000 ₸</span>
@@ -916,7 +916,7 @@ if (modalForm) {
 const modalWaBtn = document.getElementById('modalWaBtn');
 if (modalWaBtn) {
   modalWaBtn.addEventListener('click', function() {
-    window.open(buildWaUrl(buildModalText()), '_blank', 'noopener,noreferrer');
+    if (window.__sfShowDemoToast) { window.__sfShowDemoToast(); }
   });
 }
 
@@ -1094,8 +1094,17 @@ recalcBeauty();
       h.indexOf("mailto:") === 0 ||
       h.indexOf("tel:") === 0 ||
       h.indexOf("wa.me") !== -1 ||
-      h.indexOf("whatsapp.com") !== -1
+      h.indexOf("whatsapp.com") !== -1 ||
+      h.indexOf("t.me/") !== -1 ||
+      h.indexOf("telegram.me/") !== -1
     );
+  }
+
+  function getBizContext() {
+    var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
+    var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
+    biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "эту компанию" : "this business");
+    return { isRu: isRu, biz: biz };
   }
 
   function showDemoToast(isRu, biz) {
@@ -1131,10 +1140,15 @@ recalcBeauty();
     }
   }
 
+  window.__sfShowDemoToast = function () {
+    var ctx = getBizContext();
+    showDemoToast(ctx.isRu, ctx.biz);
+  };
+
   function rewriteConfirmPanels() {
-    var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
-    var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
-    biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "этой компании" : "this business");
+    var ctx = getBizContext();
+    var isRu = ctx.isRu;
+    var biz = ctx.biz;
     var titleTxt = isRu
       ? "Демо-превью · Demo Preview Only · Ничего не отправлено"
       : "Demo Preview Only · Nothing Sent";
@@ -1215,16 +1229,22 @@ recalcBeauty();
   }, true);
 
   document.addEventListener("click", function (ev) {
+    var waBtn = ev.target && ev.target.closest ? ev.target.closest('button#modalWaBtn, .btn-wa, [onclick*="wa.me"], [data-wa]') : null;
+    if (waBtn && !waBtn.classList.contains("sf-preview-cta")) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      var ctxW = getBizContext();
+      showDemoToast(ctxW.isRu, ctxW.biz);
+      return;
+    }
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
     if (a) {
       var href = a.getAttribute("href") || "";
       if (isThirdPartyHref(href)) {
         ev.preventDefault();
-        ev.stopPropagation();
-        var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
-        var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
-        biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "эту компанию" : "this business");
-        showDemoToast(isRu, biz);
+        ev.stopImmediatePropagation();
+        var ctxA = getBizContext();
+        showDemoToast(ctxA.isRu, ctxA.biz);
         return;
       }
     }

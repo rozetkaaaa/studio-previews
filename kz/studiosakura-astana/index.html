@@ -34,6 +34,7 @@
   --border: #332936;
   --primary: #b91c22;
   --primary-hover: #991b1b;
+  --primary-on-dark: #F87171;
   --primary-ink: #FFFFFF;
   --primary-soft: rgba(229, 72, 78, 0.16);
   --accent: #DFC294;
@@ -122,7 +123,7 @@ details.faq-item summary {
 }
 details.faq-item summary::-webkit-details-marker { display: none; }
 details.faq-item summary::after {
-  content: "+"; font-size: 20px; font-weight: 500; color: var(--primary);
+  content: "+"; font-size: 20px; font-weight: 500; color: var(--primary-on-dark);
   flex-shrink: 0; line-height: 1;
 }
 details.faq-item[open] summary::after { content: "−"; }
@@ -212,7 +213,7 @@ details.faq-item p {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
 }
 .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-.footer-links a:hover { color: var(--primary); }
+.footer-links a:hover { color: var(--primary-on-dark); }
 
 
 .mag-header {
@@ -224,7 +225,7 @@ details.faq-item p {
   min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0;
 }
 .mag-nav { display: none; gap: 24px; font-size: 13.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-.mag-nav a:hover { color: var(--primary); }
+.mag-nav a:hover { color: var(--primary-on-dark); }
 @media (min-width: 960px) { .mag-nav { display: flex; } }
 
 .mag-masthead {
@@ -305,7 +306,7 @@ details.faq-item p {
 .b-name { font-weight: 700; font-size: 16px; color: var(--ink); display: block; margin-bottom: 3px; }
 .b-detail { font-size: 13.8px; color: var(--muted); display: block; line-height: 1.48; }
 .b-right { text-align: right; white-space: nowrap; }
-.b-price { display: block; font-weight: 700; font-size: 15.5px; color: var(--primary); }
+.b-price { display: block; font-weight: 700; font-size: 15.5px; color: var(--primary-on-dark); }
 .b-time { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
 
 .summary-box {
@@ -313,7 +314,7 @@ details.faq-item p {
   padding: 22px; display: grid; gap: 14px;
 }
 @media (min-width: 960px) { .summary-box { position: sticky; top: 96px; } }
-.sum-total { font-family: var(--font-display); font-size: 36px; font-weight: 700; line-height: 1; color: var(--primary); }
+.sum-total { font-family: var(--font-display); font-size: 36px; font-weight: 700; line-height: 1; color: var(--primary-on-dark); }
 .sum-meta { font-size: 13.5px; color: var(--muted); }
 .sum-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; font-size: 13.8px; }
 .sum-list li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--border); padding-bottom: 6px; }
@@ -926,7 +927,7 @@ if (modalForm) {
 const modalWaBtn = document.getElementById('modalWaBtn');
 if (modalWaBtn) {
   modalWaBtn.addEventListener('click', function() {
-    window.open(buildWaUrl(buildModalText()), '_blank', 'noopener,noreferrer');
+    if (window.__sfShowDemoToast) { window.__sfShowDemoToast(); }
   });
 }
 
@@ -1104,8 +1105,17 @@ recalcBeauty();
       h.indexOf("mailto:") === 0 ||
       h.indexOf("tel:") === 0 ||
       h.indexOf("wa.me") !== -1 ||
-      h.indexOf("whatsapp.com") !== -1
+      h.indexOf("whatsapp.com") !== -1 ||
+      h.indexOf("t.me/") !== -1 ||
+      h.indexOf("telegram.me/") !== -1
     );
+  }
+
+  function getBizContext() {
+    var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
+    var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
+    biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "эту компанию" : "this business");
+    return { isRu: isRu, biz: biz };
   }
 
   function showDemoToast(isRu, biz) {
@@ -1141,10 +1151,15 @@ recalcBeauty();
     }
   }
 
+  window.__sfShowDemoToast = function () {
+    var ctx = getBizContext();
+    showDemoToast(ctx.isRu, ctx.biz);
+  };
+
   function rewriteConfirmPanels() {
-    var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
-    var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
-    biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "этой компании" : "this business");
+    var ctx = getBizContext();
+    var isRu = ctx.isRu;
+    var biz = ctx.biz;
     var titleTxt = isRu
       ? "Демо-превью · Demo Preview Only · Ничего не отправлено"
       : "Demo Preview Only · Nothing Sent";
@@ -1225,16 +1240,22 @@ recalcBeauty();
   }, true);
 
   document.addEventListener("click", function (ev) {
+    var waBtn = ev.target && ev.target.closest ? ev.target.closest('button#modalWaBtn, .btn-wa, [onclick*="wa.me"], [data-wa]') : null;
+    if (waBtn && !waBtn.classList.contains("sf-preview-cta")) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      var ctxW = getBizContext();
+      showDemoToast(ctxW.isRu, ctxW.biz);
+      return;
+    }
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
     if (a) {
       var href = a.getAttribute("href") || "";
       if (isThirdPartyHref(href)) {
         ev.preventDefault();
-        ev.stopPropagation();
-        var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
-        var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
-        biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "эту компанию" : "this business");
-        showDemoToast(isRu, biz);
+        ev.stopImmediatePropagation();
+        var ctxA = getBizContext();
+        showDemoToast(ctxA.isRu, ctxA.biz);
         return;
       }
     }

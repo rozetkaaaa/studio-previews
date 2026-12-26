@@ -777,8 +777,17 @@ async function submitLeadToApi(payload) {
       h.indexOf("mailto:") === 0 ||
       h.indexOf("tel:") === 0 ||
       h.indexOf("wa.me") !== -1 ||
-      h.indexOf("whatsapp.com") !== -1
+      h.indexOf("whatsapp.com") !== -1 ||
+      h.indexOf("t.me/") !== -1 ||
+      h.indexOf("telegram.me/") !== -1
     );
+  }
+
+  function getBizContext() {
+    var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
+    var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
+    biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "эту компанию" : "this business");
+    return { isRu: isRu, biz: biz };
   }
 
   function showDemoToast(isRu, biz) {
@@ -814,10 +823,15 @@ async function submitLeadToApi(payload) {
     }
   }
 
+  window.__sfShowDemoToast = function () {
+    var ctx = getBizContext();
+    showDemoToast(ctx.isRu, ctx.biz);
+  };
+
   function rewriteConfirmPanels() {
-    var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
-    var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
-    biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "этой компании" : "this business");
+    var ctx = getBizContext();
+    var isRu = ctx.isRu;
+    var biz = ctx.biz;
     var titleTxt = isRu
       ? "Демо-превью · Demo Preview Only · Ничего не отправлено"
       : "Demo Preview Only · Nothing Sent";
@@ -898,16 +912,22 @@ async function submitLeadToApi(payload) {
   }, true);
 
   document.addEventListener("click", function (ev) {
+    var waBtn = ev.target && ev.target.closest ? ev.target.closest('button#modalWaBtn, .btn-wa, [onclick*="wa.me"], [data-wa]') : null;
+    if (waBtn && !waBtn.classList.contains("sf-preview-cta")) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      var ctxW = getBizContext();
+      showDemoToast(ctxW.isRu, ctxW.biz);
+      return;
+    }
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
     if (a) {
       var href = a.getAttribute("href") || "";
       if (isThirdPartyHref(href)) {
         ev.preventDefault();
-        ev.stopPropagation();
-        var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
-        var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
-        biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "эту компанию" : "this business");
-        showDemoToast(isRu, biz);
+        ev.stopImmediatePropagation();
+        var ctxA = getBizContext();
+        showDemoToast(ctxA.isRu, ctxA.biz);
         return;
       }
     }

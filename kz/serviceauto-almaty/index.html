@@ -34,6 +34,7 @@
   --border: #D9E0E9;
   --primary: #C91E1B;
   --primary-hover: #A91614;
+  --primary-on-dark: #F87171;
   --primary-ink: #FFFFFF;
   --primary-soft: rgba(201, 30, 27, 0.10);
   --accent: #997033;
@@ -226,13 +227,13 @@ details.faq-item p {
   min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 0;
 }
 .auto-nav { display: none; gap: 24px; font-size: 14px; font-weight: 600; color: #BCC5D3; }
-.auto-nav a:hover { color: var(--primary); }
+.auto-nav a:hover { color: var(--primary-on-dark); }
 @media (min-width: 940px) { .auto-nav { display: flex; } }
 .auto-phone {
   display: none; font-size: 13.5px; font-weight: 700; color: #FFFFFF;
   padding: 8px 13px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.22);
 }
-.auto-phone:hover { border-color: var(--primary); color: var(--primary); }
+.auto-phone:hover { border-color: var(--primary-on-dark); color: var(--primary-on-dark); }
 @media (min-width: 1120px) { .auto-phone { display: inline-flex; } }
 
 .garage-hero {
@@ -258,7 +259,7 @@ details.faq-item p {
   background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 10px; padding: 13px 14px;
 }
-.metric-val { display: block; font-family: var(--font-display); font-weight: 800; font-size: 20px; color: var(--primary); line-height: 1.15; }
+.metric-val { display: block; font-family: var(--font-display); font-weight: 800; font-size: 20px; color: #A91614; line-height: 1.15; }
 .metric-lbl { font-size: 12.5px; color: #B2BCCB; }
 .garage-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -311,7 +312,7 @@ details.faq-item p {
 .job-card.active .job-check { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
 .job-name { font-weight: 700; font-size: 15.5px; color: var(--ink); }
 .job-desc { font-size: 13.5px; color: var(--muted); line-height: 1.48; flex: 1; }
-.job-price { font-family: var(--font-display); font-weight: 800; font-size: 16px; color: var(--primary); }
+.job-price { font-family: var(--font-display); font-weight: 800; font-size: 16px; color: #A91614; }
 
 .est-panel {
   background: var(--surface); border: 1.5px solid var(--border); border-top: 4px solid var(--primary);
@@ -454,6 +455,48 @@ details.faq-item p {
   }
 }
 
+
+/* Fix Wave 7 (J6-SHOW-P1-01 & P2-01): Daylight 1-Col Diagnostic Bay Archetype (distinct from dark nnn-detailing) */
+.garage-hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EEF2F7 100%) !important;
+  color: #141A24 !important;
+  border-bottom: 1px solid #D9E0E9 !important;
+  padding: 46px 0 54px !important;
+}
+.garage-grid { grid-template-columns: 1fr !important; max-width: 960px; margin: 0 auto; text-align: center; gap: 28px !important; }
+.garage-hero h1 { color: #141A24 !important; margin-left: auto; margin-right: auto; max-width: 22ch; }
+.garage-lead { color: #475569 !important; margin-left: auto !important; margin-right: auto !important; }
+.garage-eyebrow { background: #FDE8E8 !important; color: #991B1B !important; border-left-color: #A91614 !important; }
+.garage-cta-row { justify-content: center !important; }
+.metric-tile { background: #FFFFFF !important; border: 1px solid #D9E0E9 !important; text-align: left; }
+.metric-lbl { color: #475569 !important; }
+.section-dark-bay { background: #11161F !important; color: #F4F6FA !important; border-top: 3px solid #C91E1B; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.section-dark-bay .sec-kicker { color: var(--primary-on-dark) !important; }
+.section-dark-bay .sec-h2 { color: #FFFFFF !important; }
+.section-dark-bay p { color: #CBD5E1 !important; }
+.section-dark-bay .bay-rule { background: #1B2330 !important; border-color: rgba(255,255,255,0.14) !important; }
+.section-dark-bay .bay-rule h3 { color: #FFFFFF !important; }
+.sa-cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
+.sa-cat-tab {
+  appearance: none; border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #141A24;
+  border-radius: 999px; padding: 8px 15px; min-height: 40px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.sa-cat-tab.active { background: #141A24; color: #FFFFFF; border-color: #141A24; }
+
+
+.garage-hero h1 { font-size: clamp(2.2rem, 4.3vw, 3.6rem) !important; }
+.sa-spec-section { background: #FFFFFF; border-bottom: 1px solid #D9E0E9; padding: 36px 0; }
+.spec-grid { display: grid; gap: 1px; background: #D9E0E9; border: 1px solid #D9E0E9; border-radius: 12px; overflow: hidden; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.spec-cell { background: #FFFFFF; padding: 18px 20px; }
+.spec-cell dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #515D6E; margin-bottom: 6px; }
+.spec-cell dd { margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 800; color: #141A24; }
+
+
+.garage-hero { min-height: 82vh !important; display: flex; align-items: center; }
+.garage-hero h1 { font-size: clamp(2.5rem, 4.6vw, 4rem) !important; }
+.section-dark-bay .bay-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+@media (max-width: 820px) { .section-dark-bay .bay-rules { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -509,18 +552,45 @@ details.faq-item p {
         <img src="../../assets/photos/auto_repair.jpg" width="1280" height="854" loading="eager" fetchpriority="high" decoding="async" alt="Мастер СТО ServiceAuto в Алматы проводит диагностику и ремонт автомобиля в сервисном боксе">
         <div class="garage-photo-bar">
           <span>ул. Омская, 125А (уг. пр. Рыскулова), Алматы</span>
-          <span style="color:var(--primary);">Пн–Сб 09:00–18:00</span>
+          <span style="color:var(--primary-on-dark);">Пн–Сб 09:00–18:00</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="services">
+  <section class="section section-dark-bay photo-strip" id="process">
+    <div class="wrap bay-grid">
+      <div class="bay-photo">
+        <img src="../../assets/photos/auto_detailing.jpg" width="1280" height="790" loading="lazy" decoding="async" alt="Чистый ремонтный бокс и осмотр автомобиля перед выдачей клиенту в Алматы">
+      </div>
+      <div>
+        <div class="sec-kicker">Удобный заезд на углу Рыскулова</div>
+        <h2 class="sec-h2">Как устроен ремонт на Омской, 125А</h2>
+        <p style="color:var(--muted);margin:0;">Когда заезжаете на замену колодок или диагностику, механик сначала осматривает машину на подъемнике и делит список на две части: что пора менять сейчас, а с чем можно отъездить еще сезон.</p>
+        <div class="bay-rules"><article class="bay-rule card"><h3>Показываем узлы наглядно</h3><p>Если не можете ждать в сервисе, механик сфотографирует изношенную деталь на подъемнике и отправит в WhatsApp.</p></div><article class="bay-rule card"><h3>Запчасти без беготни по рынкам</h3><p>По вашему VIN привезем оригинал или хороший аналог со склада в Алматы. Если запчасти уже куплены, спокойно поставим ваши.</p></div><article class="bay-rule card"><h3>Запись на конкретный час</h3><p>Бронируем свободный подъемник к вашему приезду, чтобы не терять полдня в живой очереди.</p></article></div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="sa-spec-section specs-section" id="specs" aria-label="Параметры бокса ServiceAuto">
+    <div class="wrap">
+      <dl class="spec-grid">
+        <div class="spec-cell"><dt>Подъемники в боксе</dt><dd>4 поста · до 4 тонн</dd></div>
+        <div class="spec-cell"><dt>Подбор запчастей</dt><dd>По VIN со складов Алматы</dd></div>
+        <div class="spec-cell"><dt>Согласование сметы</dt><dd>Фиксируем до начала работ</dd></div>
+        <div class="spec-cell"><dt>Гарантия на ремонт</dt><dd>Заказ-наряд на все узлы</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section card-grid-section" id="services">
     <div class="wrap">
       <div class="sec-kicker">Онлайн-калькулятор в тенге</div>
       <h2 class="sec-h2">Предварительный расчет ремонта и ТО</h2>
       <p style="color:var(--muted);max-width:60ch;margin:0;">Отметьте тип машины и нужные работы, чтобы увидеть ориентир по цене. Точную смету назовем после осмотра на подъемнике.</p>
 
+      <div class="sa-cat-tabs" id="saCatTabs" role="tablist" aria-label="Фильтр направлений сервиса"><button type="button" class="sa-cat-tab active" role="tab" aria-selected="true" data-sa-cat="all">Все работы</button><button type="button" class="sa-cat-tab" role="tab" aria-selected="false" data-sa-cat="diag">Диагностика и ТО</button><button type="button" class="sa-cat-tab" role="tab" aria-selected="false" data-sa-cat="mech">Ходовая и ДВС</button></div>
       <div class="auto-calc-grid">
         <div>
           <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:10px;">Шаг 1. Класс автомобиля</div>
@@ -541,7 +611,7 @@ details.faq-item p {
     <span class="job-check" aria-hidden="true">+</span>
   </div>
   <span class="job-name">Компьютерная диагностика</span>
-  <span class="job-desc">Считываем ошибки блоков, проверяем датчики, зажигание и осматриваем подвеску перед началом ремонта.</span>
+  <span class="job-desc">Считываем ошибки блоков, проверяем датчики с зажиганием и осматриваем подвеску перед началом ремонта.</span>
   <span class="job-price" data-base-price="7000">от 7 000 ₸</span>
 </button><button type="button" class="job-card active" data-job-name="Замена масла и плановое ТО" data-job-price="10000" aria-pressed="true">
   <div class="job-top">
@@ -549,7 +619,7 @@ details.faq-item p {
     <span class="job-check" aria-hidden="true">+</span>
   </div>
   <span class="job-name">Замена масла и плановое ТО</span>
-  <span class="job-desc">Меняем моторное масло, масляный, воздушный и салонный фильтры, проверяем уровень технических жидкостей.</span>
+  <span class="job-desc">Меняем моторное масло, масляный с воздушным и салонным фильтры, проверяем уровень технических жидкостей.</span>
   <span class="job-price" data-base-price="10000">от 10 000 ₸</span>
 </button><button type="button" class="job-card" data-job-name="Ремонт ходовой части" data-job-price="12000" aria-pressed="false">
   <div class="job-top">
@@ -586,7 +656,7 @@ details.faq-item p {
 </button></div>
         </div>
 
-        <aside class="est-panel" aria-label="Расчет сметы">
+        <form class="est-panel" aria-label="Расчет сметы" onsubmit="return false;">
           <div>
             <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:4px;">Предварительная смета</div>
             <div class="est-total" id="estTotal">0 ₸</div>
@@ -608,30 +678,8 @@ details.faq-item p {
           </div>
           <button type="button" class="btn btn-primary btn-block" id="autoSubmitBtn">Зафиксировать смету и время</button>
           <div class="lead-confirm" id="autoConfirm" hidden aria-live="polite"></div>
-        </aside>
+        </form>
       </div>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="process">
-    <div class="wrap bay-grid">
-      <div class="bay-photo">
-        <img src="../../assets/photos/auto_detailing.jpg" width="1280" height="790" loading="lazy" decoding="async" alt="Чистый ремонтный бокс и осмотр автомобиля перед выдачей клиенту в Алматы">
-      </div>
-      <div>
-        <div class="sec-kicker">Удобный заезд на углу Рыскулова</div>
-        <h2 class="sec-h2">Как устроен ремонт на Омской, 125А</h2>
-        <p style="color:var(--muted);margin:0;">Когда заезжаете на замену колодок или диагностику, механик сначала осматривает машину на подъемнике и делит список на две части: что пора менять сейчас, а с чем можно отъездить еще сезон.</p>
-        <div class="bay-rules"><div class="bay-rule"><h3>Показываем узлы наглядно</h3><p>Если не можете ждать в сервисе, механик сфотографирует изношенную деталь на подъемнике и отправит в WhatsApp.</p></div><div class="bay-rule"><h3>Запчасти без беготни по рынкам</h3><p>По вашему VIN привезем оригинал или хороший аналог со склада в Алматы. Если запчасти уже куплены, спокойно поставим ваши.</p></div><div class="bay-rule"><h3>Запись на конкретный час</h3><p>Бронируем свободный подъемник к вашему приезду, чтобы не терять полдня в живой очереди.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="wrap" style="max-width:860px;">
-      <div class="sec-kicker">Частые вопросы автовладельцев</div>
-      <h2 class="sec-h2" style="margin-bottom:20px;">Вопросы про заезд, запчасти и сроки</h2>
-      <div class="faq-list"><details class="faq-item" open><summary>Как удобнее заехать на СТО ServiceAuto со стороны Рыскулова?</summary><p>Боксы находятся по адресу ул. Омская, 125А, прямо на углу проспекта Рыскулова. Точку легко открыть в 2GIS, заезд широкий и для седанов, и для кроссоверов.</p></details><details class="faq-item"><summary>Обязательно покупать запчасти у вас или можно привезти свои?</summary><p>Как вам удобнее. Можем поставить ваши детали или сами заказать нужные запчасти по VIN с гарантией на установку.</p></details><details class="faq-item"><summary>Сколько по времени идет замена ремня ГРМ?</summary><p>Зависит от модели мотора, обычно от 2,5 до 5 часов. Если приехать утром, почти всегда отдаем готовую машину в тот же день.</p></details><details class="faq-item"><summary>Как быстро занять свободный подъемник?</summary><p>Напишите марку, год авто и что беспокоит в WhatsApp на +7 (701) 746-59-75 или оставьте заявку здесь. Подберем ближайшее окно с понедельника по субботу.</p></details></div>
     </div>
   </section>
 
@@ -653,6 +701,14 @@ details.faq-item p {
           <div class="contact-v"><a href="tel:+77017465975" style="color:var(--primary);">+7 (701) 746-59-75</a></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap" style="max-width:860px;">
+      <div class="sec-kicker">Частые вопросы автовладельцев</div>
+      <h2 class="sec-h2" style="margin-bottom:20px;">Вопросы про запись в бокс и поставку запчастей</h2>
+      <div class="faq-list"><details class="faq-item" open><summary>Как удобнее заехать на СТО ServiceAuto со стороны Рыскулова?</summary><p>Боксы находятся по адресу ул. Омская, 125А, прямо на углу проспекта Рыскулова. Точку легко открыть в 2GIS, заезд широкий и для седанов, и для кроссоверов.</p></details><details class="faq-item"><summary>Обязательно покупать запчасти у вас или можно привезти свои?</summary><p>Как вам удобнее. Можем поставить ваши детали или сами заказать нужные запчасти по VIN с гарантией на установку.</p></details><details class="faq-item"><summary>Сколько по времени идет замена ремня ГРМ?</summary><p>Зависит от модели мотора, обычно от 2,5 до 5 часов. Если приехать утром, почти всегда отдаем готовую машину в тот же день.</p></details><details class="faq-item"><summary>Как быстро занять свободный подъемник?</summary><p>Напишите марку, год авто и что беспокоит в WhatsApp на +7 (701) 746-59-75 или оставьте заявку здесь. Подберем ближайшее окно с понедельника по субботу.</p></details></div>
     </div>
   </section>
 </main>
@@ -937,7 +993,7 @@ if (modalForm) {
 const modalWaBtn = document.getElementById('modalWaBtn');
 if (modalWaBtn) {
   modalWaBtn.addEventListener('click', function() {
-    window.open(buildWaUrl(buildModalText()), '_blank', 'noopener,noreferrer');
+    if (window.__sfShowDemoToast) { window.__sfShowDemoToast(); }
   });
 }
 
@@ -1115,8 +1171,17 @@ recalcAuto();
       h.indexOf("mailto:") === 0 ||
       h.indexOf("tel:") === 0 ||
       h.indexOf("wa.me") !== -1 ||
-      h.indexOf("whatsapp.com") !== -1
+      h.indexOf("whatsapp.com") !== -1 ||
+      h.indexOf("t.me/") !== -1 ||
+      h.indexOf("telegram.me/") !== -1
     );
+  }
+
+  function getBizContext() {
+    var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
+    var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
+    biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "эту компанию" : "this business");
+    return { isRu: isRu, biz: biz };
   }
 
   function showDemoToast(isRu, biz) {
@@ -1152,10 +1217,15 @@ recalcAuto();
     }
   }
 
+  window.__sfShowDemoToast = function () {
+    var ctx = getBizContext();
+    showDemoToast(ctx.isRu, ctx.biz);
+  };
+
   function rewriteConfirmPanels() {
-    var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
-    var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
-    biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "этой компании" : "this business");
+    var ctx = getBizContext();
+    var isRu = ctx.isRu;
+    var biz = ctx.biz;
     var titleTxt = isRu
       ? "Демо-превью · Demo Preview Only · Ничего не отправлено"
       : "Demo Preview Only · Nothing Sent";
@@ -1236,16 +1306,22 @@ recalcAuto();
   }, true);
 
   document.addEventListener("click", function (ev) {
+    var waBtn = ev.target && ev.target.closest ? ev.target.closest('button#modalWaBtn, .btn-wa, [onclick*="wa.me"], [data-wa]') : null;
+    if (waBtn && !waBtn.classList.contains("sf-preview-cta")) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      var ctxW = getBizContext();
+      showDemoToast(ctxW.isRu, ctxW.biz);
+      return;
+    }
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
     if (a) {
       var href = a.getAttribute("href") || "";
       if (isThirdPartyHref(href)) {
         ev.preventDefault();
-        ev.stopPropagation();
-        var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
-        var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
-        biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "эту компанию" : "this business");
-        showDemoToast(isRu, biz);
+        ev.stopImmediatePropagation();
+        var ctxA = getBizContext();
+        showDemoToast(ctxA.isRu, ctxA.biz);
         return;
       }
     }
@@ -1258,6 +1334,25 @@ recalcAuto();
   }, true);
 })();
 
+
+(function () {
+  var tabs = document.getElementById("saCatTabs");
+  if (!tabs) return;
+  tabs.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".sa-cat-tab");
+    if (!b) return;
+    var cat = b.getAttribute("data-sa-cat") || "all";
+    tabs.querySelectorAll(".sa-cat-tab").forEach(function (t) {
+      var on = t === b;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll(".job-card").forEach(function (card, idx) {
+      var show = cat === "all" || (cat === "diag" && idx < 2) || (cat === "mech" && idx >= 2);
+      card.style.display = show ? "" : "none";
+    });
+  });
+})();
 </script>
 </body>
 </html>

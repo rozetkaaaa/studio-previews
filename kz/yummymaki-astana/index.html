@@ -316,7 +316,7 @@ details.faq-item p {
   background: var(--primary-soft); color: var(--primary);
 }
 .progress-track { height: 7px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; }
-.progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s ease; }
+.progress-fill { height: 100%; width: 100%; background: var(--primary); transform-origin: left center; transform: scaleX(0); transition: transform 0.2s ease; }
 .cart-items { display: grid; gap: 8px; min-height: 44px; }
 .cart-row { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding-bottom: 6px; border-bottom: 1px dashed var(--border); }
 .cart-empty { margin: 0; font-size: 13.5px; color: var(--muted); }
@@ -1016,7 +1016,7 @@ if (modalForm) {
 const modalWaBtn = document.getElementById('modalWaBtn');
 if (modalWaBtn) {
   modalWaBtn.addEventListener('click', function() {
-    window.open(buildWaUrl(buildModalText()), '_blank', 'noopener,noreferrer');
+    if (window.__sfShowDemoToast) { window.__sfShowDemoToast(); }
   });
 }
 
@@ -1065,7 +1065,7 @@ function renderCart() {
   if (mobileCartBtn) mobileCartBtn.textContent = count > 0 ? ('Заказ · ' + fmtKzt(total)) : 'Корзина · 0 ₸';
 
   const pct = Math.min(100, Math.round((total / CFG.freeThreshold) * 100));
-  freeBarEl.style.width = pct + '%';
+  freeBarEl.style.transform = 'scaleX(' + (Math.min(100, Math.max(0, parseFloat(pct + '%') || 0)) / 100) + ')';
   if (delivMode === 'Самовывоз') {
     freeMsgEl.textContent = 'Самовывоз: соберем заказ точно к вашему приезду';
   } else if (total >= CFG.freeThreshold) {
@@ -1233,8 +1233,17 @@ renderCart();
       h.indexOf("mailto:") === 0 ||
       h.indexOf("tel:") === 0 ||
       h.indexOf("wa.me") !== -1 ||
-      h.indexOf("whatsapp.com") !== -1
+      h.indexOf("whatsapp.com") !== -1 ||
+      h.indexOf("t.me/") !== -1 ||
+      h.indexOf("telegram.me/") !== -1
     );
+  }
+
+  function getBizContext() {
+    var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
+    var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
+    biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "эту компанию" : "this business");
+    return { isRu: isRu, biz: biz };
   }
 
   function showDemoToast(isRu, biz) {
@@ -1270,10 +1279,15 @@ renderCart();
     }
   }
 
+  window.__sfShowDemoToast = function () {
+    var ctx = getBizContext();
+    showDemoToast(ctx.isRu, ctx.biz);
+  };
+
   function rewriteConfirmPanels() {
-    var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
-    var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
-    biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "этой компании" : "this business");
+    var ctx = getBizContext();
+    var isRu = ctx.isRu;
+    var biz = ctx.biz;
     var titleTxt = isRu
       ? "Демо-превью · Demo Preview Only · Ничего не отправлено"
       : "Demo Preview Only · Nothing Sent";
@@ -1354,16 +1368,22 @@ renderCart();
   }, true);
 
   document.addEventListener("click", function (ev) {
+    var waBtn = ev.target && ev.target.closest ? ev.target.closest('button#modalWaBtn, .btn-wa, [onclick*="wa.me"], [data-wa]') : null;
+    if (waBtn && !waBtn.classList.contains("sf-preview-cta")) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      var ctxW = getBizContext();
+      showDemoToast(ctxW.isRu, ctxW.biz);
+      return;
+    }
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
     if (a) {
       var href = a.getAttribute("href") || "";
       if (isThirdPartyHref(href)) {
         ev.preventDefault();
-        ev.stopPropagation();
-        var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
-        var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
-        biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "эту компанию" : "this business");
-        showDemoToast(isRu, biz);
+        ev.stopImmediatePropagation();
+        var ctxA = getBizContext();
+        showDemoToast(ctxA.isRu, ctxA.biz);
         return;
       }
     }
