@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html data-build="v8-20261226" lang="en">
+<html data-build="v9-20261226" lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aslan Gomma — Reels Showreel &amp; 9:16 Editing</title>
+  <title>Aslan Gomma | Reels Showreel &amp; 9:16 Editing</title>
   <meta name="description" content="Vertical 9:16 talking-head Reels &amp; Shorts showcase by Aslan Gomma: tight pause cuts, niche styling, and clean spoken audio. Fixed-scope delivery, 48h paid pilot available." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#060608" />
   <link rel="canonical" href="https://rozetkaaaa.github.io/studio-previews/showreel/" />
   <meta property="og:type" content="video.other" />
-  <meta property="og:title" content="Шоурил и монтаж Reels — 9:16" />
-  <meta property="og:description" content="Пять примеров вертикального монтажа 9:16: шоурил и четыре нишевых ролика с реальными спикерами." />
+  <meta property="og:title" content="Aslan Gomma | Reels Showreel &amp; 9:16 Editing" />
+  <meta property="og:description" content="Five vertical 9:16 editing examples: one 20s flagship showreel plus four full niche edits with real live speakers." />
   <meta property="og:url" content="https://rozetkaaaa.github.io/studio-previews/showreel/" />
   <meta property="og:image" content="https://rozetkaaaa.github.io/studio-previews/showreel/sample_frame.png" />
   <meta property="og:video" content="https://rozetkaaaa.github.io/studio-previews/showreel/showreel_commercial_1080x1920.mp4" />
@@ -21,21 +21,22 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Вертикальный шоурил и монтаж Reels 9:16",
+    "name": "Aslan Gomma | Vertical 9:16 Reels Showreel",
     "url": "https://rozetkaaaa.github.io/studio-previews/showreel/",
-    "description": "Примеры коммерческого монтажа вертикальных роликов 9:16 с реальными спикерами для косметики, стройки, tech-стартапов и лайфстайла."
+    "description": "Commercial 9:16 talking-head Reels edits with real speakers across skincare, construction, tech founders, and lifestyle channels."
   }
   </script>
   <style>
     :root {
+      color-scheme: dark;
       --bg: #060608;
       --ink: #f5f5f7;
-      --ink-soft: rgba(245, 245, 247, 0.72);
-      --muted: rgba(245, 245, 247, 0.48);
-      --hairline: rgba(255, 255, 255, 0.08);
-      --hairline-strong: rgba(255, 255, 255, 0.16);
-      --glass: rgba(255, 255, 255, 0.045);
-      --glass-hover: rgba(255, 255, 255, 0.085);
+      --ink-soft: rgba(245, 245, 247, 0.78);
+      --muted: rgba(245, 245, 247, 0.66);
+      --hairline: rgba(255, 255, 255, 0.10);
+      --hairline-strong: rgba(255, 255, 255, 0.20);
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-hover: rgba(255, 255, 255, 0.095);
       --accent: #f3efe8;
       --glow-rgb: 243, 239, 232;
       --glow-secondary-rgb: 196, 188, 174;
@@ -93,19 +94,18 @@
     }
 
     .ambient-orb--primary {
-      width: min(780px, 88vw);
-      height: min(780px, 88vw);
-      left: 24%;
-      top: 52%;
-      transform: translate(-50%, -50%);
+      width: min(640px, 82vw);
+      height: min(640px, 82vw);
+      left: 4%;
+      top: 14%;
       background: radial-gradient(circle, rgba(var(--glow-rgb), 0.24) 0%, rgba(var(--glow-rgb), 0.07) 46%, transparent 72%);
     }
 
     .ambient-orb--secondary {
-      width: min(640px, 78vw);
-      height: min(640px, 78vw);
-      right: -8%;
-      top: -12%;
+      width: min(500px, 72vw);
+      height: min(500px, 72vw);
+      right: 2%;
+      top: 2%;
       background: radial-gradient(circle, rgba(var(--glow-secondary-rgb), 0.14) 0%, transparent 70%);
     }
 
@@ -137,12 +137,13 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      min-height: 40px;
       color: var(--ink-soft);
       text-decoration: none;
       font-size: 0.875rem;
       font-weight: 500;
       letter-spacing: -0.01em;
-      padding: 8px 0;
+      padding: 8px 4px;
       transition: color 0.2s ease, transform 0.2s var(--ease-cinema);
     }
 
@@ -175,10 +176,12 @@
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.04em;
-      padding: 5px 11px;
+      min-width: 38px;
+      min-height: 36px;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       transition: color 0.2s ease, background 0.2s ease;
@@ -324,15 +327,16 @@
     .scrubber-track {
       position: relative;
       width: 100%;
-      height: 2.5px;
+      height: 3px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.24);
       overflow: hidden;
-      transition: height 0.16s ease;
+      transform-origin: center;
+      transition: transform 0.16s ease;
     }
 
     .scrubber-hit:hover .scrubber-track {
-      height: 4px;
+      transform: scaleY(1.6);
     }
 
     .scrubber-fill {
@@ -364,9 +368,9 @@
       appearance: none;
       border: none;
       background: transparent;
-      color: rgba(255, 255, 255, 0.86);
-      width: 30px;
-      height: 30px;
+      color: rgba(255, 255, 255, 0.9);
+      width: 36px;
+      height: 36px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -386,11 +390,11 @@
     }
 
     .timecode {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 0.02em;
       font-variant-numeric: tabular-nums;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.8);
     }
 
     /* Right Column: Floating Editorial Column (Zero SaaS Card Boxes) */
@@ -481,7 +485,7 @@
     }
 
     .strip-sep {
-      color: rgba(255, 255, 255, 0.22);
+      color: rgba(245, 245, 247, 0.6);
       user-select: none;
     }
 
@@ -617,16 +621,19 @@
     }
 
     .delivery-meta {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
       letter-spacing: 0.01em;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 4px 8px;
     }
 
     .delivery-meta a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
       color: var(--ink-soft);
       text-decoration: underline;
       text-decoration-color: var(--hairline-strong);
@@ -816,8 +823,8 @@
 
     @media (max-width: 780px) {
       .ambient-orb--primary {
-        left: 50%;
-        top: 32%;
+        left: 9%;
+        top: 12%;
       }
       .stage-shell {
         align-items: flex-start;
@@ -878,6 +885,23 @@
         display: none;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      :root { color-scheme: light !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .ambient-layer, .grain-layer, .play-orb, .cinema-controls, .toast, .lang-switch { display: none !important; }
+      .reel-title, .reel-caption, .edit-strip, .delivery-meta, .delivery-meta a, .back-link { color: #0f172a !important; }
+      .cta-btn { border: 1px solid #0f172a !important; color: #0f172a !important; background: #ffffff !important; }
+    }
   </style>
 </head>
 <body>
@@ -890,16 +914,16 @@
   <header class="topbar">
     <a class="back-link" id="back-link" href="../portfolio/">
       <span class="back-arrow" aria-hidden="true">&larr;</span>
-      <span id="back-label">Портфолио</span>
+      <span id="back-label">Portfolio</span>
     </a>
     <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" id="lang-ru" data-lang="ru" aria-pressed="true">RU</button>
-      <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" class="lang-btn" id="lang-ru" data-lang="ru" aria-pressed="false">RU</button>
+      <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
     </div>
   </header>
 
   <main class="stage-shell">
-    <section class="cinema-grid" aria-label="Просмотр роликов 9:16">
+    <section class="cinema-grid" id="cinema-grid" aria-label="9:16 Reels Showcase">
       <!-- Left: Near-bezel-less 9:16 Cinema Video Player -->
       <div class="player-column">
         <div class="cinema-frame" id="cinema-frame">
@@ -910,24 +934,24 @@
             preload="metadata"
             poster="./sample_frame.png"
             src="./showreel_commercial_1080x1920.mp4"
-            aria-label="Плеер вертикального ролика 9:16"
+            aria-label="9:16 vertical reel video player"
           ></video>
 
-          <button type="button" class="play-orb" id="play-orb" aria-label="Воспроизвести видео">
+          <button type="button" class="play-orb" id="play-orb" aria-label="Play video">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
             </svg>
           </button>
 
           <div class="cinema-controls" id="cinema-controls">
-            <div class="scrubber-hit" id="scrubber" role="slider" tabindex="0" aria-label="Позиция видео" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="scrubber-hit" id="scrubber" role="slider" tabindex="0" aria-label="Video timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <div class="scrubber-track">
                 <div class="scrubber-fill" id="scrubber-fill"></div>
               </div>
             </div>
             <div class="controls-row">
               <div class="controls-left">
-                <button type="button" class="icon-ctrl" id="ctrl-play" aria-label="Пауза или воспроизведение">
+                <button type="button" class="icon-ctrl" id="ctrl-play" aria-label="Play or pause">
                   <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z" />
                   </svg>
@@ -936,10 +960,10 @@
                     <rect x="14" y="5" width="4" height="14" rx="1" />
                   </svg>
                 </button>
-                <span class="timecode" id="timecode">0:00 / 0:00</span>
+                <span class="timecode" id="timecode">0:00 / 0:20</span>
               </div>
               <div class="controls-right">
-                <button type="button" class="icon-ctrl" id="ctrl-mute" aria-label="Звук">
+                <button type="button" class="icon-ctrl" id="ctrl-mute" aria-label="Toggle sound">
                   <svg id="icon-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M11 5L6 9H3v6h3l5 4V5z" />
                     <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
@@ -951,7 +975,7 @@
                     <line x1="16" y1="9" x2="22" y2="15" />
                   </svg>
                 </button>
-                <button type="button" class="icon-ctrl" id="ctrl-fs" aria-label="На весь экран">
+                <button type="button" class="icon-ctrl" id="ctrl-fs" aria-label="Fullscreen">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="15 3 21 3 21 9" />
                     <polyline points="9 21 3 21 3 15" />
@@ -972,13 +996,13 @@
             <span class="reel-index-dot" aria-hidden="true"></span>
             <span id="reel-counter">01 / 05</span>
           </div>
-          <h1 class="reel-title" id="reel-title">Главный шоурил</h1>
-          <p class="reel-caption" id="reel-caption">Четыре живых спикера, чистый темп и свой стиль.</p>
+          <h1 class="reel-title" id="reel-title">Flagship 9:16 Talking-Head Reels Showreel</h1>
+          <p class="reel-caption" id="reel-caption">Four live speakers edited from 282 seconds of raw footage into a tight 20-second reel with balanced room audio and custom niche styling.</p>
         </div>
 
         <div class="edit-strip" id="edit-strip" aria-live="polite"></div>
 
-        <div class="niche-pills" id="niche-pills" role="tablist" aria-label="Выбор ролика"></div>
+        <div class="niche-pills" id="niche-pills" role="tablist" aria-label="Select a reel"></div>
 
         <div class="action-row">
           <a class="cta-btn cta-tg" id="btn-email" href="mailto:aslangomma@gmail.com?subject=Reels%20Editing%20Inquiry">
@@ -997,11 +1021,11 @@
             <span id="copy-email-label">Copy Email</span>
           </button>
 
-          <a class="cta-btn cta-wa" id="btn-tg" href="#" target="_blank" rel="noopener noreferrer" hidden style="display:none;">
+          <a class="cta-btn cta-wa" id="btn-tg" href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M21.42 4.31a1.1 1.1 0 0 0-1.15-.17L2.9 11.17a1.05 1.05 0 0 0 .06 1.97l4.38 1.54 1.66 5.23a1.02 1.02 0 0 0 1.71.4l2.43-2.5 4.46 3.27a1.12 1.12 0 0 0 1.75-.67l2.63-14.95a1.1 1.1 0 0 0-.56-1.15zM9.2 14.37l8.58-6.48-6.64 7.75-.34 2.75-1.14-3.63-.46-.39z" />
             </svg>
-            <span id="tg-label">Telegram</span>
+            <span id="tg-label">Telegram @r_rozetka</span>
           </a>
 
           <a class="download-link" id="btn-download" href="./showreel_commercial_1080x1920.mp4" download="showreel_commercial_1080x1920.mp4" title="Download MP4">
@@ -1015,9 +1039,11 @@
         </div>
 
         <div class="delivery-meta">
-          <span id="delivery-note">Fixed-scope delivery · 48h paid pilot available</span>
+          <span id="delivery-note">Fixed-scope delivery. 48h paid pilot available before scaling.</span>
           <span aria-hidden="true">&middot;</span>
           <a href="mailto:aslangomma@gmail.com">aslangomma@gmail.com</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">@r_rozetka</a>
         </div>
       </div>
     </section>
@@ -1053,15 +1079,15 @@
         },
         ru: {
           pill: "Шоурил",
-          title: "Главный шоурил",
-          caption: "Четыре живых спикера, чистый темп и свой стиль.",
+          title: "Главный шоурил вертикального монтажа Reels 9:16",
+          caption: "Четыре живых спикера, 18 вырезанных пауз и свой стиль под каждую нишу.",
           styleTag: "4 нишевых стиля",
           inquiry: "Здравствуйте! Посмотрел примеры монтажа, хочу обсудить ролики для моего проекта."
         },
         en: {
           pill: "Showreel",
-          title: "Flagship Showreel",
-          caption: "Four live speakers, tight pacing, custom visual style.",
+          title: "Flagship 9:16 Talking-Head Reels Showreel",
+          caption: "Four live speakers edited from 282 seconds of raw footage into a tight 20-second reel with balanced room audio and custom niche styling.",
           styleTag: "4 niche styles",
           inquiry: "Hi! I just watched your Reels showcase and would like to discuss short-form edits for my project."
         }
@@ -1198,19 +1224,27 @@
 
     const UI_STRINGS = {
       ru: {
-        pageTitle: "Шоурил и монтаж Reels — 9:16",
+        pageTitle: "Шоурил и монтаж Reels 9:16 | Aslan Gomma",
         back: "Портфолио",
         emailBtn: "Написать на почту",
         copyEmail: "Скопировать email",
-        emailCopied: "Email скопирован ✓",
-        tg: "Telegram",
-        deliveryNote: "Прямой монтаж · черновой показ до финальной оплаты",
+        emailCopied: "Email скопирован",
+        tg: "Telegram @r_rozetka",
+        deliveryNote: "Прямой монтаж. Черновой показ до финальной оплаты.",
         dlTitle: "Скачать MP4",
         rawLabel: "Исходник",
         finalLabel: "Готовый",
         aggPrefix: "4 спикера",
         aggFinal: "шоурил",
         secUnit: "с",
+        ariaGrid: "Просмотр роликов 9:16",
+        ariaPlayer: "Плеер вертикального ролика 9:16",
+        ariaPlayOrb: "Воспроизвести видео",
+        ariaScrubber: "Позиция видео",
+        ariaCtrlPlay: "Пауза или воспроизведение",
+        ariaCtrlMute: "Звук",
+        ariaCtrlFs: "На весь экран",
+        ariaPills: "Выбор ролика",
         pausesWord: (n) => {
           const mod10 = n % 10;
           const mod100 = n % 100;
@@ -1223,19 +1257,27 @@
         openedEmailToast: "Открываю почту (aslangomma@gmail.com)"
       },
       en: {
-        pageTitle: "Aslan Gomma — Reels Showreel & 9:16 Editing",
+        pageTitle: "Aslan Gomma | Reels Showreel & 9:16 Editing",
         back: "Portfolio",
         emailBtn: "Email aslangomma@gmail.com",
         copyEmail: "Copy Email",
-        emailCopied: "Email Copied ✓",
-        tg: "Telegram",
-        deliveryNote: "Fixed-scope delivery · 48h paid pilot available",
+        emailCopied: "Email Copied",
+        tg: "Telegram @r_rozetka",
+        deliveryNote: "Fixed-scope delivery. 48h paid pilot available before scaling.",
         dlTitle: "Download MP4",
         rawLabel: "Raw",
         finalLabel: "Final",
         aggPrefix: "4 speakers",
         aggFinal: "showreel",
         secUnit: "s",
+        ariaGrid: "9:16 Reels Showcase",
+        ariaPlayer: "9:16 vertical reel video player",
+        ariaPlayOrb: "Play video",
+        ariaScrubber: "Video timeline",
+        ariaCtrlPlay: "Play or pause",
+        ariaCtrlMute: "Toggle sound",
+        ariaCtrlFs: "Fullscreen",
+        ariaPills: "Select a reel",
         pausesWord: (n) => (n === 1 ? "1 pause cut" : `${n} pauses cut`),
         emailSubjectPrefix: "Reels Editing Inquiry: ",
         copiedEmailToast: "Email copied: aslangomma@gmail.com",
@@ -1536,6 +1578,15 @@
       tgLabelEl.textContent = ui.tg;
       deliveryNoteEl.textContent = ui.deliveryNote;
       btnDownloadEl.title = ui.dlTitle;
+      const gridEl = document.getElementById("cinema-grid");
+      if (gridEl) gridEl.setAttribute("aria-label", ui.ariaGrid);
+      videoEl.setAttribute("aria-label", ui.ariaPlayer);
+      playOrbEl.setAttribute("aria-label", ui.ariaPlayOrb);
+      scrubberEl.setAttribute("aria-label", ui.ariaScrubber);
+      ctrlPlayEl.setAttribute("aria-label", ui.ariaCtrlPlay);
+      ctrlMuteEl.setAttribute("aria-label", ui.ariaCtrlMute);
+      ctrlFsEl.setAttribute("aria-label", ui.ariaCtrlFs);
+      pillsEl.setAttribute("aria-label", ui.ariaPills);
       langRuBtn.setAttribute("aria-pressed", lang === "ru" ? "true" : "false");
       langEnBtn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
 

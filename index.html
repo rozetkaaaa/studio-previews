@@ -1,33 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" data-build="v7-1796891224">
+<html lang="en" data-build="v9-20261226">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Live Client Previews — Websites, Portfolio &amp; Talking-Head Reels</title>
-  <meta name="description" content="Explore 31 custom local-business websites (15 global and 16 Almaty &amp; Astana), my 4-path portfolio, and 4 real-speaker 9:16 Reels." />
+  <title>Live Client Previews | Websites, Portfolio &amp; Talking-Head Reels</title>
+  <meta name="description" content="Explore 31 custom local-business websites (15 global and 16 Almaty &amp; Astana), a 4-path specialist portfolio, and 4 real-speaker 9:16 Reels." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://rozetkaaaa.github.io/studio-previews/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Live Client Previews — Websites, Portfolio &amp; Talking-Head Reels" />
-  <meta property="og:description" content="Browse 31 client websites, interactive web &amp; bot demos, and 4 real talking-head vertical Reels." />
+  <meta property="og:title" content="Live Client Previews | Websites, Portfolio &amp; Talking-Head Reels" />
+  <meta property="og:description" content="Browse 31 client websites, interactive web and bot demos, and 4 real talking-head vertical Reels." />
   <meta property="og:url" content="https://rozetkaaaa.github.io/studio-previews/" />
   <meta property="og:image" content="https://rozetkaaaa.github.io/studio-previews/showreel/sample_frame.png" />
   <style>
     :root {
+      color-scheme: dark;
       --bg: #060608;
       --surface: #101218;
       --surface-hover: #161922;
       --border: rgba(255, 255, 255, 0.09);
       --border-strong: rgba(255, 255, 255, 0.22);
       --ink: #f5f5f7;
-      --muted: #98a2b3;
+      --muted: #a6b0c3;
       --gold: #e5c382;
       --cyan: #38bdf8;
       --emerald: #34d399;
       --rose: #f2a7b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { overflow-x: hidden; }
+    html, body { overflow-x: clip; }
     body {
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
@@ -74,9 +75,13 @@
       background: var(--surface-hover);
       border-color: var(--border-strong);
     }
+    :is(a, button):focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
     .badge {
       display: inline-block; width: fit-content;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
       padding: 4px 10px; border-radius: 999px;
     }
     .b-gold { background: rgba(229, 195, 130, 0.14); color: var(--gold); }
@@ -92,18 +97,38 @@
     footer {
       margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-      color: var(--muted); font-size: 0.84rem;
+      color: var(--muted); font-size: 0.86rem;
     }
-    footer a { color: var(--ink); text-decoration: none; }
+    footer a {
+      color: var(--ink); text-decoration: none;
+      display: inline-flex; align-items: center; min-height: 36px;
+    }
     footer a:hover { text-decoration: underline; }
+    .footer-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .card:hover { transform: none; }
+    }
+    @media print {
+      :root { color-scheme: light !important; }
+      body { background: #ffffff !important; color: #0f172a !important; padding: 16px; }
+      .card { background: #ffffff !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+      .lead, .card p, footer { color: #334155 !important; }
+      .badge, .eyebrow { color: #0f172a !important; background: #f1f5f9 !important; border: 1px solid #cbd5e1 !important; }
+      footer a { color: #0f172a !important; }
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
     <div class="eyebrow">Live Previews &middot; 31 Client Sites &amp; 4 Real-Speaker Reels</div>
-    <h1>Live Client Previews</h1>
+    <h1>Live Client Websites and Vertical Reels</h1>
     <p class="lead">
-      I build fast mobile websites for local businesses, edit talking-head vertical Reels with clean sound and niche motion design, and build Telegram bots and contact tables.
+      Inspect real client work before committing to any scope. I build fast mobile websites for local businesses, edit talking-head 9:16 Reels with balanced room audio, and deliver Telegram booking bots plus clean Excel data tables.
     </p>
 
     <section class="grid" aria-label="Showcase sections">
@@ -111,7 +136,7 @@
         <div>
           <span class="badge b-gold">15 Global Sites</span>
           <h2>Global Client Websites</h2>
-          <p>Live business sites for dental clinics, restaurants, plumbing &amp; home trades, legal practices, and aesthetic clinics in the US, UK, Canada, Australia, and Dubai.</p>
+          <p>Live business websites built for dental clinics, restaurants, licensed home trades, and legal or aesthetic practices across five markets from London and Toronto to Sydney and Dubai.</p>
         </div>
         <span class="cta">Open Global Gallery &rarr;</span>
       </a>
@@ -120,7 +145,7 @@
         <div>
           <span class="badge b-cyan">16 KZ Sites</span>
           <h2>Сайты для Алматы и Астаны</h2>
-          <p>Живые сайты для стоматологий, барбершопов, ветклиник, доставки суши, студий красоты и автосервисов с быстрой записью в WhatsApp.</p>
+          <p>Живые сайты для стоматологий, барбершопов, ветклиник и доставки с быстрой мобильной записью в мессенджеры.</p>
         </div>
         <span class="cta">Открыть каталог KZ &rarr;</span>
       </a>
@@ -129,7 +154,7 @@
         <div>
           <span class="badge b-emerald">4-Path Portfolio</span>
           <h2>Websites, Reels, Bots &amp; Data</h2>
-          <p>Pick your track in one click: business websites, talking-head Reels editing, Telegram booking bots, or clean Excel contact tables, with direct Telegram and WhatsApp links.</p>
+          <p>Choose your track in one click: business websites, talking-head Reels editing, Telegram booking bots, or clean Excel contact sheets with direct Email and Telegram handoff.</p>
         </div>
         <span class="cta">Open Portfolio &rarr;</span>
       </a>
@@ -138,15 +163,25 @@
         <div>
           <span class="badge b-rose">4 Real Speakers + Showreel</span>
           <h2>9:16 Talking-Head Reels</h2>
-          <p>Minimalist cinema showcase featuring the 20s flagship showreel plus 4 full talking-head niche edits for beauty, construction, tech, and lifestyle.</p>
+          <p>Minimalist cinema showcase featuring the 20s flagship showreel plus 4 full talking-head niche edits across 4 real speakers with verified pause cuts.</p>
         </div>
         <span class="cta">Watch Showreel &amp; Reels &rarr;</span>
       </a>
     </section>
 
     <footer>
-      <span>Direct preview hub</span>
-      <span><a href="./sitemap.xml">sitemap.xml</a> &middot; <a href="./robots.txt">robots.txt</a></span>
+      <span class="footer-links">
+        <span>Aslan Gomma</span>
+        <span aria-hidden="true">&middot;</span>
+        <a href="mailto:aslangomma@gmail.com">aslangomma@gmail.com</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">Telegram @r_rozetka</a>
+      </span>
+      <span class="footer-links">
+        <a href="./sitemap.xml">sitemap.xml</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="./robots.txt">robots.txt</a>
+      </span>
     </footer>
   </main>
 </body>

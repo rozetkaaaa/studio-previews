@@ -15,12 +15,13 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Global Local Business Website Showcase","url":"https://rozetkaaaa.github.io/studio-previews/global/","description":"Fifteen custom websites built for dental clinics, restaurants, aesthetic clinics, trades, law firms, and accountants across the US, UK, Canada, Australia, and Dubai.","numberOfItems":15}</script>
 <style>
 :root {
+  color-scheme: dark;
   --bg: #0B0E14;
   --surface: #131823;
   --surface-2: #1A2130;
   --line: rgba(255,255,255,0.10);
   --ink: #F4F6FA;
-  --muted: #9BA7BE;
+  --muted: #A4B0C6;
   --gold: #E4C488;
   --gold-ink: #14110B;
 }
@@ -37,7 +38,7 @@ body {
   display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px;
   padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 28px;
 }
-.eyebrow { font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
+.eyebrow { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
 h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-size: clamp(32px, 4.2vw, 48px); font-weight: 500; line-height: 1.08; }
 .sub { color: var(--muted); font-size: 15.5px; margin-top: 10px; max-width: 640px; }
 .stats { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -69,24 +70,44 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
 .site-card:hover .card-media img { transform: scale(1.03); }
 .region-tag {
   position: absolute; top: 12px; right: 12px;
-  background: rgba(11,14,20,0.82); backdrop-filter: blur(6px); color: #FFFFFF;
-  font-size: 11px; font-weight: 800; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px;
+  background: rgba(11,14,20,0.86); backdrop-filter: blur(6px); color: #FFFFFF;
+  font-size: 12px; font-weight: 800; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
 }
 .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.cat-tag { font-size: 11.5px; font-weight: 700; color: var(--gold); background: rgba(228,196,136,0.12); padding: 4px 10px; border-radius: 6px; }
-.city-tag { font-size: 12px; color: var(--muted); }
+.cat-tag { font-size: 12px; font-weight: 700; color: var(--gold); background: rgba(228,196,136,0.12); padding: 4px 10px; border-radius: 6px; }
+.card-city { font-size: 12.5px; color: var(--muted); }
 .card-body h2 { font-size: 20px; font-weight: 700; line-height: 1.25; }
 .card-body h2 a { color: var(--ink); text-decoration: none; }
-.card-tag { font-size: 14px; color: var(--muted); flex: 1; }
+.card-desc { font-size: 14px; color: var(--muted); flex: 1; }
 .card-foot { margin-top: 6px; }
 .open-btn {
   display: block; text-align: center; background: var(--gold); color: var(--gold-ink);
   padding: 11px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 800; text-decoration: none;
 }
+.site-foot {
+  margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  font-size: 13.5px; color: var(--muted);
+}
+.site-foot a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; }
+.site-foot a:hover { text-decoration: underline; }
+:is(a, button, input):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (max-width: 640px) {
   body { padding: 24px 16px 48px; }
   .search { width: 100%; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .site-card:hover, .site-card:hover .card-media img { transform: none; }
+}
+@media print {
+  :root { color-scheme: light !important; }
+  body { background: #ffffff !important; color: #0f172a !important; padding: 12px; }
+  .controls { display: none !important; }
+  .site-card, .stat { background: #ffffff !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+  .sub, .card-city, .card-desc, .stat span, .site-foot, .site-foot a, .card-body h2 a { color: #0f172a !important; }
+  .open-btn { background: #f1f5f9 !important; color: #0f172a !important; border: 1px solid #0f172a !important; }
 }
 </style>
 </head>
@@ -95,8 +116,8 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
   <header class="hero-head">
     <div>
       <div class="eyebrow">Selected Global Client Websites</div>
-      <h1>Local Business Web Showcase</h1>
-      <p class="sub">Fifteen custom-built client websites across dental clinics, fine dining, aesthetic medicine, licensed trades, commercial law, and accounting in five countries.</p>
+      <h1>Fifteen Live Local Business Client Websites</h1>
+      <p class="sub">Open any live preview right now. Every site ships mobile-first across 6 local industries in 5 markets (US, UK, Canada, Australia, and Dubai), built for direct calls and fast booking within 24 to 48 hours.</p>
     </div>
     <div class="stats">
       <div class="stat"><strong>15</strong><span>Client Sites</span></div>
@@ -106,6 +127,7 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
   </header>
 
   <div class="controls">
+    <p class="sub" style="margin:0 0 10px; max-width:100%; font-size:14.5px;">Open any card below to inspect live code. All 15 sites ship mobile-first across 6 local industries in 5 markets with 24 to 48 hour turnaround, verified real photography, and direct booking flows built for phones.</p>
     <div class="pills" id="filterPills">
       <button type="button" class="pill active" data-type="all" data-val="all">All (15)</button>
       <button type="button" class="pill" data-type="cat" data-val="Dental Clinics">Dental</button>
@@ -133,10 +155,10 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Dining &amp; Hospitality</span>
-            <span class="city-tag">Sydney, Australia</span>
+            <span class="card-city">Sydney, Australia</span>
           </div>
           <h2><a href="./bistro-moncur-sydney-au/">Bistro Moncur</a></h2>
-          <p class="card-tag">Classic French Bistro Dining on Queen St, Woollahra</p>
+          <p class="card-desc">Classic French Bistro Dining on Queen St, Woollahra</p>
           <div class="card-foot">
             <a class="open-btn" href="./bistro-moncur-sydney-au/">Open Website &rarr;</a>
           </div>
@@ -150,10 +172,10 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Plumbing &amp; HVAC</span>
-            <span class="city-tag">Toronto, Canada</span>
+            <span class="card-city">Toronto, Canada</span>
           </div>
           <h2><a href="./plumb-inc-toronto-ca/">Plumb Inc.</a></h2>
-          <p class="card-tag">Licensed Toronto Plumbers for Leaks, Drains &amp; Waterproofing</p>
+          <p class="card-desc">Licensed Toronto Plumbers for Leaks, Drains &amp; Waterproofing</p>
           <div class="card-foot">
             <a class="open-btn" href="./plumb-inc-toronto-ca/">Open Website &rarr;</a>
           </div>
@@ -167,10 +189,10 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Dining &amp; Hospitality</span>
-            <span class="city-tag">Dubai, UAE</span>
+            <span class="card-city">Dubai, UAE</span>
           </div>
           <h2><a href="./firuzeh-restaurant-dubai-uae/">Firuzeh Restaurant</a></h2>
-          <p class="card-tag">Persian Charcoal Grills &amp; Late-Night Dining on Dubai Marina Walk</p>
+          <p class="card-desc">Persian Charcoal Grills &amp; Late-Night Dining on Dubai Marina Walk</p>
           <div class="card-foot">
             <a class="open-btn" href="./firuzeh-restaurant-dubai-uae/">Open Website &rarr;</a>
           </div>
@@ -184,10 +206,10 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Plumbing &amp; HVAC</span>
-            <span class="city-tag">London, UK</span>
+            <span class="card-city">London, UK</span>
           </div>
           <h2><a href="./gas-engineer-london-uk/">Gas Engineer London</a></h2>
-          <p class="card-tag">The London Gas Safe Engineer Who Actually Answers the Phone</p>
+          <p class="card-desc">The London Gas Safe Engineer Who Actually Answers the Phone</p>
           <div class="card-foot">
             <a class="open-btn" href="./gas-engineer-london-uk/">Open Website &rarr;</a>
           </div>
@@ -201,10 +223,10 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Dental Clinics</span>
-            <span class="city-tag">London, UK</span>
+            <span class="card-city">London, UK</span>
           </div>
           <h2><a href="./old-street-dental-london-uk/">Old Street Dental Clinic</a></h2>
-          <p class="card-tag">Consultant-Led Dentistry Steps From Old Street Station</p>
+          <p class="card-desc">Consultant-Led Dentistry Steps From Old Street Station</p>
           <div class="card-foot">
             <a class="open-btn" href="./old-street-dental-london-uk/">Open Website &rarr;</a>
           </div>
@@ -218,10 +240,10 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Dental Clinics</span>
-            <span class="city-tag">Austin, TX, USA</span>
+            <span class="card-city">Austin, TX, USA</span>
           </div>
           <h2><a href="./atx-family-dental-us/">ATX Family Dental</a></h2>
-          <p class="card-tag">Calm Family &amp; Restorative Dentistry in Austin, TX</p>
+          <p class="card-desc">Calm Family &amp; Restorative Dentistry in Austin, TX</p>
           <div class="card-foot">
             <a class="open-btn" href="./atx-family-dental-us/">Open Website &rarr;</a>
           </div>
@@ -235,10 +257,10 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Dental Clinics</span>
-            <span class="city-tag">Dubai, UAE</span>
+            <span class="card-city">Dubai, UAE</span>
           </div>
           <h2><a href="./dr-pauls-dental-dubai-uae/">Dr. Paul&#x27;s Dental Clinic</a></h2>
-          <p class="card-tag">7-Day Dental Specialists at Al Nasr Plaza, Dubai</p>
+          <p class="card-desc">7-Day Dental Specialists at Al Nasr Plaza, Dubai</p>
           <div class="card-foot">
             <a class="open-btn" href="./dr-pauls-dental-dubai-uae/">Open Website &rarr;</a>
           </div>
@@ -252,10 +274,10 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Law &amp; Accounting</span>
-            <span class="city-tag">London, UK</span>
+            <span class="card-city">London, UK</span>
           </div>
           <h2><a href="./sb-accountants-london-uk/">S&amp;B Accountants</a></h2>
-          <p class="card-tag">Fixed-Fee Small Business Accountants on Mile End Road, London</p>
+          <p class="card-desc">Fixed-Fee Small Business Accountants on Mile End Road, London</p>
           <div class="card-foot">
             <a class="open-btn" href="./sb-accountants-london-uk/">Open Website &rarr;</a>
           </div>
@@ -269,10 +291,10 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Dental Clinics</span>
-            <span class="city-tag">Toronto, Canada</span>
+            <span class="card-city">Toronto, Canada</span>
           </div>
           <h2><a href="./li-family-dental-toronto-ca/">Li Family Dental</a></h2>
-          <p class="card-tag">Caring Etobicoke Family Dentistry on The Queensway</p>
+          <p class="card-desc">Caring Etobicoke Family Dentistry on The Queensway</p>
           <div class="card-foot">
             <a class="open-btn" href="./li-family-dental-toronto-ca/">Open Website &rarr;</a>
           </div>
@@ -286,10 +308,10 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Aesthetic MedSpa</span>
-            <span class="city-tag">Dubai, UAE</span>
+            <span class="card-city">Dubai, UAE</span>
           </div>
           <h2><a href="./milena-aesthetic-dubai-uae/">Milena Aesthetic Clinic</a></h2>
-          <p class="card-tag">Physician-Led Aesthetic Medicine in Umm Suqeim 1, Dubai</p>
+          <p class="card-desc">Physician-Led Aesthetic Medicine in Umm Suqeim 1, Dubai</p>
           <div class="card-foot">
             <a class="open-btn" href="./milena-aesthetic-dubai-uae/">Open Website &rarr;</a>
           </div>
@@ -303,10 +325,10 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Dental Clinics</span>
-            <span class="city-tag">Melbourne, Australia</span>
+            <span class="card-city">Melbourne, Australia</span>
           </div>
           <h2><a href="./east-melbourne-dental-au/">East Melbourne Dental Group</a></h2>
-          <p class="card-tag">Gentle Family &amp; Cosmetic Dentistry on Wellington Parade</p>
+          <p class="card-desc">Gentle Family &amp; Cosmetic Dentistry on Wellington Parade</p>
           <div class="card-foot">
             <a class="open-btn" href="./east-melbourne-dental-au/">Open Website &rarr;</a>
           </div>
@@ -320,10 +342,10 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Roofing &amp; Exterior</span>
-            <span class="city-tag">Miami, FL, USA</span>
+            <span class="card-city">Miami, FL, USA</span>
           </div>
           <h2><a href="./isaacs-roofing-miami-us/">Isaacs Roofing &amp; Insulation Corp.</a></h2>
-          <p class="card-tag">Miami Licensed Roofing &amp; Storm Protection Since the 1990s</p>
+          <p class="card-desc">Miami Licensed Roofing &amp; Storm Protection Since the 1990s</p>
           <div class="card-foot">
             <a class="open-btn" href="./isaacs-roofing-miami-us/">Open Website &rarr;</a>
           </div>
@@ -337,10 +359,10 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Plumbing &amp; HVAC</span>
-            <span class="city-tag">Sydney, Australia</span>
+            <span class="card-city">Sydney, Australia</span>
           </div>
           <h2><a href="./all-day-plumbing-sydney-au/">All Day Plumbing</a></h2>
-          <p class="card-tag">24/7 Seven Hills Plumbers Serving Western Sydney &amp; Hills District</p>
+          <p class="card-desc">24/7 Seven Hills Plumbers Serving Western Sydney &amp; Hills District</p>
           <div class="card-foot">
             <a class="open-btn" href="./all-day-plumbing-sydney-au/">Open Website &rarr;</a>
           </div>
@@ -354,10 +376,10 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Law &amp; Accounting</span>
-            <span class="city-tag">Toronto, Canada</span>
+            <span class="card-city">Toronto, Canada</span>
           </div>
           <h2><a href="./rosemount-law-toronto-ca/">Rosemount Law</a></h2>
-          <p class="card-tag">Commercial Litigation &amp; Business Counsel on King St, Toronto</p>
+          <p class="card-desc">Commercial Litigation &amp; Business Counsel on King St, Toronto</p>
           <div class="card-foot">
             <a class="open-btn" href="./rosemount-law-toronto-ca/">Open Website &rarr;</a>
           </div>
@@ -371,16 +393,20 @@ h1 { font-family: 'Sitka Display', 'Palatino Linotype', Georgia, serif; font-siz
         <div class="card-body">
           <div class="card-top">
             <span class="cat-tag">Plumbing &amp; HVAC</span>
-            <span class="city-tag">Phoenix, AZ, USA</span>
+            <span class="card-city">Phoenix, AZ, USA</span>
           </div>
           <h2><a href="./hobaica-services-phoenix-us/">Hobaica Services</a></h2>
-          <p class="card-tag">Phoenix AC, Heating, Plumbing &amp; Electrical Since 1952</p>
+          <p class="card-desc">Phoenix AC, Heating, Plumbing &amp; Electrical Since 1952</p>
           <div class="card-foot">
             <a class="open-btn" href="./hobaica-services-phoenix-us/">Open Website &rarr;</a>
           </div>
         </div>
       </article>
   </main>
+  <footer class="site-foot">
+    <span><a href="../portfolio/?lang=en">&larr; Back to Portfolio</a></span>
+    <span>Direct contact: <a href="mailto:aslangomma@gmail.com">aslangomma@gmail.com</a> &middot; <a href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">Telegram @r_rozetka</a></span>
+  </footer>
 </div>
 
 <script>

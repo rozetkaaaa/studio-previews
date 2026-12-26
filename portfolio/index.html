@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html data-build="v8-20261226" lang="ru">
+<html data-build="v9-20261226" lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aslan Gomma — Web, Reels, Automation &amp; Data</title>
+  <title>Aslan Gomma | Web, Reels, Automation &amp; Data</title>
   <meta name="description" content="Direct engineering &amp; media delivery by Aslan Gomma: fast business websites, talking-head Reels editing, Telegram bots, and clean data tables. Fixed-scope delivery with 48h paid pilot available." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://rozetkaaaa.github.io/studio-previews/portfolio/" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Aslan Gomma — Portfolio" />
-  <meta property="og:title" content="Aslan Gomma — Web, Reels, Automation &amp; Data" />
-  <meta property="og:description" content="Live websites, talking-head 9:16 Reels, Telegram automation bots, and clean data tables. Direct email contact: aslangomma@gmail.com." />
+  <meta property="og:site_name" content="Aslan Gomma | Portfolio" />
+  <meta property="og:title" content="Aslan Gomma | Web, Reels, Automation &amp; Data" />
+  <meta property="og:description" content="Live websites, talking-head 9:16 Reels, Telegram automation bots, and clean data tables. Direct email contact: aslangomma@gmail.com and Telegram @r_rozetka." />
   <meta property="og:url" content="https://rozetkaaaa.github.io/studio-previews/portfolio/" />
   <meta property="og:image" content="https://rozetkaaaa.github.io/studio-previews/showreel/sample_frame.png" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:locale:alternate" content="ru_RU" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Aslan Gomma — Web, Reels, Automation &amp; Data" />
+  <meta name="twitter:title" content="Aslan Gomma | Web, Reels, Automation &amp; Data" />
   <meta name="twitter:description" content="Live websites, 9:16 Reels edits, Telegram bots, and clean data tables. Fixed-scope delivery, 48h paid pilot available." />
   <meta name="twitter:image" content="https://rozetkaaaa.github.io/studio-previews/showreel/sample_frame.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,7 +29,7 @@
       {
         "@type": ["Person", "ProfessionalService"],
         "@id": "https://rozetkaaaa.github.io/studio-previews/portfolio/#service",
-        "name": "Aslan Gomma — Direct Web, Reels, Bots & Data",
+        "name": "Aslan Gomma | Direct Web, Reels, Bots & Data",
         "email": "mailto:aslangomma@gmail.com",
         "url": "https://rozetkaaaa.github.io/studio-previews/portfolio/",
         "image": "https://rozetkaaaa.github.io/studio-previews/showreel/sample_frame.png",
@@ -146,28 +146,29 @@
   </script>
   <style>
     :root {
+      color-scheme: light;
       --bg: #fbfbfd;
       --surface: #ffffff;
       --surface-soft: #f5f6f8;
       --surface-tint: #f1f5f9;
       --ink: #0f172a;
       --ink-2: #334155;
-      --ink-3: #64748b;
+      --ink-3: #475569;
       --border: #e5e7eb;
       --border-strong: #cbd5e1;
 
-      --tg: #1d8ac0;
-      --tg-hover: #1774a3;
-      --wa: #16a34a;
-      --wa-hover: #15803d;
+      --tg: #0b6b99;
+      --tg-hover: #08557a;
+      --wa: #15803d;
+      --wa-hover: #166534;
 
-      --c-web: #2563eb;
+      --c-web: #1d4ed8;
       --c-web-bg: #eff6ff;
-      --c-reels: #e11d48;
+      --c-reels: #be123c;
       --c-reels-bg: #fff1f2;
-      --c-bots: #0284c7;
+      --c-bots: #0369a1;
       --c-bots-bg: #f0f9ff;
-      --c-data: #059669;
+      --c-data: #047857;
       --c-data-bg: #ecfdf5;
 
       --radius-xl: 20px;
@@ -211,17 +212,36 @@
 
     .skip-link {
       position: absolute;
-      left: -9999px;
+      left: 12px;
       top: 8px;
       z-index: 200;
       background: var(--ink);
       color: #fff;
-      padding: 8px 14px;
       border-radius: var(--radius-sm);
       font-size: 0.84rem;
       font-weight: 600;
+      white-space: nowrap;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      opacity: 0;
+      pointer-events: none;
     }
-    .skip-link:focus { left: 12px; }
+    .skip-link:focus {
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      opacity: 1;
+      pointer-events: auto;
+      padding: 8px 14px;
+    }
+
+    :is(a, button, input, summary, [tabindex]):focus-visible {
+      outline: 2px solid var(--c-web);
+      outline-offset: 2px;
+    }
 
     .container {
       width: 100%;
@@ -416,7 +436,7 @@
       font-size: 0.82rem;
     }
 
-    .btn-pill {
+    .btn-round {
       border-radius: 999px;
       padding: 7px 14px;
       font-size: 0.82rem;
@@ -651,7 +671,7 @@
       flex-wrap: wrap;
     }
 
-    .price-pill {
+    .price-meta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -715,7 +735,7 @@
     }
 
     .site-niche {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--ink-3);
     }
@@ -834,13 +854,13 @@
       min-width: 0;
     }
 
-    .niche-pills {
+    .niche-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .niche-pill {
+    .niche-tab {
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink-2);
@@ -855,12 +875,12 @@
       transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .niche-pill:hover {
+    .niche-tab:hover {
       border-color: var(--border-strong);
       color: var(--ink);
     }
 
-    .niche-pill.active {
+    .niche-tab.active {
       background: var(--ink);
       color: #fff;
       border-color: var(--ink);
@@ -1021,7 +1041,7 @@
     }
 
     .tg-header span {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: #86efac;
     }
 
@@ -1139,7 +1159,7 @@
     }
 
     .mini-stat span {
-      font-size: 0.71rem;
+      font-size: 0.75rem;
       color: var(--ink-3);
     }
 
@@ -1172,18 +1192,18 @@
       color: var(--ink-3);
     }
 
-    .stage-pill {
+    .stage-btn {
       border: 1px solid var(--border-strong);
       background: var(--bg);
       color: var(--ink);
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 600;
       padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
 
-    .stage-pill.paid {
+    .stage-btn.paid {
       background: #ecfdf5;
       border-color: #a7f3d0;
       color: #047857;
@@ -1206,7 +1226,7 @@
       gap: 8px;
     }
 
-    input[type="text"], select {
+    input[type="text"] {
       background: var(--surface);
       border: 1px solid var(--border-strong);
       color: var(--ink);
@@ -1214,11 +1234,104 @@
       border-radius: var(--radius-sm);
       font-size: 0.86rem;
       font-family: inherit;
-      outline: none;
     }
 
-    input[type="text"]:focus, select:focus {
+    input[type="text"]:focus {
       border-color: var(--ink);
+    }
+
+    .city-select-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .city-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 148px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .city-trigger:hover {
+      background: var(--surface-soft);
+      border-color: #94a3b8;
+    }
+
+    .city-trigger svg {
+      width: 14px;
+      height: 14px;
+      color: var(--ink-3);
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .city-trigger[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .city-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 176px;
+      z-index: 40;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 4px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .city-menu[hidden] {
+      display: none;
+    }
+
+    .city-opt {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .city-opt:hover {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .city-opt[aria-selected="true"] {
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .star-svg {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      vertical-align: -1px;
+      margin-left: 3px;
+      color: #b45309;
     }
 
     .table-notice {
@@ -1254,7 +1367,7 @@
       background: var(--surface-soft);
       color: var(--ink-3);
       font-weight: 600;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       padding: 10px 12px;
@@ -1331,13 +1444,13 @@
       margin-bottom: 8px;
     }
 
-    .service-pills {
+    .service-choices {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
 
-    .srv-pill {
+    .srv-choice {
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink-2);
@@ -1350,24 +1463,24 @@
       transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
 
-    .srv-pill:hover {
+    .srv-choice:hover {
       border-color: var(--border-strong);
       color: var(--ink);
     }
 
-    .srv-pill.active {
+    .srv-choice.active {
       background: var(--ink);
       color: #fff;
       border-color: var(--ink);
     }
 
-    .pay-pills {
+    .pay-options {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .pay-chip {
+    .pay-opt {
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--ink-2);
@@ -1379,7 +1492,7 @@
       transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
 
-    .pay-chip.active {
+    .pay-opt.active {
       background: var(--ink);
       color: #fff;
       border-color: var(--ink);
@@ -1445,7 +1558,7 @@
     }
 
     .term-num {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--ink-3);
       margin-bottom: 6px;
@@ -1595,7 +1708,7 @@
       .router-hero { padding: 28px 0 20px; }
       .path-grid,
       .sites-grid,
-      .service-pills {
+      .service-choices {
         grid-template-columns: 1fr;
       }
       .path-card { min-height: auto; padding: 17px; }
@@ -1606,11 +1719,83 @@
       }
       .edit-stats { grid-template-columns: 1fr; }
       .stats-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .contact-actions { grid-template-columns: 1fr; }
+      .contact-actions { grid-template-columns: 1fr !important; }
       .contact-actions .btn { width: 100%; font-size: 0.88rem; }
+      .brand { min-width: 40px; min-height: 40px; justify-content: center; }
+      .brand-dot { width: 36px; height: 36px; font-size: 0.82rem; }
       .brand-label-long { display: none; }
       .topbar-tg-text { display: none; }
-      .table-toolbar input[type="text"] { width: 100%; }
+      .lang-btn { min-width: 38px; min-height: 36px; padding: 6px 10px; }
+      .topbar .btn { min-width: 42px; min-height: 38px; padding: 8px 11px; }
+      .btn-sm, .seg-btn, .tg-key, .stage-btn, .tg-reset, .city-trigger, .niche-tab, .pay-opt {
+        min-height: 38px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+      .text-link, .footer-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+      }
+      .table-toolbar input[type="text"],
+      .city-select-wrap,
+      .city-trigger { width: 100%; }
+      .table-scroll { border: none; overflow: visible; }
+      .table-scroll table,
+      .table-scroll tbody { display: block; width: 100%; }
+      .table-scroll thead {
+        display: none;
+      }
+      .table-scroll tr {
+        display: block;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      .table-scroll td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--surface-soft);
+        white-space: normal;
+        text-align: right;
+        word-break: break-word;
+      }
+      .table-scroll td:last-child { border-bottom: none; }
+      .table-scroll td::before {
+        content: attr(data-label);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--ink-3);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        text-align: left;
+        flex-shrink: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      :root { color-scheme: light !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .topbar, .toast, .table-toolbar, .tg-keys, .contact-actions, .filter-banner, video { display: none !important; }
+      .track-section, .request-card, .path-card, .site-card, .term-box, .faq-item {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
     }
   </style>
 </head>
@@ -1620,7 +1805,7 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand" onclick="selectPath('all', false)">
-        <span class="brand-dot" aria-hidden="true">D</span>
+        <span class="brand-dot" aria-hidden="true">AG</span>
         <span class="brand-label-long" data-i18n="brand_name">Сайты · Reels · Боты</span>
       </a>
 
@@ -1639,7 +1824,7 @@
         <a
           id="nav-email-cta"
           href="mailto:aslangomma@gmail.com?subject=Project%20Inquiry"
-          class="btn btn-dark btn-pill"
+          class="btn btn-dark btn-round"
           onclick="handleEmailClick(event)"
           aria-label="Email aslangomma@gmail.com"
         >
@@ -1648,14 +1833,12 @@
         </a>
         <a
           id="nav-tg-cta"
-          href="#"
+          href="https://t.me/r_rozetka"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-tg btn-pill"
+          class="btn btn-tg btn-round"
           onclick="handleTelegramClick(event)"
-          aria-label="Telegram"
-          hidden
-          style="display:none;"
+          aria-label="Telegram @r_rozetka"
         >
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.5-1.9-1.6-1.5L2.7 9.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 10.4-6.6c.5-.3.9-.1.6.2l-8.4 7.6-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l2.9-14z"/></svg>
           <span class="topbar-tg-text" data-i18n="nav_tg">Telegram</span>
@@ -1668,7 +1851,7 @@
     <!-- Screen 1: Instant 4-Path Intent Router -->
     <section class="router-hero" aria-labelledby="router-heading">
       <div class="hero-head">
-        <h1 id="router-heading" data-i18n="hero_title">Выберите, что нужно именно вам</h1>
+        <h1 id="router-heading" data-i18n="hero_title">Выберите направление и посмотрите живые работы</h1>
         <p class="hero-lead" data-i18n="hero_sub">Работаю сам, напрямую с вами. Сначала присылаю готовую проверку, и только потом закрываем оплату.</p>
       </div>
 
@@ -1707,7 +1890,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>
             </div>
             <h2 data-i18n="p3_title">Telegram-боты и автоматизация</h2>
-            <p data-i18n="p3_desc">Запись клиентов, напоминания и сбор заявок 24/7</p>
+            <p data-i18n="p3_desc">Бот записывает клиентов 24/7 и присылает напоминания в чат</p>
           </div>
           <div class="path-foot">
             <span class="path-price tabular" data-i18n="p3_meta">от $110 · 12–24 ч</span>
@@ -1757,7 +1940,7 @@
             <p class="track-sub" data-i18n="t1_sub">Любую карточку ниже можно открыть прямо сейчас. Внутри живые фото, понятный прайс и быстрая запись с телефона.</p>
           </div>
           <div class="track-meta-right">
-            <span class="price-pill tabular" data-i18n="t1_price">$120–$250 · 24–48 ч</span>
+            <span class="price-meta tabular" data-i18n="t1_price">$120–$250 · 24–48 ч</span>
             <button type="button" class="btn btn-dark btn-sm" onclick="chooseServiceForRequest('websites')" data-i18n="t1_cta">Нужен сайт</button>
           </div>
         </div>
@@ -1785,7 +1968,7 @@
             <p class="track-sub" data-i18n="t2_sub">Посмотрите примеры по разным нишам ниже. Везде обычная съёмка спикера, где я вырезал длинные паузы и собрал аккуратные титры.</p>
           </div>
           <div class="track-meta-right">
-            <span class="price-pill tabular" data-i18n="t2_price">$90–$190 · 24–48 ч</span>
+            <span class="price-meta tabular" data-i18n="t2_price">$90–$190 · 24–48 ч</span>
             <a href="../showreel/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" data-i18n="t2_full_player">Открыть шоурил целиком</a>
           </div>
         </div>
@@ -1813,24 +1996,24 @@
           </div>
 
           <div class="reels-controls">
-            <div class="niche-pills" role="tablist" aria-label="Выбор ниши Reels">
-              <button type="button" class="niche-pill active" id="rtab-beauty" role="tab" aria-selected="true" onclick="selectReel('beauty')">
-                <span class="niche-dot" style="background: #e11d48;"></span>
+            <div class="niche-tabs" role="tablist" aria-label="Выбор ниши Reels">
+              <button type="button" class="niche-tab active" id="rtab-beauty" role="tab" aria-selected="true" onclick="selectReel('beauty')">
+                <span class="niche-dot" style="background: #be123c;"></span>
                 <span data-i18n="rn_beauty">Косметика</span>
               </button>
-              <button type="button" class="niche-pill" id="rtab-construction" role="tab" aria-selected="false" onclick="selectReel('construction')">
-                <span class="niche-dot" style="background: #d97706;"></span>
+              <button type="button" class="niche-tab" id="rtab-construction" role="tab" aria-selected="false" onclick="selectReel('construction')">
+                <span class="niche-dot" style="background: #b45309;"></span>
                 <span data-i18n="rn_construction">Стройка и бизнес</span>
               </button>
-              <button type="button" class="niche-pill" id="rtab-tech" role="tab" aria-selected="false" onclick="selectReel('tech')">
-                <span class="niche-dot" style="background: #0284c7;"></span>
+              <button type="button" class="niche-tab" id="rtab-tech" role="tab" aria-selected="false" onclick="selectReel('tech')">
+                <span class="niche-dot" style="background: #0369a1;"></span>
                 <span data-i18n="rn_tech">Tech и стартапы</span>
               </button>
-              <button type="button" class="niche-pill" id="rtab-lifestyle" role="tab" aria-selected="false" onclick="selectReel('lifestyle')">
-                <span class="niche-dot" style="background: #ea580c;"></span>
+              <button type="button" class="niche-tab" id="rtab-lifestyle" role="tab" aria-selected="false" onclick="selectReel('lifestyle')">
+                <span class="niche-dot" style="background: #c2410c;"></span>
                 <span data-i18n="rn_lifestyle">Лайфстайл</span>
               </button>
-              <button type="button" class="niche-pill" id="rtab-showreel" role="tab" aria-selected="false" onclick="selectReel('showreel')">
+              <button type="button" class="niche-tab" id="rtab-showreel" role="tab" aria-selected="false" onclick="selectReel('showreel')">
                 <span class="niche-dot" style="background: #0f172a;"></span>
                 <span data-i18n="rn_showreel">Общий шоурил</span>
               </button>
@@ -1872,7 +2055,7 @@
             <p class="track-sub" data-i18n="t3_sub">Клиент отвечает на пару вопросов кнопками в любое время суток. Вам в чат сразу падает готовая карточка и дублируется в Google Таблицу.</p>
           </div>
           <div class="track-meta-right">
-            <span class="price-pill tabular" data-i18n="t3_price">$110–$180 · 12–24 ч</span>
+            <span class="price-meta tabular" data-i18n="t3_price">$110–$180 · 12–24 ч</span>
             <button type="button" class="btn btn-dark btn-sm" onclick="chooseServiceForRequest('bots')" data-i18n="t3_cta">Нужен бот</button>
           </div>
         </div>
@@ -1913,7 +2096,7 @@
             <p class="track-sub" data-i18n="t4_sub">Собираю открытые каталоги в чистый Excel без дублей. Перед заказом бесплатно выгружаю 10 строк по вашей теме на проверку.</p>
           </div>
           <div class="track-meta-right">
-            <span class="price-pill tabular" data-i18n="t4_price">$50–$110 · 6–24 ч</span>
+            <span class="price-meta tabular" data-i18n="t4_price">$50–$110 · 6–24 ч</span>
             <button type="button" class="btn btn-dark btn-sm" onclick="chooseServiceForRequest('parsing')" data-i18n="t4_cta">Нужна база</button>
           </div>
         </div>
@@ -1924,14 +2107,13 @@
               <button type="button" class="seg-btn active" id="data-sample-btn" onclick="setDataMode(true)" data-i18n="data_sample">Пробные 10 строк</button>
               <button type="button" class="seg-btn" id="data-full-btn" onclick="setDataMode(false)" data-i18n="data_full">Полная выгрузка</button>
             </div>
-            <select id="data-city" onchange="renderDataTable()" aria-label="Фильтр по городу">
-              <option value="all" data-i18n="data_all_cities">Все города</option>
-              <option value="Алматы">Алматы</option>
-              <option value="Астана">Астана</option>
-              <option value="London">London</option>
-              <option value="Austin">Austin</option>
-              <option value="Dubai">Dubai</option>
-            </select>
+            <div class="city-select-wrap" id="city-select-wrap">
+              <button type="button" id="data-city-btn" class="city-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleCityMenu()">
+                <span id="data-city-label" data-i18n="data_all_cities">Все города</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div id="data-city-menu" class="city-menu" role="listbox" aria-label="Фильтр по городу" hidden></div>
+            </div>
             <input type="text" id="data-search" placeholder="Поиск по нише..." oninput="renderDataTable()" aria-label="Поиск по таблице" />
           </div>
           <button type="button" class="btn btn-ghost btn-sm" onclick="copyCsvTable()" data-i18n="data_copy_csv">Скопировать CSV</button>
@@ -1963,18 +2145,18 @@
       <div class="request-card">
         <div class="request-head">
           <h2 id="req-heading" data-i18n="req_title">Написать по задаче</h2>
-          <p data-i18n="req_sub">Отметьте нужное направление, добавьте пару слов и откройте Telegram или WhatsApp. Сообщение соберётся само.</p>
+          <p data-i18n="req_sub">Отметьте направление, добавьте пару слов и отправьте в Telegram @r_rozetka или на aslangomma@gmail.com. Текст соберётся сам.</p>
         </div>
 
         <div class="request-grid">
           <div class="field-stack">
             <div>
               <span class="field-label" data-i18n="req_lbl_service">Что делаем</span>
-              <div class="service-pills" role="group" aria-label="Выбор услуги для заявки">
-                <button type="button" class="srv-pill active" id="req-srv-websites" onclick="setRequestService('websites')" data-i18n="rs_websites">Сайт для бизнеса</button>
-                <button type="button" class="srv-pill" id="req-srv-reels" onclick="setRequestService('reels')" data-i18n="rs_reels">Монтаж Reels</button>
-                <button type="button" class="srv-pill" id="req-srv-bots" onclick="setRequestService('bots')" data-i18n="rs_bots">Telegram-бот</button>
-                <button type="button" class="srv-pill" id="req-srv-parsing" onclick="setRequestService('parsing')" data-i18n="rs_parsing">Парсинг / база</button>
+              <div class="service-choices" role="group" aria-label="Выбор услуги для заявки">
+                <button type="button" class="srv-choice active" id="req-srv-websites" onclick="setRequestService('websites')" data-i18n="rs_websites">Сайт для бизнеса</button>
+                <button type="button" class="srv-choice" id="req-srv-reels" onclick="setRequestService('reels')" data-i18n="rs_reels">Монтаж Reels</button>
+                <button type="button" class="srv-choice" id="req-srv-bots" onclick="setRequestService('bots')" data-i18n="rs_bots">Telegram-бот</button>
+                <button type="button" class="srv-choice" id="req-srv-parsing" onclick="setRequestService('parsing')" data-i18n="rs_parsing">Парсинг / база</button>
               </div>
             </div>
 
@@ -1991,11 +2173,11 @@
 
             <div>
               <span class="field-label" data-i18n="req_lbl_pay">Удобная оплата</span>
-              <div class="pay-pills" role="group" aria-label="Способ оплаты">
-                <button type="button" class="pay-chip active" data-pay="any" onclick="setPayMethod('any')" data-i18n="pay_any">Обсудим в чате</button>
-                <button type="button" class="pay-chip" data-pay="PayPal" onclick="setPayMethod('PayPal')">PayPal</button>
-                <button type="button" class="pay-chip" data-pay="USDT / USDC" onclick="setPayMethod('USDT / USDC')">USDT / USDC</button>
-                <button type="button" class="pay-chip" data-pay="bank" onclick="setPayMethod('bank')" data-i18n="pay_bank">Перевод по запросу</button>
+              <div class="pay-options" role="group" aria-label="Способ оплаты">
+                <button type="button" class="pay-opt active" data-pay="any" onclick="setPayMethod('any')" data-i18n="pay_any">Обсудим в чате</button>
+                <button type="button" class="pay-opt" data-pay="PayPal" onclick="setPayMethod('PayPal')">PayPal</button>
+                <button type="button" class="pay-opt" data-pay="USDT / USDC" onclick="setPayMethod('USDT / USDC')">USDT / USDC</button>
+                <button type="button" class="pay-opt" data-pay="bank" onclick="setPayMethod('bank')" data-i18n="pay_bank">Перевод по запросу</button>
               </div>
             </div>
           </div>
@@ -2006,7 +2188,7 @@
               <div class="msg-preview" id="req-output"></div>
             </div>
 
-            <!-- Direct Working Email + 1-Click Copy Email + Copy Brief (Optional TG if ?tg= passed) -->
+            <!-- Direct Working Email + 1-Click Copy Email + Copy Brief + Direct Telegram @r_rozetka -->
             <div class="contact-actions" id="contact-actions">
               <a
                 id="btn-send-email"
@@ -2040,20 +2222,18 @@
 
               <a
                 id="btn-send-tg"
-                href="#"
+                href="https://t.me/r_rozetka"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-tg"
                 onclick="handleTelegramClick(event)"
-                hidden
-                style="display:none;"
               >
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6c.3-1.2-.5-1.9-1.6-1.5L2.7 9.9c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 10.4-6.6c.5-.3.9-.1.6.2l-8.4 7.6-.3 4.6c.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l2.9-14z"/></svg>
                 <span data-i18n="btn_tg">Написать в Telegram</span>
               </a>
             </div>
 
-            <div class="contact-hint" id="contact-hint" data-i18n="contact_hint">Прямая почта: aslangomma@gmail.com · Отвечаю лично, срок и объём согласуем до старта.</div>
+            <div class="contact-hint" id="contact-hint" data-i18n="contact_hint">Прямая почта: aslangomma@gmail.com · Telegram: @r_rozetka. Отвечаю сам и называю точную сумму со сроком до старта.</div>
           </div>
         </div>
       </div>
@@ -2119,9 +2299,11 @@
 
   <footer>
     <div class="container footer-inner">
-      <div data-i18n="footer_left">Прямая работа по сайтам, Reels, Telegram-ботам и таблицам.</div>
+      <div data-i18n="footer_left">Прямая работа по сайтам, монтажу Reels, Telegram-ботам и таблицам данных.</div>
       <div class="footer-links">
         <a href="mailto:aslangomma@gmail.com" class="text-link">aslangomma@gmail.com</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer" class="text-link">Telegram @r_rozetka</a>
         <span aria-hidden="true">&middot;</span>
         <a href="../showreel/" target="_blank" rel="noopener noreferrer" data-i18n="footer_reels">Шоурил Reels</a>
         <span aria-hidden="true">&middot;</span>
@@ -2191,103 +2373,109 @@
 
     const CLIENT_SITES = [
       {
-        img: "../assets/photos/dental_clinic_1.jpg",
+        imgRu: "../assets/photos/dental_clinic_1.jpg",
+        imgEn: "../assets/photos/dental_clinic_1.jpg",
         ru: {
           niche: "Стоматология",
           name: "ALFA STOM, Алматы",
-          note: "Услуги, врачи, прайс и быстрая запись на приём",
+          note: "Открытый прайс на лечение и быстрая онлайн-запись к нужному врачу",
           href: "../kz/alfa-stom-almaty/",
           alt: "Интерьер стоматологии ALFA STOM"
         },
         en: {
           niche: "Dental Clinic",
           name: "Old Street Dental, London",
-          note: "Clear treatments, fees, reviews, and mobile booking",
+          note: "Transparent treatment fees paired with patient reviews and mobile booking",
           href: "../global/old-street-dental-london-uk/",
           alt: "Old Street Dental clinic interior"
         }
       },
       {
-        img: "../assets/photos/barbershop_craft.jpg",
+        imgRu: "../assets/photos/barbershop_craft.jpg",
+        imgEn: "../assets/photos/law_office.jpg",
         ru: {
           niche: "Барбершоп",
           name: "Лесоруб, Алматы",
-          note: "Мужские стрижки, мастера, карта и выбор окна",
+          note: "Выбор мастера по живым фото и быстрая запись на свободное окно",
           href: "../kz/lesorub-almaty/",
           alt: "Работа мастера в барбершопе Лесоруб"
         },
         en: {
-          niche: "Barbershop",
-          name: "Lesorub Barbershop",
-          note: "Service menu, barber gallery, and quick chair booking",
-          href: "../kz/lesorub-almaty/",
-          alt: "Barbershop haircut session"
+          niche: "Commercial Law",
+          name: "Rosemount Law, Toronto",
+          note: "Practice areas laid out clearly with direct partner consultation booking",
+          href: "../global/rosemount-law-toronto-ca/",
+          alt: "Rosemount Law consultation office"
         }
       },
       {
-        img: "../assets/photos/bistro_table.jpg",
+        imgRu: "../assets/photos/bistro_table.jpg",
+        imgEn: "../assets/photos/bistro_table.jpg",
         ru: {
           niche: "Ресторан",
           name: "Bistro Moncur, Сидней",
-          note: "Меню, фото кухни, время работы и бронь стола",
+          note: "Сезонное меню с фотографиями кухни и бронью столика в пару кликов",
           href: "../global/bistro-moncur-sydney-au/",
           alt: "Сервировка стола в ресторане Bistro Moncur"
         },
         en: {
           niche: "Restaurant",
           name: "Bistro Moncur, Sydney",
-          note: "Seasonal menu, dining photos, and instant table requests",
+          note: "Seasonal dining menu with room photography and instant table requests",
           href: "../global/bistro-moncur-sydney-au/",
           alt: "Bistro Moncur dining table"
         }
       },
       {
-        img: "../assets/photos/auto_detailing.jpg",
+        imgRu: "../assets/photos/auto_detailing.jpg",
+        imgEn: "../assets/photos/roofing_home.jpg",
         ru: {
           niche: "Авто и детейлинг",
           name: "NNN Detailing, Астана",
-          note: "Оклейка, полировка, расчёт стоимости и запись",
+          note: "Защитная оклейка PPF с понятным расчётом цены и записью в бокс",
           href: "../kz/nnn-detailing-astana/",
           alt: "Полировка автомобиля в студии NNN Detailing"
         },
         en: {
-          niche: "Auto Detailing",
-          name: "NNN Detailing Studio",
-          note: "Paint protection packages, pricing, and quick slot form",
-          href: "../kz/nnn-detailing-astana/",
-          alt: "Auto detailing workshop"
+          niche: "Roofing & Exterior",
+          name: "Isaacs Roofing, Miami",
+          note: "Storm-ready roofing services backed by fast mobile quote requests",
+          href: "../global/isaacs-roofing-miami-us/",
+          alt: "Isaacs Roofing residential exterior"
         }
       },
       {
-        img: "../assets/photos/plumbing_hvac.jpg",
+        imgRu: "../assets/photos/plumbing_hvac.jpg",
+        imgEn: "../assets/photos/plumbing_hvac.jpg",
         ru: {
           niche: "Ремонт и выезд мастера",
           name: "All Day Plumbing, Сидней",
-          note: "Срочный выезд 24/7, честные расценки и заявка в клик",
+          note: "Срочный выезд мастера 24/7 с открытыми расценками и заявкой в клик",
           href: "../global/all-day-plumbing-sydney-au/",
           alt: "Работа сантехника на выезде"
         },
         en: {
           niche: "Home Trades",
           name: "All Day Plumbing, Sydney",
-          note: "24/7 emergency dispatch, upfront rates, and fast call button",
+          note: "24/7 emergency dispatch with upfront rates and a one-tap call button",
           href: "../global/all-day-plumbing-sydney-au/",
           alt: "Plumbing and home service technician"
         }
       },
       {
-        img: "../assets/photos/medspa_aesthetic.jpg",
+        imgRu: "../assets/photos/medspa_aesthetic.jpg",
+        imgEn: "../assets/photos/medspa_aesthetic.jpg",
         ru: {
           niche: "Салон красоты",
           name: "Студия Sakura, Астана",
-          note: "Окрашивание, маникюр, брови и запись без звонков",
+          note: "Каталог процедур с понятными ценами и запись к мастеру без звонков",
           href: "../kz/studiosakura-astana/",
           alt: "Интерьер студии красоты Sakura"
         },
         en: {
           niche: "Aesthetic Clinic",
           name: "Milena Aesthetic, Dubai",
-          note: "Skin treatments, specialist intro, and private consultation",
+          note: "Physician-led skin treatments with direct private consultation booking",
           href: "../global/milena-aesthetic-dubai-uae/",
           alt: "Aesthetic clinic treatment room"
         }
@@ -2430,7 +2618,7 @@
     const PACK_TEXT = {
       5: {
         ru: "5 роликов за $90. Готово за сутки, с чисткой пауз и титрами под вашу тему.",
-        en: "Fixed-scope 5-Reel pilot sprint. Delivered with tight pause cuts and clean captions — 48h paid pilot available."
+        en: "Fixed-scope 5-Reel pilot sprint. Delivered with tight pause cuts and clean captions. A 48h paid pilot is available."
       },
       10: {
         ru: "10 роликов за $150. Готово за 36 часов, все видео в одном узнаваемом стиле.",
@@ -2442,17 +2630,26 @@
       }
     };
 
+    const CITY_OPTIONS = [
+      { key: "all", ru: "Все города", en: "All cities" },
+      { key: "almaty", ru: "Алматы", en: "Almaty" },
+      { key: "astana", ru: "Астана", en: "Astana" },
+      { key: "london", ru: "Лондон", en: "London" },
+      { key: "austin", ru: "Остин", en: "Austin" },
+      { key: "dubai", ru: "Дубай", en: "Dubai" }
+    ];
+
     const DATA_ROWS = [
-      { biz: "ALFA STOM", catRu: "Стоматология", catEn: "Dental Clinic", city: "Алматы", price: "$65", rating: "4.9", email: "desk@alfastom.example", phone: "+7 (701) 555-19-40" },
-      { biz: "Лесоруб Барбершоп", catRu: "Барбершоп", catEn: "Barbershop", city: "Алматы", price: "$25", rating: "4.9", email: "book@lesorub.example", phone: "+7 (707) 555-82-15" },
-      { biz: "NNN Detailing", catRu: "Автодетейлинг", catEn: "Auto Detailing", city: "Астана", price: "$140", rating: "4.8", email: "hello@nnndetail.example", phone: "+7 (702) 555-44-10" },
-      { biz: "Студия Sakura", catRu: "Салон красоты", catEn: "Beauty Studio", city: "Астана", price: "$45", rating: "4.9", email: "admin@sakura.example", phone: "+7 (705) 555-31-90" },
-      { biz: "Old Street Dental", catRu: "Стоматология", catEn: "Dental Clinic", city: "London", price: "$110", rating: "4.9", email: "care@oldstreet.example", phone: "+44 20 7946 0184" },
-      { biz: "Harbor Dental Care", catRu: "Стоматология", catEn: "Dental Clinic", city: "Austin", price: "$95", rating: "4.9", email: "desk@harbordental.example", phone: "+1 (512) 555-0142" },
-      { biz: "Oakridge Cooling", catRu: "Ремонт и сервис", catEn: "Home Repair", city: "Austin", price: "$130", rating: "4.8", email: "service@oakridge.example", phone: "+1 (512) 555-0188" },
-      { biz: "Milena Aesthetic", catRu: "Косметология", catEn: "Aesthetic Clinic", city: "Dubai", price: "$160", rating: "4.9", email: "front@milena.example", phone: "+971 4 555 0192" },
-      { biz: "Marina Roast", catRu: "Кофейня", catEn: "Coffee & Bakery", city: "Dubai", price: "$28", rating: "4.9", email: "orders@marinaroast.example", phone: "+971 4 555 0264" },
-      { biz: "Mayfair Skin", catRu: "Салон красоты", catEn: "Skin Lounge", city: "London", price: "$145", rating: "4.9", email: "info@mayfairskin.example", phone: "+44 20 7946 0231" }
+      { bizRu: "ALFA STOM", bizEn: "ALFA STOM", catRu: "Стоматология", catEn: "Dental Clinic", cityKey: "almaty", cityRu: "Алматы", cityEn: "Almaty", price: "$65", rating: "4.9", email: "desk@alfastom.example", phone: "+7 (701) 555-19-40" },
+      { bizRu: "Лесоруб Барбершоп", bizEn: "Lesorub Barbershop", catRu: "Барбершоп", catEn: "Barbershop", cityKey: "almaty", cityRu: "Алматы", cityEn: "Almaty", price: "$25", rating: "4.9", email: "book@lesorub.example", phone: "+7 (707) 555-82-15" },
+      { bizRu: "NNN Detailing", bizEn: "NNN Detailing", catRu: "Автодетейлинг", catEn: "Auto Detailing", cityKey: "astana", cityRu: "Астана", cityEn: "Astana", price: "$140", rating: "4.8", email: "hello@nnndetail.example", phone: "+7 (702) 555-44-10" },
+      { bizRu: "Студия Sakura", bizEn: "Sakura Beauty Studio", catRu: "Салон красоты", catEn: "Beauty Studio", cityKey: "astana", cityRu: "Астана", cityEn: "Astana", price: "$45", rating: "4.9", email: "admin@sakura.example", phone: "+7 (705) 555-31-90" },
+      { bizRu: "Old Street Dental", bizEn: "Old Street Dental", catRu: "Стоматология", catEn: "Dental Clinic", cityKey: "london", cityRu: "Лондон", cityEn: "London", price: "$110", rating: "4.9", email: "care@oldstreet.example", phone: "+44 20 7946 0184" },
+      { bizRu: "Harbor Dental Care", bizEn: "Harbor Dental Care", catRu: "Стоматология", catEn: "Dental Clinic", cityKey: "austin", cityRu: "Остин", cityEn: "Austin", price: "$95", rating: "4.9", email: "desk@harbordental.example", phone: "+1 (512) 555-0142" },
+      { bizRu: "Oakridge Cooling", bizEn: "Oakridge Cooling", catRu: "Ремонт и сервис", catEn: "Home Repair", cityKey: "austin", cityRu: "Остин", cityEn: "Austin", price: "$130", rating: "4.8", email: "service@oakridge.example", phone: "+1 (512) 555-0188" },
+      { bizRu: "Milena Aesthetic", bizEn: "Milena Aesthetic", catRu: "Косметология", catEn: "Aesthetic Clinic", cityKey: "dubai", cityRu: "Дубай", cityEn: "Dubai", price: "$160", rating: "4.9", email: "front@milena.example", phone: "+971 4 555 0192" },
+      { bizRu: "Marina Roast", bizEn: "Marina Roast", catRu: "Кофейня", catEn: "Coffee & Bakery", cityKey: "dubai", cityRu: "Дубай", cityEn: "Dubai", price: "$28", rating: "4.9", email: "orders@marinaroast.example", phone: "+971 4 555 0264" },
+      { bizRu: "Mayfair Skin", bizEn: "Mayfair Skin", catRu: "Салон красоты", catEn: "Skin Lounge", cityKey: "london", cityRu: "Лондон", cityEn: "London", price: "$145", rating: "4.9", email: "info@mayfairskin.example", phone: "+44 20 7946 0231" }
     ];
 
     const I18N = {
@@ -2466,7 +2663,7 @@
         nav_parsing: "Парсинг",
         nav_email: "aslangomma@gmail.com",
         nav_tg: "Telegram",
-        hero_title: "Выберите, что нужно именно вам",
+        hero_title: "Выберите направление и посмотрите живые работы",
         hero_sub: "Работаю сам, напрямую с вами. Сначала присылаю готовую проверку, и только потом закрываем оплату.",
         p1_title: "Сайты для бизнеса",
         p1_desc: "Быстрый мобильный сайт с записью и заявками",
@@ -2475,7 +2672,7 @@
         p2_desc: "Вырезаю паузы, подбираю стиль под нишу, живой звук",
         p2_meta: "от $90 · 24 ч",
         p3_title: "Telegram-боты и автоматизация",
-        p3_desc: "Запись клиентов, напоминания и сбор заявок 24/7",
+        p3_desc: "Бот записывает клиентов 24/7 и присылает напоминания в чат",
         p3_meta: "от $110 · 12–24 ч",
         p4_title: "Парсинг и сбор баз",
         p4_desc: "Чистая таблица контактов, цен или каталога",
@@ -2537,7 +2734,7 @@
         data_notice_sample: "В пробной версии контакты прикрыты, чтобы вы сначала глянули колонки и убедились, что формат подходит.",
         data_notice_full: "В полной выгрузке открыты все 240 строк вместе с телефонами и почтой. Файл сразу открывается в Excel.",
         req_title: "Написать по задаче",
-        req_sub: "Отметьте нужное направление, добавьте пару слов и отправьте письмо напрямую на aslangomma@gmail.com — текст соберётся сам.",
+        req_sub: "Отметьте направление, добавьте пару слов и отправьте в Telegram @r_rozetka или на aslangomma@gmail.com. Текст соберётся сам.",
         req_lbl_service: "Что делаем",
         rs_websites: "Сайт для бизнеса",
         rs_reels: "Монтаж Reels",
@@ -2551,11 +2748,11 @@
         req_preview_lbl: "Готовое сообщение",
         btn_email: "Написать на почту",
         btn_copy_email: "Скопировать email",
-        btn_email_copied: "Email скопирован ✓",
+        btn_email_copied: "Email скопирован",
         btn_tg: "Написать в Telegram",
         btn_copy: "Скопировать текст",
-        btn_copied: "Скопировано ✓",
-        contact_hint: "Прямая почта: aslangomma@gmail.com · Отвечаю лично, сумму и срок называю сразу до старта.",
+        btn_copied: "Скопировано",
+        contact_hint: "Прямая почта: aslangomma@gmail.com · Telegram: @r_rozetka. Отвечаю сам и называю точную сумму со сроком до старта.",
         w1_title: "Пара сообщений вместо созвонов",
         w1_desc: "Коротко пишете, что нужно сделать. Я отвечаю с точной суммой и сроком, без лишних анкет.",
         w2_title: "Сначала живой показ",
@@ -2578,12 +2775,12 @@
         footer_pay: "PayPal · USDT / USDC · перевод по запросу",
         toast_copied: "Текст скопирован",
         toast_email_copied: "Email скопирован: aslangomma@gmail.com",
-        toast_email_open: "Открываю почту (aslangomma@gmail.com) — текст также скопирован",
+        toast_email_open: "Открываю почту (aslangomma@gmail.com). Текст также скопирован.",
         toast_csv: "Таблица скопирована в CSV",
         toast_tg_direct: "Открываю Telegram с вашим текстом"
       },
       en: {
-        page_title: "Aslan Gomma — Websites, Reels Editing, Bots & Data",
+        page_title: "Aslan Gomma | Websites, Reels Editing, Bots & Data",
         skip_main: "Skip to service picker",
         brand_name: "Aslan Gomma · Portfolio",
         nav_websites: "Websites",
@@ -2592,7 +2789,7 @@
         nav_parsing: "Data Lists",
         nav_email: "aslangomma@gmail.com",
         nav_tg: "Telegram",
-        hero_title: "Pick what you need",
+        hero_title: "Pick a service and inspect live client work",
         hero_sub: "Direct specialist delivery by Aslan Gomma, zero agency layers. Fixed-scope milestones with a live working preview upfront and a 48h paid pilot available.",
         p1_title: "Business Websites",
         p1_desc: "Fast mobile page built for calls and quick bookings",
@@ -2663,7 +2860,7 @@
         data_notice_sample: "Free 10-row check. Contacts stay masked until you confirm the columns match what you asked for.",
         data_notice_full: "Full clean export with all 240 rows ready. Direct phones and emails open smoothly in Excel or Google Sheets.",
         req_title: "Start a fixed-scope brief",
-        req_sub: "Pick a track, add one short line, and email aslangomma@gmail.com directly with your message pre-filled.",
+        req_sub: "Pick a track, add one short line, and message Telegram @r_rozetka or email aslangomma@gmail.com directly with your brief pre-filled.",
         req_lbl_service: "Service",
         rs_websites: "Business Website",
         rs_reels: "Reels Editing",
@@ -2677,11 +2874,11 @@
         req_preview_lbl: "Ready message",
         btn_email: "Email aslangomma@gmail.com",
         btn_copy_email: "Copy Email",
-        btn_email_copied: "Email Copied ✓",
+        btn_email_copied: "Email Copied",
         btn_tg: "Message on Telegram",
         btn_copy: "Copy Brief",
-        btn_copied: "Copied ✓",
-        contact_hint: "Direct email: aslangomma@gmail.com · Fixed-scope delivery, 48h paid pilot available.",
+        btn_copied: "Copied",
+        contact_hint: "Direct email: aslangomma@gmail.com · Telegram: @r_rozetka. Fixed-scope delivery with a 48h paid pilot available.",
         w1_title: "Two-line kickoff",
         w1_desc: "Skip discovery calls. Send a quick note to aslangomma@gmail.com and I will reply fast with a clear fixed-scope quote and delivery window.",
         w2_title: "Real preview first",
@@ -2730,6 +2927,7 @@
     let reqService = "websites";
     let reqPay = "any";
     let dataSampleMode = true;
+    let activeDataCity = "all";
 
     let botStep = 0;
     let botPick = { service: "", time: "" };
@@ -2800,6 +2998,7 @@
       renderPackSummary();
       resetBotDemo();
       renderBotQueue();
+      renderCityFilterMenu();
       renderDataTable();
       updateFilterBanner();
       updateRequest();
@@ -2857,10 +3056,11 @@
       const openText = I18N[currentLang].site_open;
       document.getElementById("sites-grid").innerHTML = CLIENT_SITES.map((s) => {
         const d = s[currentLang];
+        const imgSrc = currentLang === "ru" ? s.imgRu : s.imgEn;
         return (
           '<a class="site-card" href="' + esc(d.href) + '" target="_blank" rel="noopener noreferrer">' +
             '<div class="site-thumb">' +
-              '<img src="' + esc(s.img) + '" alt="' + esc(d.alt) + '" loading="eager" />' +
+              '<img src="' + esc(imgSrc) + '" alt="' + esc(d.alt) + '" loading="eager" />' +
             '</div>' +
             '<div class="site-body">' +
               '<span class="site-niche">' + esc(d.niche) + '</span>' +
@@ -3038,13 +3238,55 @@
         return (
           '<div class="lead-row">' +
             '<div><strong>' + esc(nm) + '</strong><span>' + esc(ds) + '</span></div>' +
-            '<button type="button" class="stage-pill' + (q.stage === "paid" ? " paid" : "") + '" onclick="cycleLeadStage(' + q.id + ')">' + esc(labels[q.stage]) + ' &rarr;</button>' +
+            '<button type="button" class="stage-btn' + (q.stage === "paid" ? " paid" : "") + '" onclick="cycleLeadStage(' + q.id + ')">' + esc(labels[q.stage]) + ' &rarr;</button>' +
           '</div>'
         );
       }).join("");
     }
 
     /* Track 4: Parsing Table */
+    const STAR_ICON_SVG = '<svg class="star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>';
+
+    function renderCityFilterMenu() {
+      const btn = document.getElementById("data-city-btn");
+      const lbl = document.getElementById("data-city-label");
+      const menu = document.getElementById("data-city-menu");
+      if (!btn || !lbl || !menu) return;
+      const activeObj = CITY_OPTIONS.find((c) => c.key === activeDataCity) || CITY_OPTIONS[0];
+      lbl.textContent = activeObj[currentLang];
+      menu.setAttribute("aria-label", currentLang === "ru" ? "Фильтр по городу" : "Filter by city");
+      menu.innerHTML = CITY_OPTIONS.map((c) => (
+        '<button type="button" class="city-opt" role="option" aria-selected="' +
+        (c.key === activeDataCity ? "true" : "false") +
+        '" onclick="selectDataCity(\'' + c.key + '\')">' + esc(c[currentLang]) + '</button>'
+      )).join("");
+    }
+
+    function toggleCityMenu(forceState) {
+      const btn = document.getElementById("data-city-btn");
+      const menu = document.getElementById("data-city-menu");
+      if (!btn || !menu) return;
+      const open = typeof forceState === "boolean" ? forceState : menu.hidden;
+      menu.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    function selectDataCity(cityKey) {
+      activeDataCity = cityKey;
+      toggleCityMenu(false);
+      renderCityFilterMenu();
+      renderDataTable();
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("city-select-wrap");
+      if (wrap && !wrap.contains(e.target)) toggleCityMenu(false);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") toggleCityMenu(false);
+    });
+
     function setDataMode(isSample) {
       dataSampleMode = isSample;
       document.getElementById("data-sample-btn").classList.toggle("active", isSample);
@@ -3053,12 +3295,11 @@
     }
 
     function getFilteredDataRows() {
-      const city = document.getElementById("data-city").value;
       const q = (document.getElementById("data-search").value || "").trim().toLowerCase();
       return DATA_ROWS.filter((r) => {
-        if (city !== "all" && r.city !== city) return false;
+        if (activeDataCity !== "all" && r.cityKey !== activeDataCity) return false;
         if (!q) return true;
-        return (r.biz + " " + r.catRu + " " + r.catEn + " " + r.city).toLowerCase().includes(q);
+        return (r.bizRu + " " + r.bizEn + " " + r.catRu + " " + r.catEn + " " + r.cityRu + " " + r.cityEn).toLowerCase().includes(q);
       });
     }
 
@@ -3078,20 +3319,23 @@
         ? I18N[currentLang].data_notice_sample
         : I18N[currentLang].data_notice_full;
 
+      const t = I18N[currentLang];
       const rows = getFilteredDataRows();
       document.getElementById("data-tbody").innerHTML = rows.map((r) => {
+        const biz = currentLang === "ru" ? r.bizRu : r.bizEn;
         const cat = currentLang === "ru" ? r.catRu : r.catEn;
+        const city = currentLang === "ru" ? r.cityRu : r.cityEn;
         const em = dataSampleMode ? '<span class="masked">' + esc(maskEmail(r.email)) + '</span>' : esc(r.email);
         const ph = dataSampleMode ? '<span class="masked">' + esc(maskPhone(r.phone)) + '</span>' : esc(r.phone);
         return (
           '<tr>' +
-            '<td><strong>' + esc(r.biz) + '</strong></td>' +
-            '<td>' + esc(cat) + '</td>' +
-            '<td>' + esc(r.city) + '</td>' +
-            '<td class="tabular">' + esc(r.price) + '</td>' +
-            '<td class="tabular">' + esc(r.rating) + ' ★</td>' +
-            '<td>' + em + '</td>' +
-            '<td class="tabular">' + ph + '</td>' +
+            '<td data-label="' + esc(t.col_biz) + '"><strong>' + esc(biz) + '</strong></td>' +
+            '<td data-label="' + esc(t.col_cat) + '">' + esc(cat) + '</td>' +
+            '<td data-label="' + esc(t.col_city) + '">' + esc(city) + '</td>' +
+            '<td data-label="' + esc(t.col_price) + '" class="tabular">' + esc(r.price) + '</td>' +
+            '<td data-label="' + esc(t.col_rating) + '" class="tabular">' + esc(r.rating) + STAR_ICON_SVG + '</td>' +
+            '<td data-label="' + esc(t.col_email) + '">' + em + '</td>' +
+            '<td data-label="' + esc(t.col_phone) + '" class="tabular">' + ph + '</td>' +
           '</tr>'
         );
       }).join("");
@@ -3101,9 +3345,9 @@
       const rows = getFilteredDataRows();
       const head = "Business,Niche,City,Avg Price,Rating,Email,Phone";
       const lines = rows.map((r) => [
-        r.biz,
+        currentLang === "ru" ? r.bizRu : r.bizEn,
         currentLang === "ru" ? r.catRu : r.catEn,
-        r.city,
+        currentLang === "ru" ? r.cityRu : r.cityEn,
         r.price,
         r.rating,
         dataSampleMode ? maskEmail(r.email) : r.email,
@@ -3125,7 +3369,7 @@
 
     function setPayMethod(val) {
       reqPay = val;
-      document.querySelectorAll(".pay-chip").forEach((el) => {
+      document.querySelectorAll(".pay-opt").forEach((el) => {
         el.classList.toggle("active", el.getAttribute("data-pay") === val);
       });
       updateRequest();

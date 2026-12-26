@@ -18,11 +18,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>
 :root {
+  color-scheme: dark;
   --bg: #0A0D14;
   --surface: #121722;
   --surface-2: #1A2233;
   --ink: #F5F7FA;
-  --muted: #9AA6BC;
+  --muted: #A4B0C6;
   --border: #242E42;
   --accent: #38BDF8;
 }
@@ -65,13 +66,13 @@ h1 {
   border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 14.5px;
 }
 .counter { font-size: 13px; color: var(--muted); }
-.pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.pill {
+.filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-btn {
   background: var(--surface-2); color: var(--muted);
   border: 1px solid var(--border); border-radius: 999px;
-  padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+  padding: 6px 14px; min-height: 36px; font-size: 13px; font-weight: 600; cursor: pointer;
 }
-.pill.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.filter-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
 .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); }
 .site-card {
@@ -85,8 +86,8 @@ h1 {
 .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .thumb-pill {
   position: absolute; left: 12px; top: 12px;
-  background: rgba(10, 13, 20, 0.82); backdrop-filter: blur(8px);
-  color: #FFFFFF; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  background: rgba(10, 13, 20, 0.86); backdrop-filter: blur(8px);
+  color: #FFFFFF; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; gap: 9px; }
@@ -101,7 +102,22 @@ h1 {
   color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
 }
-.foot { margin-top: 40px; text-align: center; font-size: 13px; color: var(--muted); }
+.foot { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--muted); }
+.foot a { color: var(--ink); display: inline-flex; align-items: center; min-height: 36px; }
+.foot a:hover { text-decoration: underline; }
+:is(a, button, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .site-card:hover { transform: none; }
+}
+@media print {
+  :root { color-scheme: light !important; }
+  body { background: #ffffff !important; color: #0f172a !important; }
+  .controls { display: none !important; }
+  .site-card, .stat { background: #ffffff !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+  .sub, .card-desc, .card-addr, .card-top, .stat span, .foot, .foot a { color: #0f172a !important; }
+  .btn-open { background: #f1f5f9 !important; color: #0f172a !important; text-shadow: none !important; border: 1px solid #0f172a !important; }
+}
 </style>
 </head>
 <body>
@@ -110,7 +126,7 @@ h1 {
     <div>
       <span class="kicker">Витрина проектов · Казахстан</span>
       <h1>Сайты для бизнеса Алматы и Астаны</h1>
-      <p class="sub">Шестнадцать готовых решений для стоматологий, ветклиник, салонов красоты, барбершопов, доставки суши и автосервисов с калькуляторами, корзинами заказа и мгновенной записью в WhatsApp.</p>
+      <p class="sub">Откройте любой из 16 готовых сайтов прямо сейчас. Каждый проект собран для бизнеса в Алматы и Астане с калькулятором цены и быстрой записью с телефона за 24–48 часов.</p>
     </div>
     <div class="stats">
       <div class="stat"><strong>16</strong><span>готовых сайтов</span></div>
@@ -123,18 +139,18 @@ h1 {
       <input class="search-input" id="searchBox" type="search" placeholder="Поиск по названию, городу или направлению...">
       <span class="counter" id="resultCounter">Показано: 16 из 16</span>
     </div>
-    <div class="pill-row" id="nichePills">
-      <button type="button" class="pill active" data-niche="all">Все сферы</button>
-      <button type="button" class="pill" data-niche="dental">Стоматология</button>
-      <button type="button" class="pill" data-niche="vet">Ветеринария</button>
-      <button type="button" class="pill" data-niche="beauty">Салоны и барбершопы</button>
-      <button type="button" class="pill" data-niche="food">Суши и доставка</button>
-      <button type="button" class="pill" data-niche="auto">Авто и детейлинг</button>
+    <div class="filter-group" id="nichePills">
+      <button type="button" class="filter-btn active" data-niche="all">Все сферы</button>
+      <button type="button" class="filter-btn" data-niche="dental">Стоматология</button>
+      <button type="button" class="filter-btn" data-niche="vet">Ветеринария</button>
+      <button type="button" class="filter-btn" data-niche="beauty">Салоны и барбершопы</button>
+      <button type="button" class="filter-btn" data-niche="food">Суши и доставка</button>
+      <button type="button" class="filter-btn" data-niche="auto">Авто и детейлинг</button>
     </div>
-    <div class="pill-row" id="cityPills">
-      <button type="button" class="pill active" data-city="all">Оба города</button>
-      <button type="button" class="pill" data-city="Алматы">Алматы</button>
-      <button type="button" class="pill" data-city="Астана">Астана</button>
+    <div class="filter-group" id="cityPills">
+      <button type="button" class="filter-btn active" data-city="all">Оба города</button>
+      <button type="button" class="filter-btn" data-city="Алматы">Алматы</button>
+      <button type="button" class="filter-btn" data-city="Астана">Астана</button>
     </div>
   </section>
 
@@ -147,7 +163,7 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#146AA2;"></i>Алматы</span>
-      <span class="hours-tag">Пн–Вс 9:00–20:00</span>
+      <span class="card-hours">Пн–Вс 9:00–20:00</span>
     </div>
     <h2 class="card-title">ALFA STOM</h2>
     <p class="card-desc">Стоматология и имплантация на пр. Аль-Фараби в Алматы</p>
@@ -164,7 +180,7 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#422DC9;"></i>Астана</span>
-      <span class="hours-tag">Пн–Сб 09:00–20:00</span>
+      <span class="card-hours">Пн–Сб 09:00–20:00</span>
     </div>
     <h2 class="card-title">Astana Dent</h2>
     <p class="card-desc">Многопрофильная стоматология Astana Dent на Левом берегу</p>
@@ -181,10 +197,10 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#0E2A47;"></i>Алматы</span>
-      <span class="hours-tag">Ежедневно 09:00-20:00</span>
+      <span class="card-hours">Ежедневно 09:00-20:00</span>
     </div>
     <h2 class="card-title">Автосервис Auto-Service.kz</h2>
-    <p class="card-desc">Автосервис на Кожамкулова, 39 — диагностика и ремонт в Алматы</p>
+    <p class="card-desc">Автосервис на Кожамкулова, 39: диагностика и ремонт в Алматы</p>
     <div class="card-addr">ул. Серке Кожамкулова, 39, Алматы</div>
     <div class="card-foot">
       <a class="btn-open" style="background:linear-gradient(135deg, #0E2A47, #129230);" href="./auto-service-almaty/">Открыть сайт →</a>
@@ -198,7 +214,7 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#DF9E1C;"></i>Алматы</span>
-      <span class="hours-tag">Ежедневно 10:00–21:00</span>
+      <span class="card-hours">Ежедневно 10:00–21:00</span>
     </div>
     <h2 class="card-title">BarberHouse</h2>
     <p class="card-desc">Мужские стрижки и уход за бородой в BarberHouse Алматы</p>
@@ -215,7 +231,7 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#BA3317;"></i>Алматы</span>
-      <span class="hours-tag">Круглосуточно 24/7</span>
+      <span class="card-hours">Круглосуточно 24/7</span>
     </div>
     <h2 class="card-title">Центр ветеринарной медицины ЦВМ</h2>
     <p class="card-desc">Центр ветеринарной медицины ЦВМ 24/7 в Алматы с 2011 года</p>
@@ -232,7 +248,7 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#EB5E5E;"></i>Алматы</span>
-      <span class="hours-tag">Ежедневно 10:00–22:00</span>
+      <span class="card-hours">Ежедневно 10:00–22:00</span>
     </div>
     <h2 class="card-title">Barbershop Лесоруб</h2>
     <p class="card-desc">Классический барбершоп на Жибек-Жолы в Алматы</p>
@@ -249,10 +265,10 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#E4C425;"></i>Алматы</span>
-      <span class="hours-tag">Ежедневно 10:00-02:00</span>
+      <span class="card-hours">Ежедневно 10:00-02:00</span>
     </div>
     <h2 class="card-title">Maki Maki</h2>
-    <p class="card-desc">Доставка суши, роллов и пиццы по Алматы до 02:00 ночи</p>
+    <p class="card-desc">Доставка свежих сетов и пиццы по Алматы до 02:00 ночи</p>
     <div class="card-addr">Алматы, 3-й микрорайон, 29а</div>
     <div class="card-foot">
       <a class="btn-open" style="background:linear-gradient(135deg, #E4C425, #E65156);" href="./makimaki-almaty/">Открыть сайт →</a>
@@ -266,10 +282,10 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#6092C8;"></i>Алматы</span>
-      <span class="hours-tag">Ежедневно 10:00–23:00</span>
+      <span class="card-hours">Ежедневно 10:00–23:00</span>
     </div>
     <h2 class="card-title">Mysato Sushi</h2>
-    <p class="card-desc">Суши, роллы, WOK, пицца и бургеры с доставкой по Алматы</p>
+    <p class="card-desc">Сеты роллов, WOK и горячая пицца с доставкой по Алматы</p>
     <div class="card-addr">г. Алматы, центральный район</div>
     <div class="card-foot">
       <a class="btn-open" style="background:linear-gradient(135deg, #6092C8, #E8485E);" href="./mysato-sushi-almaty/">Открыть сайт →</a>
@@ -283,7 +299,7 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#E8EA52;"></i>Астана</span>
-      <span class="hours-tag">Пн–Сб 09:00–19:00</span>
+      <span class="card-hours">Пн–Сб 09:00–19:00</span>
     </div>
     <h2 class="card-title">NNN Detailing</h2>
     <p class="card-desc">Детейлинг-центр и оклейка PPF в Астане с гарантией 10 лет</p>
@@ -300,7 +316,7 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#CA1C19;"></i>Алматы</span>
-      <span class="hours-tag">Пн–Сб 09:00-18:00</span>
+      <span class="card-hours">Пн–Сб 09:00-18:00</span>
     </div>
     <h2 class="card-title">СТО ServiceAuto</h2>
     <p class="card-desc">СТО ServiceAuto на Омской уг. Рыскулова в Алматы</p>
@@ -317,7 +333,7 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#6B3A4D;"></i>Алматы</span>
-      <span class="hours-tag">Ежедневно 9:00–21:00</span>
+      <span class="card-hours">Ежедневно 9:00–21:00</span>
     </div>
     <h2 class="card-title">Star Nails</h2>
     <p class="card-desc">Сеть ногтевых студий Star Nails в Алматы с 1998 года</p>
@@ -334,7 +350,7 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#1669B5;"></i>Астана</span>
-      <span class="hours-tag">Пн–Сб 09:00–20:00</span>
+      <span class="card-hours">Пн–Сб 09:00–20:00</span>
     </div>
     <h2 class="card-title">Стоматология Стоминвест</h2>
     <p class="card-desc">Профессорская стоматологическая клиника «Стоминвест» в Астане</p>
@@ -351,7 +367,7 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#CC191E;"></i>Астана</span>
-      <span class="hours-tag">Ежедневно 10:00–21:00</span>
+      <span class="card-hours">Ежедневно 10:00–21:00</span>
     </div>
     <h2 class="card-title">Студия красоты Sakura</h2>
     <p class="card-desc">Студия красоты Sakura на Иманбаевой, 9 в Астане</p>
@@ -368,7 +384,7 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#197472;"></i>Алматы</span>
-      <span class="hours-tag">Круглосуточно 24/7</span>
+      <span class="card-hours">Круглосуточно 24/7</span>
     </div>
     <h2 class="card-title">Ветеринарная клиника Талисман</h2>
     <p class="card-desc">Круглосуточная ветеринарная клиника «Талисман» в Алматы</p>
@@ -385,10 +401,10 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#12645C;"></i>Астана</span>
-      <span class="hours-tag">Пн–Пт 10:00-18:00 · Сб–Вс 11:00-17:00</span>
+      <span class="card-hours">Пн–Пт 10:00-18:00 · Сб–Вс 11:00-17:00</span>
     </div>
     <h2 class="card-title">Ветклиника VetSpectr</h2>
-    <p class="card-desc">Ветклиника VetSpectr в Астане — забота, пакеты ухода и вызов на дом</p>
+    <p class="card-desc">Ветклиника VetSpectr в Астане: профилактика, пакеты ухода и выезд врача на дом</p>
     <div class="card-addr">Алексея Петрова, 18/1, Астана</div>
     <div class="card-foot">
       <a class="btn-open" style="background:linear-gradient(135deg, #12645C, #E54C2A);" href="./vetspectr-astana/">Открыть сайт →</a>
@@ -402,10 +418,10 @@ h1 {
   <div class="card-body">
     <div class="card-top">
       <span class="city-dot"><i style="background:#EABC53;"></i>Астана</span>
-      <span class="hours-tag">Ежедневно 11:00–23:30</span>
+      <span class="card-hours">Ежедневно 11:00–23:30</span>
     </div>
     <h2 class="card-title">Yummy Maki</h2>
-    <p class="card-desc">Свежие роллы, суши и горячая пицца с доставкой по Астане</p>
+    <p class="card-desc">Свежие сеты и горячая пицца с быстрой доставкой по Астане</p>
     <div class="card-addr">г. Астана, Левый берег</div>
     <div class="card-foot">
       <a class="btn-open" style="background:linear-gradient(135deg, #EABC53, #EB5E5E);" href="./yummymaki-astana/">Открыть сайт →</a>
@@ -415,7 +431,8 @@ h1 {
   </main>
 
   <footer class="foot">
-    <div>© 2026 Витрина клиентских сайтов для бизнеса Алматы и Астаны</div>
+    <div><a href="../portfolio/?lang=ru">&larr; Назад в портфолио</a></div>
+    <div>Прямая связь: <a href="mailto:aslangomma@gmail.com">aslangomma@gmail.com</a> &middot; <a href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">Telegram @r_rozetka</a></div>
   </footer>
 </div>
 <script>
@@ -441,17 +458,17 @@ h1 {
   }
 
   document.getElementById('nichePills').addEventListener('click', function(e) {
-    const btn = e.target.closest('.pill');
+    const btn = e.target.closest('.filter-btn');
     if (!btn) return;
     activeNiche = btn.getAttribute('data-niche');
-    this.querySelectorAll('.pill').forEach(function(p) { p.classList.toggle('active', p === btn); });
+    this.querySelectorAll('.filter-btn').forEach(function(p) { p.classList.toggle('active', p === btn); });
     apply();
   });
   document.getElementById('cityPills').addEventListener('click', function(e) {
-    const btn = e.target.closest('.pill');
+    const btn = e.target.closest('.filter-btn');
     if (!btn) return;
     activeCity = btn.getAttribute('data-city');
-    this.querySelectorAll('.pill').forEach(function(p) { p.classList.toggle('active', p === btn); });
+    this.querySelectorAll('.filter-btn').forEach(function(p) { p.classList.toggle('active', p === btn); });
     apply();
   });
   searchBox.addEventListener('input', apply);
