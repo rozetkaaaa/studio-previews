@@ -199,7 +199,7 @@ button { cursor: pointer; }
 .master-card h2 { font-size: 20px; font-weight: 800; color: #FFFFFF; }
 .master-card p { font-size: 14px; color: #CFE0EE; }
 .master-meta { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.14); }
-.master-tag { font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.10); padding: 5px 10px; border-radius: 999px; color: #FFFFFF; }
+.master-cred { font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.10); padding: 5px 10px; border-radius: 999px; color: #FFFFFF; }
 
 .trust-bar {
   background: var(--surface); border-bottom: 1px solid var(--line);
@@ -232,15 +232,15 @@ button { cursor: pointer; }
   display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
 }
-.chip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.chip-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.pick-chip {
+.opt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.opt-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.calc-opt-btn {
   text-align: left; padding: 12px 14px; border-radius: 11px;
   background: var(--bg); border: 1.5px solid var(--line);
   font-size: 13.5px; font-weight: 700; color: var(--ink);
 }
-.pick-chip small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 2px; }
-.pick-chip.active { background: #E7F0F7; border-color: var(--primary); color: var(--primary); }
+.calc-opt-btn small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.calc-opt-btn.active { background: #E7F0F7; border-color: var(--primary); color: var(--primary); }
 
 .receipt-card {
   background: var(--surface); border: 2px solid var(--primary); border-radius: 20px;
@@ -286,7 +286,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
   .nav-links { display: none; }
 }
 @media (max-width: 640px) {
-  .svc-cards, .chip-grid, .chip-grid.three, .trust-bar-grid { grid-template-columns: 1fr; }
+  .svc-cards, .opt-grid, .opt-grid.three, .trust-bar-grid { grid-template-columns: 1fr; }
   .tb-cell { border-right: none; }
   .hero-content { padding: 48px 0 54px; }
 }
@@ -463,9 +463,9 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
         <h2>John Kostopoulos &amp; Crew</h2>
         <p>Owner-operated Toronto plumbing team with stocked trucks for urgent burst pipes, stubborn main drains, and City of Toronto backwater valve installations.</p>
         <div class="master-meta">
-          <span class="master-tag">Licensed &amp; Insured</span>
-          <span class="master-tag">Written Warranty</span>
-          <span class="master-tag">Flat-Rate Quotes</span>
+          <span class="master-cred">Licensed &amp; Insured</span>
+          <span class="master-cred">Written Warranty</span>
+          <span class="master-cred">Flat-Rate Quotes</span>
         </div>
       </aside>
     </div>
@@ -489,27 +489,27 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
         <div class="calc-card">
           <div>
             <label class="field-lbl">1. Plumbing Service Needed</label>
-            <div class="chip-grid" id="pSvcGroup">
-              <button type="button" class="pick-chip active" data-svc="0">Leak &amp; Drain Repair<small>Camera scope, hydro-jet, pipe fix</small></button>
-              <button type="button" class="pick-chip" data-svc="1">Waterproofing &amp; Sump<small>Backwater valve &amp; weeping tile</small></button>
-              <button type="button" class="pick-chip" data-svc="2">Fixtures &amp; Valves<small>Shut-offs, faucets &amp; replacements</small></button>
-              <button type="button" class="pick-chip" data-svc="3">Bath &amp; Kitchen Rough-In<small>Permit-ready renovation lines</small></button>
+            <div class="opt-grid" id="pSvcGroup">
+              <button type="button" class="calc-opt-btn active" data-svc="0">Leak &amp; Drain Repair<small>Camera scope, hydro-jet, pipe fix</small></button>
+              <button type="button" class="calc-opt-btn" data-svc="1">Waterproofing &amp; Sump<small>Backwater valve &amp; weeping tile</small></button>
+              <button type="button" class="calc-opt-btn" data-svc="2">Fixtures &amp; Valves<small>Shut-offs, faucets &amp; replacements</small></button>
+              <button type="button" class="calc-opt-btn" data-svc="3">Bath &amp; Kitchen Rough-In<small>Permit-ready renovation lines</small></button>
             </div>
           </div>
           <div>
             <label class="field-lbl">2. Dispatch Timing</label>
-            <div class="chip-grid three" id="pUrgGroup">
-              <button type="button" class="pick-chip active" data-urg="1.0" data-label="Scheduled Mon-Sat 07:00-20:00">Scheduled<small>Mon-Sat window</small></button>
-              <button type="button" class="pick-chip" data-urg="1.15" data-label="Same-Day Priority Dispatch">Same-Day<small>Priority arrival</small></button>
-              <button type="button" class="pick-chip" data-urg="1.35" data-label="24/7 Emergency Burst Pipe Dispatch">24/7 Urgent<small>Immediate dispatch</small></button>
+            <div class="opt-grid three" id="pUrgGroup">
+              <button type="button" class="calc-opt-btn active" data-urg="1.0" data-label="Scheduled Mon-Sat 07:00-20:00">Scheduled<small>Mon-Sat window</small></button>
+              <button type="button" class="calc-opt-btn" data-urg="1.15" data-label="Same-Day Priority Dispatch">Same-Day<small>Priority arrival</small></button>
+              <button type="button" class="calc-opt-btn" data-urg="1.35" data-label="24/7 Emergency Burst Pipe Dispatch">24/7 Urgent<small>Immediate dispatch</small></button>
             </div>
           </div>
           <div>
             <label class="field-lbl">3. Toronto Property Type</label>
-            <div class="chip-grid three" id="pSizeGroup">
-              <button type="button" class="pick-chip active" data-size="1.0" data-label="Condo / Townhouse">Condo / Town<small>Standard access</small></button>
-              <button type="button" class="pick-chip" data-size="1.2" data-label="Semi-Detached / Detached">Toronto Home<small>Semi or detached</small></button>
-              <button type="button" class="pick-chip" data-size="1.45" data-label="Older Home / Full Basement">Older / Multi<small>Galvanized or full reno</small></button>
+            <div class="opt-grid three" id="pSizeGroup">
+              <button type="button" class="calc-opt-btn active" data-size="1.0" data-label="Condo / Townhouse">Condo / Town<small>Standard access</small></button>
+              <button type="button" class="calc-opt-btn" data-size="1.2" data-label="Semi-Detached / Detached">Toronto Home<small>Semi or detached</small></button>
+              <button type="button" class="calc-opt-btn" data-size="1.45" data-label="Older Home / Full Basement">Older / Multi<small>Galvanized or full reno</small></button>
             </div>
           </div>
         </div>
@@ -555,7 +555,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
         <ul class="check-list">
           <li>Video camera drain inspection so we pinpoint tree roots without guesswork</li>
           <li>Licensed paperwork ready for City of Toronto basement flooding subsidy claims</li>
-          <li>Clean coordination with your general contractor on kitchen and bath rough-ins</li>
+          <li>Clean scheduling for kitchen and bath remodels</li>
         </ul>
       </div>
       <div class="story-img">
@@ -615,7 +615,7 @@ async function submitLeadToApi(payload) {
   function wire(id, fn) {
     var g = document.getElementById(id);
     if (!g) return;
-    var btns = g.querySelectorAll(".pick-chip");
+    var btns = g.querySelectorAll(".calc-opt-btn");
     btns.forEach(function (b) {
       b.addEventListener("click", function () {
         btns.forEach(function (x) { x.classList.remove("active"); });
@@ -639,7 +639,7 @@ async function submitLeadToApi(payload) {
     btn.addEventListener("click", function () {
       var idx = parseInt(btn.getAttribute("data-pick-plumb"), 10) || 0;
       st.svc = idx;
-      document.querySelectorAll("#pSvcGroup .pick-chip").forEach(function (b, i) { b.classList.toggle("active", i === idx); });
+      document.querySelectorAll("#pSvcGroup .calc-opt-btn").forEach(function (b, i) { b.classList.toggle("active", i === idx); });
       render();
       var el = document.getElementById("calculator");
       if (el) el.scrollIntoView({ behavior: "smooth" });

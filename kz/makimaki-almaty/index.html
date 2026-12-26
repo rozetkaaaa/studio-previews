@@ -448,12 +448,12 @@ details.faq-item[open] summary::after { content: "−"; }
       <div class="menu-layout">
         <div>
           <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Категории меню">
-            <button type="button" class="cat-btn active" data-cat="all" aria-pressed="true">Всё меню</button>
-<button type="button" class="cat-btn" data-cat="sets" aria-pressed="false">Сеты</button>
-<button type="button" class="cat-btn" data-cat="rolls" aria-pressed="false">Роллы</button>
-<button type="button" class="cat-btn" data-cat="sushi" aria-pressed="false">Суши</button>
-<button type="button" class="cat-btn" data-cat="pizza" aria-pressed="false">Пицца</button>
-<button type="button" class="cat-btn" data-cat="poke" aria-pressed="false">Поке</button>
+            <button type="button" class="cat-btn active" data-cat="all" role="tab" aria-selected="true">Всё меню</button>
+<button type="button" class="cat-btn" data-cat="sets" role="tab" aria-selected="false">Сеты</button>
+<button type="button" class="cat-btn" data-cat="rolls" role="tab" aria-selected="false">Роллы</button>
+<button type="button" class="cat-btn" data-cat="sushi" role="tab" aria-selected="false">Суши</button>
+<button type="button" class="cat-btn" data-cat="pizza" role="tab" aria-selected="false">Пицца</button>
+<button type="button" class="cat-btn" data-cat="poke" role="tab" aria-selected="false">Поке</button>
           </div>
           <div class="dish-grid" id="dishGrid">
             
@@ -913,7 +913,7 @@ document.querySelectorAll('#catTabs .cat-btn').forEach(function(btn) {
     document.querySelectorAll('#catTabs .cat-btn').forEach(function(b) {
       const on = b === btn;
       b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     document.querySelectorAll('#dishGrid .dish-card').forEach(function(card) {
       card.hidden = (cat !== 'all' && card.getAttribute('data-dish-cat') !== cat);

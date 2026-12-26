@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-build="v13-20261226" lang="ru">
+<html data-build="v13-20261226" lang="ru" data-archetype="kinetic_product_flagship">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -376,6 +376,25 @@ details.faq-item[open] summary::after { content: "−"; }
   }
 }
 
+
+/* Fix Wave 8 (J7-SHOW-P1-03): Kinetic Dark/Light Split-Band Barbershop Configurator */
+.bh-console { max-width: 740px; margin: 22px auto 24px; background: #1B1814; border: 1px solid rgba(223,158,28,0.35); border-radius: 14px; padding: 16px 18px; text-align: left; }
+.bh-console-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.bh-console-tab {
+  appearance: none; border: 1px solid rgba(255,255,255,0.2); background: #12100E; color: #E8DFCE;
+  border-radius: 999px; padding: 7px 14px; min-height: 40px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.bh-console-tab.active { background: #DF9E1C; color: #151006; border-color: #DF9E1C; }
+.bh-console-out { font-size: 14px; color: #F6F1E7; font-weight: 600; margin: 0; }
+.bh-light-band { background: #F6F3EE !important; color: #1A1612 !important; border-top: 1px solid #DFD6C7; border-bottom: 1px solid #DFD6C7; --ink: #1A1612; --muted: #524A3E; --surface: #FFFFFF; --surface-soft: #EDE7DC; --border: #D9CFC0; --primary: #8A5A00; --primary-ink: #FFFFFF; }
+.bh-light-band .sec-kicker, .bh-light-band .kicker { color: #8A5A00 !important; }
+.bh-light-band h2, .bh-light-band h3, .bh-light-band strong, .bh-light-band label, .bh-light-band summary { color: #1A1612 !important; }
+.bh-light-band p, .bh-light-band small { color: #524A3E !important; }
+.bh-light-band .btn-primary { background: #1A1612 !important; color: #FFFFFF !important; border-color: #1A1612 !important; }
+.bh-light-band .faq-item, .bh-light-band .srv-card, .bh-light-band .tier-btn, .bh-light-band .slot-btn, .bh-light-band .booking-card, .bh-light-band .calc-card { background: #FFFFFF !important; color: #1A1612 !important; border-color: #D9CFC0 !important; }
+.bh-light-band .tier-btn.active, .bh-light-band .slot-btn.active, .bh-light-band .srv-card.active { background: #1A1612 !important; color: #FFFFFF !important; border-color: #1A1612 !important; }
+.bh-light-band .tier-btn.active *, .bh-light-band .slot-btn.active *, .bh-light-band .srv-card.active * { color: #FFFFFF !important; }
+
 </style>
 </head>
 <body>
@@ -413,7 +432,7 @@ details.faq-item[open] summary::after { content: "−"; }
 </header>
 
 <main id="main">
-  <section class="mag-hero" id="top">
+  <section class="mag-hero hero-kinetic" id="top">
     <div class="container">
       <div class="issue-bar">
         <span>АЛМАТЫ · УЛ. БЕРЕГОВОГО, 35 · 10:00–21:00</span>
@@ -422,6 +441,7 @@ details.faq-item[open] summary::after { content: "−"; }
       <div class="mag-grid">
         <div>
           <h1>Мужские стрижки и уход за бородой в BarberHouse Алматы</h1>
+        <div class="bh-console configurator" id="bhConsole" role="region" aria-label="Подбор образа BarberHouse"><div class="bh-console-tabs" role="tablist" aria-label="Стиль стрижки"><button type="button" class="bh-console-tab active" role="tab" aria-selected="true" data-bh-out="Классический Fade + укладка воском · 45 минут · от 6 000 ₸">Fade и классика</button><button type="button" class="bh-console-tab" role="tab" aria-selected="false" data-bh-out="Моделирование бороды + горячее полотенце · 35 минут · от 4 500 ₸">Борода и бритьё</button><button type="button" class="bh-console-tab" role="tab" aria-selected="false" data-bh-out="Комплекс Стрижка + Борода + мытьё головы · 75 минут · от 9 500 ₸">Полный комплекс</button></div><p class="bh-console-out" id="bhConsoleOut">Классический Fade + укладка воском · 45 минут · от 6 000 ₸</p></div>
           <p class="hero-lead">Приезжайте в BarberHouse на ул. Берегового, 35 за ровной мужской стрижкой или аккуратной бородой. Перед началом мастер всегда спрашивает, как вы носите волосы каждый день, а открыты мы без выходных с 10:00 до 21:00.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#services">Рассчитать визит</a>
@@ -443,7 +463,7 @@ details.faq-item[open] summary::after { content: "−"; }
     </div>
   </section>
 
-  <section class="section" id="services">
+  <section class="section bh-light-band card-grid-section" id="services">
     <div class="container">
       <div class="section-kicker">Калькулятор визита</div>
       <h2>Услуги барберов и запись</h2>
@@ -554,10 +574,11 @@ details.faq-item[open] summary::after { content: "−"; }
     </div>
   </section>
 
-  <section class="section section-alt" id="craft">
+  <section class="section section-alt photo-strip" id="craft">
     <div class="container craft-grid">
       <div class="craft-photo">
         <img src="../../assets/photos/barbershop_craft.jpg" alt="Королевское бритьё опасной бритвой и оформление бороды в BarberHouse" width="1280" height="853" loading="eager" decoding="async">
+        <img src="../../assets/photos/barbershop_interior.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="Зал мастеров и кресла барбершопа BarberHouse в Алматы" style="margin-top:12px;border-radius:12px;">
       </div>
       <div>
         <div class="section-kicker">Свой барбер на Берегового, 35</div>
@@ -567,17 +588,6 @@ details.faq-item[open] summary::after { content: "−"; }
 <div class="craft-row"><div class="craft-num">02</div><div><h3>Чистый инструмент на каждого гостя</h3><p>Насадки и ножницы проходят дезинфекцию после каждого клиента, а новое лезвие мастер вскрывает при вас.</p></div></div>
 <div class="craft-row"><div class="craft-num">03</div><div><h3>Удобно заехать вдвоём</h3><p>Часто к нам приезжают отцы с сыновьями. Поставим два соседних кресла на один час, чтобы не ждать друг друга.</p></div></div></div>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="container">
-      <div class="section-kicker">Частые вопросы</div>
-      <h2>Частые вопросы о BarberHouse</h2>
-      <div class="faq-list"><details class="faq-item"><summary>Подскажет ли барбер стрижку, если я не знаю название формы?</summary><p class="faq-body">Конечно. Мастер посмотрит густоту и направление роста волос, а затем предложит пару вариантов, которые легко укладывать дома за минуту.</p></details>
-<details class="faq-item"><summary>Где припарковаться возле BarberHouse на ул. Берегового, 35?</summary><p class="faq-body">Вдоль улицы Берегового прямо перед входом обычно есть свободные места, поэтому заезжать удобно даже вечером.</p></details>
-<details class="faq-item"><summary>Сколько времени закладывать на обычную мужскую стрижку?</summary><p class="faq-body">Около 45–50 минут вместе с мытьём головы и укладкой. Мы держим спокойный темп, чтобы форма ровно отрастала.</p></details>
-<details class="faq-item"><summary>Можно ли записать папу и сына на одно время?</summary><p class="faq-body">Да, напишите нам в WhatsApp +7 707 303 00 02, и администратор поставит два соседних кресла на один час.</p></details></div>
     </div>
   </section>
 
@@ -600,6 +610,17 @@ details.faq-item[open] summary::after { content: "−"; }
         </div>
         <a class="btn btn-wa btn-block" href="https://wa.me/77073030002" target="_blank" rel="noopener noreferrer">Открыть WhatsApp</a>
       </div>
+    </div>
+  </section>
+
+  <section class="section bh-light-band faq-section" id="faq">
+    <div class="container">
+      <div class="section-kicker">Частые вопросы</div>
+      <h2>Частые вопросы о BarberHouse</h2>
+      <div class="faq-list"><details class="faq-item"><summary>Подскажет ли барбер стрижку, если я не знаю название формы?</summary><p class="faq-body">Конечно. Мастер посмотрит густоту и направление роста волос, а затем предложит пару вариантов, которые легко укладывать дома за минуту.</p></details>
+<details class="faq-item"><summary>Где припарковаться возле BarberHouse на ул. Берегового, 35?</summary><p class="faq-body">Вдоль улицы Берегового прямо перед входом обычно есть свободные места, поэтому заезжать удобно даже вечером.</p></details>
+<details class="faq-item"><summary>Сколько времени закладывать на обычную мужскую стрижку?</summary><p class="faq-body">Около 45–50 минут вместе с мытьём головы и укладкой. Мы держим спокойный темп, чтобы форма ровно отрастала.</p></details>
+<details class="faq-item"><summary>Можно ли записать папу и сына на одно время?</summary><p class="faq-body">Да, напишите нам в WhatsApp +7 707 303 00 02, и администратор поставит два соседних кресла на один час.</p></details></div>
     </div>
   </section>
 </main>
@@ -1019,6 +1040,22 @@ recalc();
   }, true);
 })();
 
+
+(function () {
+  var c = document.getElementById("bhConsole");
+  var o = document.getElementById("bhConsoleOut");
+  if (!c || !o) return;
+  c.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".bh-console-tab");
+    if (!b) return;
+    c.querySelectorAll(".bh-console-tab").forEach(function (x) {
+      var on = x === b;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    o.textContent = b.getAttribute("data-bh-out") || "";
+  });
+})();
 </script>
 </body>
 </html>

@@ -445,6 +445,28 @@ details.faq-item p {
   }
 }
 
+
+/* Fix Wave 8 (J7-SHOW-P1-03): Tactile Lookbook Commerce Archetype (orthogonal to nnn/serviceauto/starnails/barberhouse) */
+.lookbook-sticky-col { position: sticky; top: 96px; align-self: start; }
+@media (max-width: 960px) { .lookbook-sticky-col { position: static; } }
+.sakura-lookbook-pair { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 12px; align-items: stretch; }
+.sakura-lookbook-pair img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+@media (max-width: 720px) { .sakura-lookbook-pair { grid-template-columns: 1fr; } }
+.sakura-light-band { background: #FAF5F7 !important; color: #1A151C !important; border-top: 1px solid #E5D6DC; border-bottom: 1px solid #E5D6DC; }
+.sakura-light-band .sec-kicker { color: #881337 !important; }
+.sakura-light-band .sec-h2, .sakura-light-band h3, .sakura-light-band summary { color: #1A151C !important; }
+.sakura-light-band p { color: #4A3D45 !important; }
+.sakura-light-band .faq-item { background: #FFFFFF !important; border-color: #E5D6DC !important; }
+.sakura-light-band .faq-item summary::after { color: #881337 !important; }
+.sakura-light-band .craft-idx { color: #881337 !important; }
+.sakura-light-band .craft-card { background: #FFFFFF !important; border: 1px solid #E5D6DC !important; border-radius: 14px; padding: 16px; }
+.sakura-cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 18px; }
+.sakura-cat-tab {
+  appearance: none; border: 1px solid rgba(255,255,255,0.22); background: #1A151C; color: #F6F1F3;
+  border-radius: 999px; padding: 8px 15px; min-height: 40px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.sakura-cat-tab.active { background: #DFC294; color: #110E12; border-color: #DFC294; }
+
 </style>
 </head>
 <body>
@@ -482,9 +504,9 @@ details.faq-item p {
 <div class="mag-masthead">Астана · ул. Иманбаевой, 9 · Волосы, ногти и брови</div>
 
 <main id="main">
-  <section class="mag-hero" id="top">
-    <div class="wrap mag-spread">
-      <div>
+  <section class="mag-hero hero-lookbook" id="top">
+    <div class="wrap mag-spread lookbook-hero-grid">
+      <div class="lookbook-sticky-col">
         <h1>Уход за волосами с маникюром за один визит в Астане</h1>
         <p class="mag-lead">На Иманбаевой, 9 сидят и колористы, и мастера по ногтевому сервису и оформлению бровей. Удобно, когда нужно покраситься и сделать маникюр в один день без разъездов по Астане.</p>
         <div class="mag-cta-row">
@@ -494,14 +516,31 @@ details.faq-item p {
         <div class="editorial-facts">
           <div class="editorial-fact-row"><span class="editorial-fact-k">Адрес</span><span class="editorial-fact-v">ул. Иманбаевой, 9, Астана</span></div>
           <div class="editorial-fact-row"><span class="editorial-fact-k">Часы работы</span><span class="editorial-fact-v">Ежедневно 10:00–21:00</span></div>
-          <div class="editorial-fact-row"><span class="editorial-fact-k">Телефон</span><span class="editorial-fact-v"><a href="tel:+77764200525" style="color:var(--primary);">+7 (776) 420-05-25</a></span></div>
+          <div class="editorial-fact-row"><span class="editorial-fact-k">Телефон</span><span class="editorial-fact-v"><a href="tel:+77764200525" style="color:var(--primary-on-dark);">+7 (776) 420-05-25</a></span></div>
         </div>
       </div>
 
-      <figure class="portrait-frame" style="margin:0;">
-        <img src="../../assets/photos/medspa_aesthetic.jpg" width="1280" height="853" loading="eager" fetchpriority="high" decoding="async" alt="Зал колористов и мастеров студии Sakura на Иманбаевой, 9 в Астане">
+      <figure class="portrait-frame lookbook-gallery" style="margin:0;">
+        <div class="sakura-lookbook-pair">
+          <img src="../../assets/photos/medspa_aesthetic.jpg" width="1280" height="853" loading="eager" fetchpriority="high" decoding="async" alt="Зал колористов и мастеров студии Sakura на Иманбаевой, 9 в Астане">
+          <img src="../../assets/photos/beauty_salon.jpg" width="1280" height="854" loading="eager" decoding="async" alt="Укладка и уход за волосами в Studio Sakura Астана">
+        </div>
         <figcaption class="portrait-caption"><span>Открыты без выходных с 10:00 до 21:00. Пришлите фото волос в WhatsApp, и мастер заранее сориентирует по цене.</span></figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="section sakura-light-band photo-strip" id="craft">
+    <div class="wrap craft-grid">
+      <div class="craft-photo">
+        <img src="../../assets/photos/beauty_salon.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="Работа стилиста и мастера в салоне красоты Sakura в Астане">
+      </div>
+      <div>
+        <div class="sec-kicker">Как у нас устроена запись</div>
+        <h2 class="sec-h2">Тест пряди до окрашивания и запись в четыре руки</h2>
+        <p style="color:var(--muted);margin:0;">Сначала колорист смотрит состояние волос и прямо говорит, какой оттенок вытянем за один раз, чтобы не сжечь длину. Пока держится состав, можно тут же оформить брови или сделать маникюр.</p>
+        <div class="craft-rows"><div class="craft-row"><div class="craft-idx">01</div><div><h3>Две услуги в одно окно</h3><p>Совмещаем аккуратный маникюр с уходом за бровями за волосами без доплаты, если нужно успеть к вечеру или перед вылетом.</p></div></div><div class="craft-row"><div class="craft-idx">02</div><div><h3>Стерильный инструмент по СанПиН</h3><p>Все режущий инструмент вместе с фрезами проходят сухожар в крафт-крафт-пакетах с одноразовыми пилками берем одноразовые.</p></div></div><div class="craft-row"><div class="craft-idx">03</div><div><h3>Сборы на свадьбы и той</h3><p>Визажист и мастер по прическам работают вместе с утра, чтобы образ спокойно продержался до ночи.</p></div></div></div>
+      </div>
     </div>
   </section>
 
@@ -588,7 +627,7 @@ details.faq-item p {
 </button></div>
         </div>
 
-        <aside class="summary-box" aria-label="Итог визита">
+        <form class="summary-box" onsubmit="return false;" aria-label="Итог визита">
           <div>
             <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:4px;">Ориентир по визиту</div>
             <div class="sum-total" id="sumTotal">0 ₸</div>
@@ -605,30 +644,8 @@ details.faq-item p {
           </div>
           <button type="button" class="btn btn-primary btn-block" id="beautySubmitBtn">Забронировать визит</button>
           <div class="lead-confirm" id="beautyConfirm" hidden aria-live="polite"></div>
-        </aside>
+        </form>
       </div>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="craft">
-    <div class="wrap craft-grid">
-      <div class="craft-photo">
-        <img src="../../assets/photos/beauty_salon.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="Работа стилиста и мастера в салоне красоты Sakura в Астане">
-      </div>
-      <div>
-        <div class="sec-kicker">Как у нас устроена запись</div>
-        <h2 class="sec-h2">Тест пряди до окрашивания и запись в четыре руки</h2>
-        <p style="color:var(--muted);margin:0;">Сначала колорист смотрит состояние волос и прямо говорит, какой оттенок вытянем за один раз, чтобы не сжечь длину. Пока держится состав, можно тут же оформить брови или сделать маникюр.</p>
-        <div class="craft-rows"><div class="craft-row"><div class="craft-idx">01</div><div><h3>Две услуги в одно окно</h3><p>Совмещаем аккуратный маникюр с уходом за бровями за волосами без доплаты, если нужно успеть к вечеру или перед вылетом.</p></div></div><div class="craft-row"><div class="craft-idx">02</div><div><h3>Стерильный инструмент по СанПиН</h3><p>Все режущий инструмент вместе с фрезами проходят сухожар в крафт-крафт-пакетах с одноразовыми пилками берем одноразовые.</p></div></div><div class="craft-row"><div class="craft-idx">03</div><div><h3>Сборы на свадьбы и той</h3><p>Визажист и мастер по прическам работают вместе с утра, чтобы образ спокойно продержался до ночи.</p></div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
-    <div class="wrap">
-      <div class="sec-kicker">Ответы администратора</div>
-      <h2 class="sec-h2" style="margin-bottom:22px;">Вопросы про Airtouch, время и выходные</h2>
-      <div class="faq-grid-2"><details class="faq-item" open><summary>Сколько по времени длится окрашивание Airtouch в студии Sakura?</summary><p>В зависимости от длины и густоты волос работа идет 4–6 часов. Пришлите фото ваших волос при дневном свете в WhatsApp на +7 (776) 420-05-25, и мастер назовет точное время и цену.</p></details><details class="faq-item"><summary>Можно ли совместить маникюр и оформление бровей в один визит?</summary><p>Да, мастера часто работают параллельно, чтобы сэкономить ваше время перед праздником, фотосессией или поездкой.</p></details><details class="faq-item"><summary>Делаете ли вы полный образ с макияжем и укладкой на торжества?</summary><p>Да, на Иманбаевой, 9 принимают визажисты и стилисты по волосам. На утренние сборы лучше занять время за 5–7 дней.</p></details><details class="faq-item"><summary>Работает ли салон в выходные и праздничные дни?</summary><p>Мы открыты ежедневно с 10:00 до 21:00 без выходных. Свободные окна удобнее всего уточнять прямо в WhatsApp.</p></details></div>
     </div>
   </section>
 
@@ -637,12 +654,20 @@ details.faq-item p {
       <div>
         <div class="sec-kicker">Ждем вас в студии</div>
         <h2 class="sec-h2" style="margin-bottom:8px;">ул. Иманбаевой, 9, Астана</h2>
-        <p style="margin:0;color:var(--muted);">Ежедневно 10:00–21:00 · <a href="tel:+77764200525" style="color:var(--primary);font-weight:600;">+7 (776) 420-05-25</a></p>
+        <p style="margin:0;color:var(--muted);">Ежедневно 10:00–21:00 · <a href="tel:+77764200525" style="color:var(--primary-on-dark);font-weight:600;">+7 (776) 420-05-25</a></p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <a class="btn btn-wa" href="https://wa.me/77764200525" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
         <button type="button" class="btn btn-primary" data-open-modal>Записаться онлайн</button>
       </div>
+    </div>
+  </section>
+
+  <section class="section sakura-light-band faq-section" id="faq">
+    <div class="wrap">
+      <div class="sec-kicker">Ответы администратора</div>
+      <h2 class="sec-h2" style="margin-bottom:22px;">Вопросы про Airtouch, время и выходные</h2>
+      <div class="faq-grid-2"><details class="faq-item" open><summary>Сколько по времени длится окрашивание Airtouch в студии Sakura?</summary><p>В зависимости от длины и густоты волос работа идет 4–6 часов. Пришлите фото ваших волос при дневном свете в WhatsApp на +7 (776) 420-05-25, и мастер назовет точное время и цену.</p></details><details class="faq-item"><summary>Можно ли совместить маникюр и оформление бровей в один визит?</summary><p>Да, мастера часто работают параллельно, чтобы сэкономить ваше время перед праздником, фотосессией или поездкой.</p></details><details class="faq-item"><summary>Делаете ли вы полный образ с макияжем и укладкой на торжества?</summary><p>Да, на Иманбаевой, 9 принимают визажисты и стилисты по волосам. На утренние сборы лучше занять время за 5–7 дней.</p></details><details class="faq-item"><summary>Работает ли салон в выходные и праздничные дни?</summary><p>Мы открыты ежедневно с 10:00 до 21:00 без выходных. Свободные окна удобнее всего уточнять прямо в WhatsApp.</p></details></div>
     </div>
   </section>
 </main>
@@ -1268,6 +1293,25 @@ recalcBeauty();
   }, true);
 })();
 
+
+(function () {
+  var t = document.getElementById("sakuraCatTabs");
+  if (!t) return;
+  t.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".sakura-cat-tab");
+    if (!b) return;
+    var c = b.getAttribute("data-sk-cat") || "all";
+    t.querySelectorAll(".sakura-cat-tab").forEach(function (x) {
+      var on = x === b;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll(".beauty-item").forEach(function (item, idx) {
+      var show = c === "all" || (c === "hair" && idx < 3) || (c === "care" && idx >= 3);
+      item.style.display = show ? "" : "none";
+    });
+  });
+})();
 </script>
 </body>
 </html>

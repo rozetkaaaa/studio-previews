@@ -512,10 +512,10 @@ details.faq-item[open] summary::after { content: "−"; }
       <div class="clinical-workbench">
         <div>
           <div class="tab-bar" id="tabBar" role="tablist" aria-label="Категории услуг">
-            <button type="button" class="tab-btn active" data-tab="all" aria-pressed="true">Все отделения</button>
-<button type="button" class="tab-btn" data-tab="diag" aria-pressed="false">Диагностика и анализы</button>
-<button type="button" class="tab-btn" data-tab="surg" aria-pressed="false">Хирургия и стационар</button>
-<button type="button" class="tab-btn" data-tab="prev" aria-pressed="false">Прививки и документы</button>
+            <button type="button" class="tab-btn active" data-tab="all" role="tab" aria-selected="true">Все отделения</button>
+<button type="button" class="tab-btn" data-tab="diag" role="tab" aria-selected="false">Диагностика и анализы</button>
+<button type="button" class="tab-btn" data-tab="surg" role="tab" aria-selected="false">Хирургия и стационар</button>
+<button type="button" class="tab-btn" data-tab="prev" role="tab" aria-selected="false">Прививки и документы</button>
           </div>
           <div class="srv-grid" id="srvGrid">
             
@@ -857,7 +857,7 @@ document.querySelectorAll('#tabBar .tab-btn').forEach(function(btn) {
     document.querySelectorAll('#tabBar .tab-btn').forEach(function(b) {
       const on = b === btn;
       b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     document.querySelectorAll('#srvGrid .srv-card').forEach(function(card) {
       card.hidden = (cat !== 'all' && card.getAttribute('data-cat') !== cat);

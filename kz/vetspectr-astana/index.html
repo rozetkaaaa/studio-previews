@@ -36,7 +36,7 @@
   --primary-hover: #0D4E47;
   --primary-ink: #FFFFFF;
   --primary-soft: rgba(18, 100, 92, 0.10);
-  --accent: #D84928;
+  --accent: #C43E1F;
   --accent-soft: rgba(216, 73, 40, 0.11);
   --radius: 16px;
   --radius-btn: 11px;
@@ -299,11 +299,11 @@ details.faq-item p {
 .quick-slot-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .quick-slot-title { font-weight: 700; font-size: 15px; margin: 0; }
 .toggle-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.mini-pill {
+.pkg-opt-btn {
   padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
   background: var(--surface-alt); font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--ink);
 }
-.mini-pill.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.pkg-opt-btn.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
 
 /* Sections */
 .section { padding: 56px 0; }
@@ -560,8 +560,8 @@ details.faq-item p {
             <h2 class="quick-slot-title">Быстрый выбор времени приема</h2>
             <span style="font-size:12.5px;color:var(--primary);font-weight:600;">Ответ в WhatsApp за 5 мин</span>
           </div>
-          <div><div style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">Формат приема:</div><div class="toggle-pills"><button type="button" class="mini-pill active" data-mode-pick="Прием в клинике">Прием в клинике</button><button type="button" class="mini-pill" data-mode-pick="Вызов врача на дом">Вызов врача на дом</button></div></div>
-          <div><div style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">Кого записываем:</div><div class="toggle-pills"><button type="button" class="mini-pill active" data-pet-pick="Кошка">Кошка</button><button type="button" class="mini-pill" data-pet-pick="Собака">Собака</button><button type="button" class="mini-pill" data-pet-pick="Котенок / Щенок">Котенок / Щенок</button></div></div>
+          <div><div style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">Формат приема:</div><div class="toggle-pills"><button type="button" class="pkg-opt-btn active" data-mode-pick="Прием в клинике">Прием в клинике</button><button type="button" class="pkg-opt-btn" data-mode-pick="Вызов врача на дом">Вызов врача на дом</button></div></div>
+          <div><div style="font-size:12.5px;color:var(--muted);margin-bottom:6px;">Кого записываем:</div><div class="toggle-pills"><button type="button" class="pkg-opt-btn active" data-pet-pick="Кошка">Кошка</button><button type="button" class="pkg-opt-btn" data-pet-pick="Собака">Собака</button><button type="button" class="pkg-opt-btn" data-pet-pick="Котенок / Щенок">Котенок / Щенок</button></div></div>
           <div class="chip-row"><button type="button" class="slot-opt active" data-quick-slot="10:30">10:30</button><button type="button" class="slot-opt" data-quick-slot="12:00">12:00</button><button type="button" class="slot-opt" data-quick-slot="14:00">14:00</button><button type="button" class="slot-opt" data-quick-slot="15:30">15:30</button><button type="button" class="slot-opt" data-quick-slot="16:45">16:45</button></div>
           <button type="button" class="btn btn-primary btn-sm btn-block" id="heroBookSlotBtn">Занять выбранное время</button>
         </div>
@@ -574,10 +574,10 @@ details.faq-item p {
       <div class="sec-kicker">Прозрачный прайс в тенге</div>
       <h2 class="sec-h2">Прививки, лапароскопия и диагностика</h2>
       <p class="sec-sub">Выберите процедуры в клинике или для вызова врача на дом по Астане.</p>
-      <div class="cat-tabs" role="tablist" aria-label="Категории услуг"><button type="button" class="cat-tab active" data-cat-filter="all">Все услуги</button>
-<button type="button" class="cat-tab" data-cat-filter="pack">Прививки и пакеты</button>
-<button type="button" class="cat-tab" data-cat-filter="diag">УЗИ, рентген, кровь</button>
-<button type="button" class="cat-tab" data-cat-filter="surg">Щадящая хирургия</button></div>
+      <div class="cat-tabs" role="tablist" aria-label="Категории услуг"><button type="button" class="cat-tab active" data-cat-filter="all" role="tab" aria-selected="true">Все услуги</button>
+<button type="button" class="cat-tab" data-cat-filter="pack" role="tab" aria-selected="false">Прививки и пакеты</button>
+<button type="button" class="cat-tab" data-cat-filter="diag" role="tab" aria-selected="false">УЗИ, рентген, кровь</button>
+<button type="button" class="cat-tab" data-cat-filter="surg" role="tab" aria-selected="false">Щадящая хирургия</button></div>
       <div class="srv-grid">
         <article class="srv-card" data-srv-cat="pack">
   <div class="srv-top">

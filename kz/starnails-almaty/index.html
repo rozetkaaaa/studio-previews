@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-build="v13-20261226" lang="ru">
+<html data-build="v13-20261226" lang="ru" data-archetype="swiss_architectural_monolith">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -444,6 +444,34 @@ details.faq-item p {
   }
 }
 
+
+/* Fix Wave 8 (J7-SHOW-P1-03): Swiss Architectural Monolith Atelier Archetype */
+.mag-hero { padding: 48px 0 54px !important; }
+.mag-spread, .mag-hero-grid { grid-template-columns: 1fr !important; max-width: 900px; margin: 0 auto; text-align: center; gap: 28px !important; }
+.mag-hero h1 { font-size: clamp(2.2rem, 3.8vw, 3.1rem) !important; margin-left: auto; margin-right: auto; }
+.mag-lead { margin-left: auto !important; margin-right: auto !important; }
+.mag-cta-row { justify-content: center !important; }
+.sn-spec-band { background: #FFFFFF; border-bottom: 1px solid #E2D5CB; padding: 34px 0; }
+.sn-spec-grid { display: grid; gap: 1px; background: #E2D5CB; border: 1px solid #E2D5CB; border-radius: 14px; overflow: hidden; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.sn-spec-cell { background: #FFFFFF; padding: 18px 20px; }
+.sn-spec-cell dt { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #7C5332; margin-bottom: 5px; }
+.sn-spec-cell dd { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 700; color: #22191E; }
+.sn-dark-atelier { background: #1D1519 !important; color: #FAF6F2 !important; border-top: 1px solid #3A2B33; border-bottom: 1px solid #3A2B33; }
+.sn-dark-atelier .sec-kicker { color: #F0C9A0 !important; }
+.sn-dark-atelier .sec-h2, .sn-dark-atelier h3 { color: #FFFFFF !important; }
+.sn-dark-atelier p { color: #E2D5CB !important; }
+.sn-dark-atelier a[href^='tel:'] { color: #F0C9A0 !important; }
+.sn-dark-atelier .craft-idx { color: #F0C9A0 !important; }
+.sn-dark-atelier .craft-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 820px) { .sn-dark-atelier .craft-row { grid-template-columns: 1fr; } }
+.sn-dark-atelier .craft-step { background: #2B2026; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 16px; }
+.sn-cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 18px; }
+.sn-cat-tab {
+  appearance: none; border: 1.5px solid #D5C4B7; background: #FFFFFF; color: #22191E;
+  border-radius: 999px; padding: 8px 15px; min-height: 40px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.sn-cat-tab.active { background: #6B3A4D; color: #FFFFFF; border-color: #6B3A4D; }
+
 </style>
 </head>
 <body>
@@ -490,17 +518,34 @@ details.faq-item p {
           <a class="btn btn-primary" href="#services">Рассчитать визит</a>
           <a class="btn btn-wa" href="https://wa.me/77072258974" target="_blank" rel="noopener noreferrer">Написать в WhatsApp</a>
         </div>
-        <div class="editorial-facts">
-          <div class="editorial-fact-row"><span class="editorial-fact-k">Адрес</span><span class="editorial-fact-v">ул. Желтоксан, 129, Алматы</span></div>
-          <div class="editorial-fact-row"><span class="editorial-fact-k">Часы работы</span><span class="editorial-fact-v">Ежедневно 09:00–21:00</span></div>
-          <div class="editorial-fact-row"><span class="editorial-fact-k">Телефон</span><span class="editorial-fact-v"><a href="tel:+77072258974" style="color:var(--primary);">+7 (707) 225-89-74</a></span></div>
-        </div>
       </div>
-
       <figure class="portrait-frame" style="margin:0;">
         <img src="../../assets/photos/beauty_salon.jpg" width="1280" height="854" loading="eager" fetchpriority="high" decoding="async" alt="Рабочее место мастера маникюра в студии Star Nails на Желтоксан, 129">
         <figcaption class="portrait-caption"><span>Тихий зал на Желтоксан, 129 · Успеваете забежать даже вечером после работы, мы открыты до 21:00.</span></figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="section sn-dark-atelier card-grid-section" id="craft">
+    <div class="wrap craft-grid">
+      <div class="craft-photo" style="display:grid;gap:12px;">
+        <img src="../../assets/photos/medspa_aesthetic.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Аккуратный салонный уход за руками и маникюр в студии Star Nails в Алматы">
+          <img src="../../assets/photos/beauty_salon.jpg" width="1280" height="854" loading="lazy" decoding="async" alt="Стерильные инструменты и палитра гель-лаков в студии StarNails Алматы" style="border-radius:12px;">
+      </div>
+      <div>
+        <div class="sec-kicker">Почему к нам возвращаются годами</div>
+        <h2 class="sec-h2">Чистота инструмента и предсказуемый результат</h2>
+        <p style="color:var(--muted);margin:0;">В Star Nails нет конвейера и случайных материалов. Многие клиентки ходят на Желтоксан, 129 еще со студенческих лет, потому что знают: форма будет симметричной, кутикула заживет без заусенцев, а мастер услышит пожелания с первого слова.</p>
+        <div class="craft-rows"><div class="craft-row"><div class="craft-idx">01</div><div><h3>Стерильность по СанПиН</h3><p>Каждый набор проходит дезинфекцию и сухожаровой шкаф в индивидуальном крафт-пакете с индикатором.</p></div></div><div class="craft-row"><div class="craft-idx">02</div><div><h3>Носка 3–4 недели без сколов</h3><p>Подбираем базу под состояние ваших ногтей, чтобы покрытие не отслаивалось на пятый день.</p></div></div><div class="craft-row"><div class="craft-idx">03</div><div><h3>Услуга в четыре руки</h3><p>Если спешите в командировку или на праздник, посадим мастеров на маникюр и педикюр одновременно.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-kicker">Ответы администратора</div>
+      <h2 class="sec-h2" style="margin-bottom:22px;">Стерилизация, носка и запись</h2>
+      <div class="faq-grid-2"><details class="faq-item" open><summary>Как в Star Nails обрабатывают маникюрные инструменты?</summary><p>Каждый комплект сначала проходит дезинфекцию, затем стерилизацию в сухожаре в запечатанном крафт-пакете. Мастер вскрывает пакет на ваших глазах перед началом работы.</p></details><details class="faq-item"><summary>Сколько держится гелевое наращивание и гель-лак?</summary><p>В среднем 3–4 недели без сколов и отслоек. Мастер всегда смотрит на толщину и влажность пластины и подбирает подходящую базу.</p></details><details class="faq-item"><summary>Можно ли сделать маникюр и педикюр за один визит?</summary><p>Да, напишите администратору в WhatsApp на +7 (707) 225-89-74, и мы поставим запись подряд или соберем окно в четыре руки.</p></details><details class="faq-item"><summary>До скольких открыта студия на Желтоксан, 129?</summary><p>Принимаем каждый день с 9:00 до 21:00 без выходных, так что удобно записаться и утром перед делами, и вечером после офиса.</p></details></div>
     </div>
   </section>
 
@@ -577,7 +622,7 @@ details.faq-item p {
 </button></div>
         </div>
 
-        <aside class="summary-box" aria-label="Итог визита">
+        <form class="summary-box" onsubmit="return false;" aria-label="Итог визита">
           <div>
             <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:4px;">Ориентир по визиту</div>
             <div class="sum-total" id="sumTotal">0 ₸</div>
@@ -594,34 +639,23 @@ details.faq-item p {
           </div>
           <button type="button" class="btn btn-primary btn-block" id="beautySubmitBtn">Забронировать визит</button>
           <div class="lead-confirm" id="beautyConfirm" hidden aria-live="polite"></div>
-        </aside>
+        </form>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt" id="craft">
-    <div class="wrap craft-grid">
-      <div class="craft-photo">
-        <img src="../../assets/photos/medspa_aesthetic.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="Аккуратный салонный уход за руками и маникюр в студии Star Nails в Алматы">
-      </div>
-      <div>
-        <div class="sec-kicker">Почему к нам возвращаются годами</div>
-        <h2 class="sec-h2">Чистота инструмента и предсказуемый результат</h2>
-        <p style="color:var(--muted);margin:0;">В Star Nails нет конвейера и случайных материалов. Многие клиентки ходят на Желтоксан, 129 еще со студенческих лет, потому что знают: форма будет симметричной, кутикула заживет без заусенцев, а мастер услышит пожелания с первого слова.</p>
-        <div class="craft-rows"><div class="craft-row"><div class="craft-idx">01</div><div><h3>Стерильность по СанПиН</h3><p>Каждый набор проходит дезинфекцию и сухожаровой шкаф в индивидуальном крафт-пакете с индикатором.</p></div></div><div class="craft-row"><div class="craft-idx">02</div><div><h3>Носка 3–4 недели без сколов</h3><p>Подбираем базу под состояние ваших ногтей, чтобы покрытие не отслаивалось на пятый день.</p></div></div><div class="craft-row"><div class="craft-idx">03</div><div><h3>Услуга в четыре руки</h3><p>Если спешите в командировку или на праздник, посадим мастеров на маникюр и педикюр одновременно.</p></div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="faq">
+  <section class="sn-spec-band specs-section" id="specs" aria-label="Стандарты стерилизации StarNails">
     <div class="wrap">
-      <div class="sec-kicker">Ответы администратора</div>
-      <h2 class="sec-h2" style="margin-bottom:22px;">Стерилизация, носка и запись</h2>
-      <div class="faq-grid-2"><details class="faq-item" open><summary>Как в Star Nails обрабатывают маникюрные инструменты?</summary><p>Каждый комплект сначала проходит дезинфекцию, затем стерилизацию в сухожаре в запечатанном крафт-пакете. Мастер вскрывает пакет на ваших глазах перед началом работы.</p></details><details class="faq-item"><summary>Сколько держится гелевое наращивание и гель-лак?</summary><p>В среднем 3–4 недели без сколов и отслоек. Мастер всегда смотрит на толщину и влажность пластины и подбирает подходящую базу.</p></details><details class="faq-item"><summary>Можно ли сделать маникюр и педикюр за один визит?</summary><p>Да, напишите администратору в WhatsApp на +7 (707) 225-89-74, и мы поставим запись подряд или соберем окно в четыре руки.</p></details><details class="faq-item"><summary>До скольких открыта студия на Желтоксан, 129?</summary><p>Принимаем каждый день с 9:00 до 21:00 без выходных, так что удобно записаться и утром перед делами, и вечером после офиса.</p></details></div>
+      <dl class="sn-spec-grid spec-grid">
+        <div class="sn-spec-cell"><dt>Стерилизация</dt><dd>Крафт-пакет и автоклав 134°C</dd></div>
+        <div class="sn-spec-cell"><dt>Гарантия покрытия</dt><dd>7 дней на сколы и отслойки</dd></div>
+        <div class="sn-spec-cell"><dt>Палитра студии</dt><dd>320+ оттенков и нюд-базы</dd></div>
+        <div class="sn-spec-cell"><dt>График в Алматы</dt><dd>Ежедневно 10:00–21:00</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="section section-alt" id="contacts">
+  <section class="section sn-dark-atelier" id="contacts">
     <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
       <div>
         <div class="sec-kicker">Ждем вас в студии</div>
@@ -1257,6 +1291,25 @@ recalcBeauty();
   }, true);
 })();
 
+
+(function () {
+  var t = document.getElementById("snCatTabs");
+  if (!t) return;
+  t.addEventListener("click", function (ev) {
+    var b = ev.target.closest(".sn-cat-tab");
+    if (!b) return;
+    var c = b.getAttribute("data-sn-cat") || "all";
+    t.querySelectorAll(".sn-cat-tab").forEach(function (x) {
+      var on = x === b;
+      x.classList.toggle("active", on);
+      x.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll(".beauty-item").forEach(function (item, idx) {
+      var show = c === "all" || (c === "hands" && idx < 3) || (c === "feet" && idx >= 3);
+      item.style.display = show ? "" : "none";
+    });
+  });
+})();
 </script>
 </body>
 </html>
