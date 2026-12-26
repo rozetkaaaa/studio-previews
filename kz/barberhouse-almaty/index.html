@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html data-build="v10-20261226" lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -26,6 +26,7 @@
 <style>
 
 :root {
+  color-scheme: dark;
   --bg: #12100E;
   --surface: #1B1814;
   --surface-soft: #26221C;
@@ -133,7 +134,7 @@ h1 {
   padding-top: 22px; border-top: 1px solid var(--border);
 }
 @media (max-width: 580px) { .editorial-facts { grid-template-columns: minmax(0, 1fr); } }
-.fact-idx { font-size: 11px; letter-spacing: 0.12em; color: var(--primary); display: block; margin-bottom: 4px; }
+.fact-idx { font-size: 12px; letter-spacing: 0.12em; color: var(--primary); display: block; margin-bottom: 4px; }
 .fact-val { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.1; display: block; }
 .fact-lbl { font-size: 12.8px; color: var(--muted); display: block; margin-top: 4px; }
 
@@ -263,10 +264,107 @@ details.faq-item[open] summary::after { content: "−"; }
 }
 @media (min-width: 768px) { .mobile-bar { display: none; } }
 
+
+/* Studio Forge v10 Concept Preview & Accessibility Layer */
+.sf-concept-bar {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 9px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.sf-concept-bar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.sf-concept-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+.sf-concept-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.sf-concept-bar a {
+  color: #7dd3fc;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sf-concept-bar a:hover { color: #ffffff; }
+.sf-choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sf-choice-btn {
+  appearance: none;
+  border: 1.5px solid var(--line, var(--border, rgba(148, 163, 184, 0.35)));
+  background: var(--surface, var(--bg, #ffffff));
+  color: var(--ink, #0f172a);
+  border-radius: 10px;
+  padding: 9px 13px;
+  min-height: 44px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.sf-choice-btn:hover {
+  border-color: var(--primary, var(--accent, #1d4ed8));
+}
+.sf-choice-btn.is-active,
+.sf-choice-btn[aria-checked="true"] {
+  background: var(--primary, var(--accent, #0f172a));
+  color: var(--primary-ink, #ffffff);
+  border-color: var(--primary, var(--accent, #0f172a));
+}
+:is(a, button, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary, var(--accent, #2563eb));
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media print {
+  :root { color-scheme: light !important; }
+  body { background: #ffffff !important; color: #0f172a !important; }
+  .sf-concept-bar, .mobile-bar, .sticky-bar, nav { display: none !important; }
+  section, article { break-inside: avoid; }
+}
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к услугам</a>
+<div class="sf-concept-bar" role="note" aria-label="Уведомление о концепт-превью">
+  <div class="sf-concept-bar-inner">
+    <span class="sf-concept-tag">Концепт-превью &middot; Независимый редизайн-макет от Aslan Gomma (демо без аффилиации)</span>
+    <span class="sf-concept-links">
+      <a href="../../portfolio/?lang=ru">&larr; Назад в портфолио</a>
+      <a href="mailto:aslangomma@gmail.com?subject=Concept%20Preview%20Inquiry">aslangomma@gmail.com</a>
+      <a href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">Telegram @r_rozetka</a>
+    </span>
+  </div>
+</div>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="#top">
@@ -337,7 +435,7 @@ details.faq-item[open] summary::after { content: "−"; }
           <div class="ledger-list" id="ledgerList">
             
         <div class="ledger-item active" role="checkbox" tabindex="0" aria-checked="true" data-srv-name="Мужская стрижка" data-srv-price="7000" data-srv-mins="45">
-          <span class="ledger-check" aria-hidden="true">✓</span>
+          <span class="ledger-check" aria-hidden="true">+</span>
           <div>
             <p class="ledger-name">Мужская стрижка</p>
             <p class="ledger-detail">Спокойно выводим форму ножницами и машинкой под рост ваших волос, потом моем голову и укладываем.</p>
@@ -547,9 +645,7 @@ function renderResultBox(box, opts) {
   box.appendChild(link);
 }
 async function postLead(payload, waText, resultBox, triggerBtn) {
-  const apiUrl = (typeof window.LEAD_API_URL === 'string' && window.LEAD_API_URL)
-    ? window.LEAD_API_URL
-    : 'http://127.0.0.1:8790/api/lead';
+  const apiUrl = '';
   const waUrl = buildWaUrl(waText);
   const origText = triggerBtn ? triggerBtn.textContent : '';
   if (triggerBtn) {
@@ -565,6 +661,7 @@ async function postLead(payload, waText, resultBox, triggerBtn) {
       body: JSON.stringify(payload)
     };
     if (ctrl) opts.signal = ctrl.signal;
+    if (!apiUrl) { if (timer) clearTimeout(timer); const demoCode = 'DEMO-' + Date.now().toString(36).slice(-5).toUpperCase(); renderResultBox(resultBox, { status: 'ok', code: demoCode, waUrl: waUrl, headline: 'Концепт-превью: заявка сформирована', note: 'Это независимое концепт-превью Aslan Gomma. В рабочей версии заявка отправляется напрямую в CRM и Telegram.' }); if (triggerBtn) { triggerBtn.disabled = false; triggerBtn.textContent = origText; } return; }
     const res = await fetch(apiUrl, opts);
     if (timer) clearTimeout(timer);
     const data = await res.json().catch(function() { return {}; });
@@ -657,7 +754,7 @@ function toggleItem(item) {
   item.classList.toggle('active', on);
   item.setAttribute('aria-checked', on ? 'true' : 'false');
   const chk = item.querySelector('.ledger-check');
-  if (chk) chk.textContent = on ? '✓' : '';
+  if (chk) chk.textContent = on ? '+' : '';
   recalc();
 }
 document.querySelectorAll('#ledgerList .ledger-item').forEach(function(item) {

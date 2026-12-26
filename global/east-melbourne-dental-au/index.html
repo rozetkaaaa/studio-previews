@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-build="v10-20261226" lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,6 +22,7 @@
 <style>
 
 :root {
+  color-scheme: light;
 --bg: #FAF8F4;
 --surface: #FFFFFF;
 --surface-alt: #F2ECE4;
@@ -72,7 +73,7 @@ font-family: var(--font-display); font-size: 17px; font-weight: 700;
 }
 .brand-text { display: flex; flex-direction: column; min-width: 0; }
 .brand-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.15; color: var(--ink); }
-.brand-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.brand-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
 .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; color: var(--muted); }
 .nav-links a:hover { color: var(--ink); }
 .nav-cta { display: flex; align-items: center; gap: 12px; }
@@ -80,7 +81,7 @@ font-family: var(--font-display); font-size: 17px; font-weight: 700;
 .btn {
 display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 padding: 12px 22px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
-border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+border: 1px solid transparent; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease; white-space: nowrap;
 }
 .btn:hover { transform: translateY(-1px); }
 .btn-primary { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
@@ -90,7 +91,7 @@ border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease; whit
 .btn-light { background: #FFFFFF; color: var(--dark-panel); border-color: #FFFFFF; }
 
 .eyebrow {
-font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase;
+font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
 color: var(--primary); font-weight: 700; margin-bottom: 12px;
 }
 h1 {
@@ -130,7 +131,7 @@ background: var(--surface); border: 1px solid var(--line);
 border-left: 4px solid var(--primary);
 display: flex; flex-direction: column; gap: 3px;
 }
-.doctor-strip small { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary); font-weight: 700; }
+.doctor-strip small { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary); font-weight: 700; }
 .doctor-strip strong { font-size: 16px; color: var(--ink); }
 .doctor-strip p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
 .split-photo { aspect-ratio: 4 / 3; }
@@ -148,7 +149,7 @@ gap: 28px; align-items: end; margin-bottom: 30px;
 background: var(--dark-panel); color: #F7F9F8; border-radius: 22px; padding: 30px;
 display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
 }
-.pano-card small { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #C6DCD9; font-weight: 700; }
+.pano-card small { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #C6DCD9; font-weight: 700; }
 .pano-card h2 { color: #FFFFFF; font-size: 28px; margin: 8px 0 10px; }
 .pano-card p { color: #D4E2E1; font-size: 14.5px; }
 .pano-stats { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.16); }
@@ -167,7 +168,7 @@ display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-item
 max-width: 100%;
 }
 .qf-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; max-width: 100%; }
-.qf-field label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.qf-field label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
 .qf-field select {
 width: 100%; min-width: 0; max-width: 100%;
 padding: 11px 13px; border-radius: 10px; border: 1px solid var(--line);
@@ -217,17 +218,17 @@ font-size: 13px; font-weight: 700; margin: 8px 0 18px;
 .form-stack { display: grid; gap: 14px; }
 .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; max-width: 100%; }
-.field label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.field label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
 .field input, .field select {
 width: 100%; min-width: 0; max-width: 100%; padding: 10px 12px; border-radius: 10px;
 border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 14px;
 }
 .slot-grid { display: flex; flex-wrap: wrap; gap: 7px; }
-.slot-chip {
+.slot-opt {
 padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line);
 background: var(--bg); color: var(--ink); font-size: 12.5px; font-weight: 600; cursor: pointer;
 }
-.slot-chip.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.slot-opt.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
 .check-line { display: flex; align-items: flex-start; gap: 9px; font-size: 13.5px; color: var(--muted); cursor: pointer; }
 .check-line input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
 .confirm-box {
@@ -238,7 +239,7 @@ background: var(--surface-alt); border: 1px solid var(--line); border-radius: 12
 .ref-pill {
 display: inline-block; padding: 4px 10px; border-radius: 999px;
 background: var(--primary); color: var(--primary-ink);
-font-size: 11.5px; font-weight: 700; margin-bottom: 8px;
+font-size: 12px; font-weight: 700; margin-bottom: 8px;
 }
 .confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
@@ -294,10 +295,107 @@ gap: 10px; box-shadow: 0 -8px 26px rgba(0,0,0,0.12);
 body { padding-bottom: 76px; }
 }
 
+
+/* Studio Forge v10 Concept Preview & Accessibility Layer */
+.sf-concept-bar {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 9px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.sf-concept-bar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.sf-concept-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+.sf-concept-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.sf-concept-bar a {
+  color: #7dd3fc;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sf-concept-bar a:hover { color: #ffffff; }
+.sf-choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sf-choice-btn {
+  appearance: none;
+  border: 1.5px solid var(--line, var(--border, rgba(148, 163, 184, 0.35)));
+  background: var(--surface, var(--bg, #ffffff));
+  color: var(--ink, #0f172a);
+  border-radius: 10px;
+  padding: 9px 13px;
+  min-height: 44px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.sf-choice-btn:hover {
+  border-color: var(--primary, var(--accent, #1d4ed8));
+}
+.sf-choice-btn.is-active,
+.sf-choice-btn[aria-checked="true"] {
+  background: var(--primary, var(--accent, #0f172a));
+  color: var(--primary-ink, #ffffff);
+  border-color: var(--primary, var(--accent, #0f172a));
+}
+:is(a, button, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary, var(--accent, #2563eb));
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media print {
+  :root { color-scheme: light !important; }
+  body { background: #ffffff !important; color: #0f172a !important; }
+  .sf-concept-bar, .mobile-bar, .sticky-bar, nav { display: none !important; }
+  section, article { break-inside: avoid; }
+}
+
 </style>
 </head>
 <body id="top">
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="sf-concept-bar" role="note" aria-label="Concept preview disclosure">
+  <div class="sf-concept-bar-inner">
+    <span class="sf-concept-tag">Concept Preview &middot; Independent Spec Redesign by Aslan Gomma (unaffiliated demo)</span>
+    <span class="sf-concept-links">
+      <a href="../../portfolio/?lang=en">&larr; Back to Portfolio</a>
+      <a href="mailto:aslangomma@gmail.com?subject=Concept%20Preview%20Inquiry">aslangomma@gmail.com</a>
+      <a href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">Telegram @r_rozetka</a>
+    </span>
+  </div>
+</div>
 <header class="site-header">
 <div class="wrap nav-row">
 <a href="#top" class="brand-wrap">
@@ -341,7 +439,7 @@ body { padding-bottom: 76px; }
 <div class="quick-finder">
 <div class="qf-field">
 <label for="quickTreatment">Quick Visit Finder</label>
-<select id="quickTreatment"><option value="checkup">Full Oral Exam &amp; Gentle Clean (HICAPS on the spot)</option><option value="implants">Dental Implants (Consult from A$95)</option><option value="invisalign">Invisalign Clear Aligners (Flexible monthly plans)</option><option value="veneers">Porcelain Veneers (Custom smile quote)</option><option value="whitening">Teeth Whitening (From A$295)</option><option value="crowns">Ceramic Crowns &amp; Bridges (Health funds accepted)</option></select>
+<input type="hidden" id="quickTreatment" name="quickTreatment" value="checkup" /><div class="sf-choice-group" role="radiogroup" aria-label="quickTreatment" data-target-input="quickTreatment"><button type="button" class="sf-choice-btn is-active" role="radio" aria-checked="true" data-value="checkup">Full Oral Exam &amp; Gentle Clean (HICAPS on the spot)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="implants">Dental Implants (Consult from A$95)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="invisalign">Invisalign Clear Aligners (Flexible monthly plans)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="veneers">Porcelain Veneers (Custom smile quote)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="whitening">Teeth Whitening (From A$295)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="crowns">Ceramic Crowns &amp; Bridges (Health funds accepted)</button></div>
 </div>
 <button type="button" class="btn btn-primary" id="quickJumpBtn">Pick Time Slot &rarr;</button>
 </div>
@@ -429,16 +527,12 @@ body { padding-bottom: 76px; }
 </div>
 <div class="field">
 <label for="patientType">Patient Status</label>
-<select id="patientType">
-<option value="New Patient">New Patient</option>
-<option value="Returning Patient">Returning Patient</option>
-<option value="Urgent / Toothache">Urgent / Toothache</option>
-</select>
+<input type="hidden" id="patientType" name="patientType" value="New Patient" /><div class="sf-choice-group" role="radiogroup" aria-label="patientType" data-target-input="patientType"><button type="button" class="sf-choice-btn is-active" role="radio" aria-checked="true" data-value="New Patient">New Patient</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Returning Patient">Returning Patient</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Urgent / Toothache">Urgent / Toothache</button></div>
 </div>
 </div>
 <div class="field">
 <label>Preferred Time Window</label>
-<div class="slot-grid"><button type="button" class="slot-chip" data-slot="08:30 Morning">08:30 Morning</button><button type="button" class="slot-chip active" data-slot="10:30 Mid-Morning">10:30 Mid-Morning</button><button type="button" class="slot-chip" data-slot="12:30 CBD Lunch">12:30 CBD Lunch</button><button type="button" class="slot-chip" data-slot="15:00 Afternoon">15:00 Afternoon</button></div>
+<div class="slot-grid"><button type="button" class="slot-opt" data-slot="08:30 Morning">08:30 Morning</button><button type="button" class="slot-opt active" data-slot="10:30 Mid-Morning">10:30 Mid-Morning</button><button type="button" class="slot-opt" data-slot="12:30 CBD Lunch">12:30 CBD Lunch</button><button type="button" class="slot-opt" data-slot="15:00 Afternoon">15:00 Afternoon</button></div>
 </div>
 <div class="form-row-2">
 <div class="field">
@@ -503,7 +597,7 @@ body { padding-bottom: 76px; }
 
 <footer>
 <div class="wrap foot-row">
-<span>&copy; 2026 East Melbourne Dental Group &middot; 126 Wellington Parade, East Melbourne VIC 3002</span>
+<span>Independent Concept Preview by Aslan Gomma (spec demo for East Melbourne Dental Group &middot; 126 Wellington Parade, East Melbourne VIC 3002)</span>
 <span>Mon-Thu 08:00-17:00 &middot; (03) 9417 5874</span>
 </div>
 </footer>
@@ -518,26 +612,8 @@ body { padding-bottom: 76px; }
 var CFG = {"slug":"east-melbourne-dental-au","business":"East Melbourne Dental Group","email":"info@eastmelbdental.com.au","whatsapp":"","phoneHref":"tel:+61394175874","phoneDisplay":"(03) 9417 5874","defaultTreatment":"Full Oral Exam & Gentle Clean","defaultPrice":"HICAPS on the spot","defaultSlot":"10:30 Mid-Morning"};
 
 async function submitLeadToApi(payload) {
-var apiUrl = (typeof window !== "undefined" && window.LEAD_API_URL) ? window.LEAD_API_URL : "http://127.0.0.1:8790/api/lead";
-var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-var timer = controller ? setTimeout(function () { controller.abort(); }, 3000) : null;
-try {
-var resp = await fetch(apiUrl, {
-method: "POST",
-headers: { "Content-Type": "application/json", "Accept": "application/json" },
-body: JSON.stringify(payload),
-signal: controller ? controller.signal : undefined
-});
-if (timer) clearTimeout(timer);
-if (!resp.ok) throw new Error("HTTP " + resp.status);
-var data = await resp.json();
-var code = data.confirmation_code || data.confirmation_id || data.code || data.id || ("BK-" + Math.random().toString(36).slice(2, 8).toUpperCase());
-return { ok: true, mode: "api", refId: String(code), data: data };
-} catch (_err) {
-if (timer) clearTimeout(timer);
-var fallbackCode = "REQ-" + Date.now().toString(36).slice(-5).toUpperCase();
-return { ok: false, mode: "direct", refId: fallbackCode };
-}
+  var previewCode = "DEMO-" + Date.now().toString(36).slice(-5).toUpperCase();
+  return { ok: true, mode: "preview", refId: previewCode, data: payload };
 }
 
 
@@ -597,7 +673,7 @@ card.classList.toggle("hidden", !show);
 });
 });
 
-var slotBtns = document.querySelectorAll(".slot-chip");
+var slotBtns = document.querySelectorAll(".slot-opt");
 slotBtns.forEach(function (btn) {
 btn.addEventListener("click", function () {
 slotBtns.forEach(function (b) { b.classList.remove("active"); });
@@ -677,6 +753,41 @@ if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = prev; }
 });
 }
 syncSelectedPill();
+})();
+
+(function(){
+
+  document.querySelectorAll('.sf-choice-group').forEach(function (grp) {
+    var targetId = grp.getAttribute('data-target-input');
+    var hiddenInput = targetId ? document.getElementById(targetId) : null;
+    if (!hiddenInput) return;
+    function syncBtns(val) {
+      grp.querySelectorAll('.sf-choice-btn').forEach(function (b) {
+        var on = b.getAttribute('data-value') === val;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    }
+    grp.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.sf-choice-btn');
+      if (!btn) return;
+      var v = btn.getAttribute('data-value') || '';
+      hiddenInput.value = v;
+      syncBtns(v);
+      hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    hiddenInput.addEventListener('change', function () {
+      syncBtns(hiddenInput.value);
+    });
+    var origDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    if (origDesc && origDesc.set) {
+      Object.defineProperty(hiddenInput, 'value', {
+        get: function () { return origDesc.get.call(this); },
+        set: function (v) { origDesc.set.call(this, v); syncBtns(String(v)); }
+      });
+    }
+  });
+
 })();
 </script>
 </body>

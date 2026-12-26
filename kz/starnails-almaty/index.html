@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html data-build="v10-20261226" lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -26,6 +26,7 @@
 <style>
 
 :root {
+  color-scheme: light;
   --bg: #FAF6F2;
   --surface: #FFFFFF;
   --surface-alt: #F2EAE2;
@@ -105,7 +106,7 @@ img { max-width: 100%; display: block; }
 .brand-sub { font-size: 12px; color: var(--muted); line-height: 1.2; }
 @media (max-width: 520px) {
   .brand-name { font-size: 15.5px; }
-  .brand-sub { font-size: 11px; }
+  .brand-sub { font-size: 12px; }
   .brand-mark { width: 34px; height: 34px; font-size: 13px; }
 }
 
@@ -142,12 +143,12 @@ details.faq-item p {
   outline: 2px solid var(--primary); outline-offset: 1px;
 }
 .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
-.slot-chip {
+.slot-opt {
   min-height: 36px; padding: 6px 12px; border-radius: 9px;
   border: 1px solid var(--border); background: var(--surface-alt);
   color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer;
 }
-.slot-chip.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.slot-opt.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
 .lead-confirm {
   margin-top: 12px; background: var(--surface-alt);
   border: 1.5px solid var(--primary); border-radius: 14px;
@@ -253,7 +254,7 @@ details.faq-item p {
   display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
   padding: 13px 0; border-bottom: 1px solid var(--border); font-size: 14px; flex-wrap: wrap;
 }
-.editorial-fact-k { color: var(--muted); text-transform: uppercase; font-size: 11.5px; letter-spacing: 0.1em; }
+.editorial-fact-k { color: var(--muted); text-transform: uppercase; font-size: 12px; letter-spacing: 0.1em; }
 .editorial-fact-v { font-weight: 600; color: var(--ink); }
 
 .portrait-frame {
@@ -331,10 +332,107 @@ details.faq-item p {
 .faq-grid-2 { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 820px) { .faq-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
 
+
+/* Studio Forge v10 Concept Preview & Accessibility Layer */
+.sf-concept-bar {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 9px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.sf-concept-bar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.sf-concept-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+.sf-concept-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.sf-concept-bar a {
+  color: #7dd3fc;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sf-concept-bar a:hover { color: #ffffff; }
+.sf-choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sf-choice-btn {
+  appearance: none;
+  border: 1.5px solid var(--line, var(--border, rgba(148, 163, 184, 0.35)));
+  background: var(--surface, var(--bg, #ffffff));
+  color: var(--ink, #0f172a);
+  border-radius: 10px;
+  padding: 9px 13px;
+  min-height: 44px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.sf-choice-btn:hover {
+  border-color: var(--primary, var(--accent, #1d4ed8));
+}
+.sf-choice-btn.is-active,
+.sf-choice-btn[aria-checked="true"] {
+  background: var(--primary, var(--accent, #0f172a));
+  color: var(--primary-ink, #ffffff);
+  border-color: var(--primary, var(--accent, #0f172a));
+}
+:is(a, button, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary, var(--accent, #2563eb));
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media print {
+  :root { color-scheme: light !important; }
+  body { background: #ffffff !important; color: #0f172a !important; }
+  .sf-concept-bar, .mobile-bar, .sticky-bar, nav { display: none !important; }
+  section, article { break-inside: avoid; }
+}
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержанию</a>
+<div class="sf-concept-bar" role="note" aria-label="Уведомление о концепт-превью">
+  <div class="sf-concept-bar-inner">
+    <span class="sf-concept-tag">Концепт-превью &middot; Независимый редизайн-макет от Aslan Gomma (демо без аффилиации)</span>
+    <span class="sf-concept-links">
+      <a href="../../portfolio/?lang=ru">&larr; Назад в портфолио</a>
+      <a href="mailto:aslangomma@gmail.com?subject=Concept%20Preview%20Inquiry">aslangomma@gmail.com</a>
+      <a href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">Telegram @r_rozetka</a>
+    </span>
+  </div>
+</div>
 
 <header class="mag-header">
   <div class="wrap mag-header-inner">
@@ -402,7 +500,7 @@ details.faq-item p {
 </button></div>
           <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:8px;">2. Выберите процедуры</div>
           <div class="beauty-list"><button type="button" class="beauty-item active" data-b-name="Маникюр и покрытие гель-лаком" data-b-price="9000" data-b-min="90" aria-pressed="true">
-  <span class="check-box" aria-hidden="true">✓</span>
+  <span class="check-box" aria-hidden="true">+</span>
   <span>
     <span class="b-name">Маникюр и покрытие гель-лаком</span>
     <span class="b-detail">Комбинированный или аппаратный маникюр, выравнивание под вашу пластину и ровный цвет без затеков.</span>
@@ -463,7 +561,7 @@ details.faq-item p {
           <ul class="sum-list" id="sumList"></ul>
           <div class="field">
             <label>Удобное время</label>
-            <div class="chip-row"><button type="button" class="slot-chip active" data-quick-slot="10:00">10:00</button><button type="button" class="slot-chip" data-quick-slot="12:00">12:00</button><button type="button" class="slot-chip" data-quick-slot="14:30">14:30</button><button type="button" class="slot-chip" data-quick-slot="17:00">17:00</button><button type="button" class="slot-chip" data-quick-slot="19:00">19:00</button></div>
+            <div class="chip-row"><button type="button" class="slot-opt active" data-quick-slot="10:00">10:00</button><button type="button" class="slot-opt" data-quick-slot="12:00">12:00</button><button type="button" class="slot-opt" data-quick-slot="14:30">14:30</button><button type="button" class="slot-opt" data-quick-slot="17:00">17:00</button><button type="button" class="slot-opt" data-quick-slot="19:00">19:00</button></div>
           </div>
           <div class="field">
             <label for="beautyPhone">Телефон для подтверждения</label>
@@ -515,7 +613,7 @@ details.faq-item p {
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div>© 2026 Star Nails · Алматы</div>
+    <div>Независимое концепт-превью Aslan Gomma (демо для Star Nails )· Алматы</div>
     <div class="footer-links">
       <a href="https://wa.me/77072258974" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <a href="https://instagram.com/starnails_kz" target="_blank" rel="noopener noreferrer">Instagram @starnails_kz</a><a href="https://www.facebook.com/starnails.kz" target="_blank" rel="noopener noreferrer">Facebook</a>
@@ -541,14 +639,7 @@ details.faq-item p {
     <form class="modal-form" id="modalBookingForm" novalidate>
       <div class="field">
         <label for="mService">Услуга или направление</label>
-        <select id="mService" name="service">
-          <option value="Маникюр и покрытие гель-лаком">Маникюр и покрытие гель-лаком (от 9 000 ₸)</option>
-<option value="Педикюр с покрытием">Педикюр с покрытием (от 12 000 ₸)</option>
-<option value="Наращивание ногтей или ресниц">Наращивание ногтей или ресниц (от 13 000 ₸)</option>
-<option value="SPA-уход и парафинотерапия">SPA-уход и парафинотерапия (от 11 000 ₸)</option>
-<option value="Снятие и укрепление твердым гелем">Снятие и укрепление твердым гелем (от 6 500 ₸)</option>
-          <option value="Консультация">Нужна консультация специалиста</option>
-        </select>
+        <input type="hidden" id="mService" name="service" value="Маникюр и покрытие гель-лаком" /><div class="sf-choice-group" role="radiogroup" aria-label="service" data-target-input="mService"><button type="button" class="sf-choice-btn is-active" role="radio" aria-checked="true" data-value="Маникюр и покрытие гель-лаком">Маникюр и покрытие гель-лаком (от 9 000 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Педикюр с покрытием">Педикюр с покрытием (от 12 000 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Наращивание ногтей или ресниц">Наращивание ногтей или ресниц (от 13 000 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="SPA-уход и парафинотерапия">SPA-уход и парафинотерапия (от 11 000 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Снятие и укрепление твердым гелем">Снятие и укрепление твердым гелем (от 6 500 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Консультация">Нужна консультация специалиста</button></div>
       </div>
       <div class="row-2">
         <div class="field">
@@ -562,19 +653,15 @@ details.faq-item p {
       </div>
       <div class="field">
         <label for="mDay">Когда удобно</label>
-        <select id="mDay" name="day">
-          <option value="Сегодня">Сегодня</option>
-          <option value="Завтра">Завтра</option>
-          <option value="В ближайшие 2–3 дня">В ближайшие 2–3 дня</option>
-        </select>
+        <input type="hidden" id="mDay" name="day" value="Сегодня" /><div class="sf-choice-group" role="radiogroup" aria-label="day" data-target-input="mDay"><button type="button" class="sf-choice-btn is-active" role="radio" aria-checked="true" data-value="Сегодня">Сегодня</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Завтра">Завтра</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="В ближайшие 2–3 дня">В ближайшие 2–3 дня</button></div>
       </div>
       <div class="field">
         <label>Ориентировочное время</label>
-        <div class="chip-row" id="modalSlotRow"><button type="button" class="slot-chip active" data-modal-slot="10:00">10:00</button>
-<button type="button" class="slot-chip" data-modal-slot="12:00">12:00</button>
-<button type="button" class="slot-chip" data-modal-slot="14:30">14:30</button>
-<button type="button" class="slot-chip" data-modal-slot="17:00">17:00</button>
-<button type="button" class="slot-chip" data-modal-slot="19:00">19:00</button></div>
+        <div class="chip-row" id="modalSlotRow"><button type="button" class="slot-opt active" data-modal-slot="10:00">10:00</button>
+<button type="button" class="slot-opt" data-modal-slot="12:00">12:00</button>
+<button type="button" class="slot-opt" data-modal-slot="14:30">14:30</button>
+<button type="button" class="slot-opt" data-modal-slot="17:00">17:00</button>
+<button type="button" class="slot-opt" data-modal-slot="19:00">19:00</button></div>
       </div>
       <div class="field">
         <label for="mComment">Комментарий (необязательно)</label>
@@ -591,7 +678,7 @@ details.faq-item p {
 <script>
 (function() {
 
-const CFG = {"slug": "starnails-almaty", "name": "Star Nails", "city": "Алматы", "waDigits": "77072258974", "apiUrl": "http://127.0.0.1:8790/api/lead", "defaultSlot": "10:00"};
+const CFG = {"slug": "starnails-almaty", "name": "Star Nails", "city": "Алматы", "waDigits": "77072258974", "apiUrl": "", "defaultSlot": "10:00"};
 let selectedSlot = CFG.defaultSlot;
 let currentEstimate = '';
 
@@ -666,6 +753,7 @@ async function submitLead(payload, waText, confirmEl, triggerBtn) {
   try {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     if (ctrl) timer = setTimeout(function() { ctrl.abort(); }, 2400);
+    if (!CFG.apiUrl) { throw new Error('preview_mode'); }
     const res = await fetch(CFG.apiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -891,7 +979,7 @@ document.querySelectorAll('.beauty-item').forEach(function(btn) {
     btn.classList.toggle('active', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     const cb = btn.querySelector('.check-box');
-    if (cb) cb.textContent = on ? '✓' : '';
+    if (cb) cb.textContent = on ? '+' : '';
     recalcBeauty();
   });
 });
@@ -934,6 +1022,41 @@ if (calcSubmitBtn) {
   });
 }
 recalcBeauty();
+})();
+
+(function(){
+
+  document.querySelectorAll('.sf-choice-group').forEach(function (grp) {
+    var targetId = grp.getAttribute('data-target-input');
+    var hiddenInput = targetId ? document.getElementById(targetId) : null;
+    if (!hiddenInput) return;
+    function syncBtns(val) {
+      grp.querySelectorAll('.sf-choice-btn').forEach(function (b) {
+        var on = b.getAttribute('data-value') === val;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    }
+    grp.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.sf-choice-btn');
+      if (!btn) return;
+      var v = btn.getAttribute('data-value') || '';
+      hiddenInput.value = v;
+      syncBtns(v);
+      hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    hiddenInput.addEventListener('change', function () {
+      syncBtns(hiddenInput.value);
+    });
+    var origDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    if (origDesc && origDesc.set) {
+      Object.defineProperty(hiddenInput, 'value', {
+        get: function () { return origDesc.get.call(this); },
+        set: function (v) { origDesc.set.call(this, v); syncBtns(String(v)); }
+      });
+    }
+  });
+
 })();
 </script>
 </body>

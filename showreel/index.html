@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-build="v9-20261226" lang="en">
+<html data-build="v10-20261226" lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -89,7 +89,6 @@
       position: absolute;
       border-radius: 50%;
       filter: blur(110px);
-      will-change: background, transform, opacity;
       transition: background 0.75s var(--ease-cinema), opacity 0.75s var(--ease-cinema);
     }
 
@@ -137,7 +136,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      min-height: 40px;
+      min-height: 44px;
       color: var(--ink-soft);
       text-decoration: none;
       font-size: 0.875rem;
@@ -179,8 +178,8 @@
       font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.04em;
-      min-width: 38px;
-      min-height: 36px;
+      min-width: 44px;
+      min-height: 44px;
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
@@ -369,8 +368,8 @@
       border: none;
       background: transparent;
       color: rgba(255, 255, 255, 0.9);
-      width: 36px;
-      height: 36px;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -466,7 +465,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 9px;
+      gap: 8px 18px;
       font-size: 0.815rem;
       font-weight: 400;
       letter-spacing: -0.005em;
@@ -508,8 +507,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      height: 38px;
-      padding: 0 15px;
+      min-height: 44px;
+      padding: 0 16px;
       border-radius: 999px;
       border: 1px solid var(--hairline);
       background: rgba(255, 255, 255, 0.025);
@@ -627,13 +626,13 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 4px 8px;
+      gap: 4px 16px;
     }
 
     .delivery-meta a {
       display: inline-flex;
       align-items: center;
-      min-height: 36px;
+      min-height: 44px;
       color: var(--ink-soft);
       text-decoration: underline;
       text-decoration-color: var(--hairline-strong);
@@ -858,9 +857,9 @@
         padding: 11px 0;
       }
       .niche-pill {
-        height: 36px;
-        padding: 0 13px;
-        font-size: 0.81rem;
+        min-height: 44px;
+        padding: 0 14px;
+        font-size: 0.82rem;
       }
       .action-row {
         gap: 8px;
@@ -1040,10 +1039,9 @@
 
         <div class="delivery-meta">
           <span id="delivery-note">Fixed-scope delivery. 48h paid pilot available before scaling.</span>
-          <span aria-hidden="true">&middot;</span>
           <a href="mailto:aslangomma@gmail.com">aslangomma@gmail.com</a>
-          <span aria-hidden="true">&middot;</span>
           <a href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">@r_rozetka</a>
+          <a href="https://github.com/rozetkaaaa" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
     </section>
@@ -1413,17 +1411,13 @@
       if (st.mode === "aggregate") {
         return (
           `<span><strong>${ui.aggPrefix}</strong><span class="strip-arrow">&rarr;</span><strong>${st.finalSec}${u}</strong> ${ui.aggFinal}</span>` +
-          `<span class="strip-sep" aria-hidden="true">&middot;</span>` +
           `<span>${ui.pausesWord(st.pausesCut)}</span>` +
-          `<span class="strip-sep" aria-hidden="true">&middot;</span>` +
           `<span>${copy.styleTag}</span>`
         );
       }
       return (
         `<span>${ui.rawLabel} <strong>${st.rawSec}${u}</strong><span class="strip-arrow">&rarr;</span>${ui.finalLabel} <strong>${st.finalSec}${u}</strong></span>` +
-        `<span class="strip-sep" aria-hidden="true">&middot;</span>` +
         `<span>${ui.pausesWord(st.pausesCut)}</span>` +
-        `<span class="strip-sep" aria-hidden="true">&middot;</span>` +
         `<span>${copy.styleTag}</span>`
       );
     }

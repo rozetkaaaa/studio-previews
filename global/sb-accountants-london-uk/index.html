@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-build="v10-20261226" lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -47,14 +47,14 @@ button { cursor: pointer; }
 .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.16em;
   text-transform: uppercase; color: var(--accent);
 }
 .ref-pill {
   display: inline-flex; align-items: center; gap: 6px;
   background: var(--primary); color: var(--primary-ink);
   padding: 5px 12px; border-radius: 999px;
-  font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
   margin-bottom: 10px;
 }
 .faq-section { padding: 76px 0; border-top: 1px solid var(--line); }
@@ -108,6 +108,7 @@ button { cursor: pointer; }
 }
 
 :root {
+  color-scheme: light;
   --bg: #F8F7F4;
   --surface: #FFFFFF;
   --surface-alt: #ECF0F5;
@@ -193,13 +194,13 @@ button { cursor: pointer; }
 .pkg-builder, .pkg-summary {
   background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 30px;
 }
-.p-lbl { display: block; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 800; margin-bottom: 10px; }
+.p-lbl { display: block; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 800; margin-bottom: 10px; }
 .choice-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
 .choice-btn {
   text-align: left; padding: 12px 14px; border-radius: 10px;
   background: var(--bg); border: 1.5px solid var(--line); font-size: 13.5px; font-weight: 700; color: var(--ink);
 }
-.choice-btn small { display: block; font-size: 11.5px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+.choice-btn small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 2px; }
 .choice-btn.active { background: #E9EFF7; border-color: var(--primary); color: var(--primary); }
 .addon-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .addon-toggle {
@@ -211,7 +212,7 @@ button { cursor: pointer; }
 .fee-readout {
   background: var(--primary); color: #FFFFFF; border-radius: 12px; padding: 20px 22px; margin-bottom: 20px;
 }
-.fee-readout small { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); font-weight: 800; }
+.fee-readout small { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); font-weight: 800; }
 .fee-amount { font-family: var(--font-display); font-size: clamp(30px, 3vw, 40px); font-weight: 600; margin: 4px 0; font-variant-numeric: tabular-nums; }
 .fee-inc { font-size: 13px; color: #D4DFEE; }
 .sb-form { display: flex; flex-direction: column; gap: 11px; }
@@ -252,10 +253,107 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
   .pkg-builder, .pkg-summary { padding: 22px 18px; }
 }
 
+
+/* Studio Forge v10 Concept Preview & Accessibility Layer */
+.sf-concept-bar {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 9px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.sf-concept-bar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.sf-concept-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+.sf-concept-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.sf-concept-bar a {
+  color: #7dd3fc;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sf-concept-bar a:hover { color: #ffffff; }
+.sf-choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sf-choice-btn {
+  appearance: none;
+  border: 1.5px solid var(--line, var(--border, rgba(148, 163, 184, 0.35)));
+  background: var(--surface, var(--bg, #ffffff));
+  color: var(--ink, #0f172a);
+  border-radius: 10px;
+  padding: 9px 13px;
+  min-height: 44px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.sf-choice-btn:hover {
+  border-color: var(--primary, var(--accent, #1d4ed8));
+}
+.sf-choice-btn.is-active,
+.sf-choice-btn[aria-checked="true"] {
+  background: var(--primary, var(--accent, #0f172a));
+  color: var(--primary-ink, #ffffff);
+  border-color: var(--primary, var(--accent, #0f172a));
+}
+:is(a, button, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary, var(--accent, #2563eb));
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media print {
+  :root { color-scheme: light !important; }
+  body { background: #ffffff !important; color: #0f172a !important; }
+  .sf-concept-bar, .mobile-bar, .sticky-bar, nav { display: none !important; }
+  section, article { break-inside: avoid; }
+}
+
 </style>
 </head>
 <body id="top">
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="sf-concept-bar" role="note" aria-label="Concept preview disclosure">
+  <div class="sf-concept-bar-inner">
+    <span class="sf-concept-tag">Concept Preview &middot; Independent Spec Redesign by Aslan Gomma (unaffiliated demo)</span>
+    <span class="sf-concept-links">
+      <a href="../../portfolio/?lang=en">&larr; Back to Portfolio</a>
+      <a href="mailto:aslangomma@gmail.com?subject=Concept%20Preview%20Inquiry">aslangomma@gmail.com</a>
+      <a href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">Telegram @r_rozetka</a>
+    </span>
+  </div>
+</div>
 <header class="site-header">
   <div class="wrap nav-row">
     <a href="#top" class="brand-lock">
@@ -394,7 +492,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
 
 <footer>
   <div class="wrap foot-row">
-    <span>&copy; 2026 S&amp;B Accountants &middot; 129 Mile End Road, London</span>
+    <span>Independent Concept Preview by Aslan Gomma (spec demo for S&amp;B Accountants &middot; 129 Mile End Road, London)</span>
     <span>Mon-Fri 10:00-18:00 &middot; 020 3633 6762</span>
   </div>
 </footer>
@@ -410,26 +508,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
   var CFG = {"slug": "sb-accountants-london-uk", "business": "S&B Accountants", "email": "info@sandbaccountants.co.uk", "whatsapp": "447588545495", "phoneHref": "tel:+442036336762", "phoneDisplay": "020 3633 6762"};
   
 async function submitLeadToApi(payload) {
-  var apiUrl = (typeof window !== "undefined" && window.LEAD_API_URL) ? window.LEAD_API_URL : "http://127.0.0.1:8790/api/lead";
-  var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-  var timer = controller ? setTimeout(function () { controller.abort(); }, 3000) : null;
-  try {
-    var resp = await fetch(apiUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(payload),
-      signal: controller ? controller.signal : undefined
-    });
-    if (timer) clearTimeout(timer);
-    if (!resp.ok) throw new Error("HTTP " + resp.status);
-    var data = await resp.json();
-    var code = data.confirmation_code || data.confirmation_id || data.code || data.id || ("BK-" + Math.random().toString(36).slice(2, 8).toUpperCase());
-    return { ok: true, mode: "api", refId: String(code), data: data };
-  } catch (_err) {
-    if (timer) clearTimeout(timer);
-    var fallbackCode = "REQ-" + Date.now().toString(36).slice(-5).toUpperCase();
-    return { ok: false, mode: "direct", refId: fallbackCode };
-  }
+  var previewCode = "DEMO-" + Date.now().toString(36).slice(-5).toUpperCase();
+  return { ok: true, mode: "preview", refId: previewCode, data: payload };
 }
 
 

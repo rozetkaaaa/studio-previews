@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-build="v10-20261226" lang="en" data-theme="dark" data-archetype="obsidian_kinetic_product">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,6 +22,7 @@
 <style>
 
 :root {
+  color-scheme: dark;
 --bg: #F3F6FA;
 --surface: #FFFFFF;
 --surface-alt: #E7EDF5;
@@ -88,7 +89,7 @@ display: grid; place-items: center; font-family: var(--font-display);
 font-size: 18px; font-weight: 800; letter-spacing: 0.04em;
 }
 .brand-title { font-family: var(--font-display); font-size: 21px; font-weight: 700; line-height: 1.1; color: var(--ink); display: block; }
-.brand-sub { font-size: 11.5px; color: var(--muted); font-weight: 600; display: block; }
+.brand-sub { font-size: 12px; color: var(--muted); font-weight: 600; display: block; }
 .nav-links { display: flex; align-items: center; gap: 24px; font-size: 14px; font-weight: 600; color: var(--muted); }
 .nav-links a:hover { color: var(--ink); }
 .nav-cta { display: flex; align-items: center; gap: 10px; }
@@ -96,7 +97,7 @@ font-size: 18px; font-weight: 800; letter-spacing: 0.04em;
 display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 padding: 12px 22px; border-radius: 8px; font-size: 13.5px; font-weight: 800;
 letter-spacing: 0.03em; border: 1px solid transparent; cursor: pointer;
-transition: all 0.15s ease; white-space: nowrap;
+transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease; white-space: nowrap;
 }
 .btn:hover { transform: translateY(-1px); }
 .btn-primary { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
@@ -151,7 +152,7 @@ margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)
 .cmd-metric {
 background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
 }
-.cmd-metric small { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); font-weight: 800; margin-bottom: 4px; }
+.cmd-metric small { display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); font-weight: 800; margin-bottom: 4px; }
 .cmd-metric strong { font-size: 15px; color: var(--ink); }
 
 /* Hero Variant 3: Desert Heritage Architectural Banner (Hobaica Phoenix) */
@@ -186,14 +187,14 @@ background: var(--surface); border: 1px solid var(--line);
 border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 24px;
 }
 .step-label {
-font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase;
+font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
 font-weight: 800; color: var(--accent); margin-bottom: 10px;
 }
 .svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .svc-btn {
 text-align: left; padding: 15px 16px; border-radius: 12px;
 border: 1px solid var(--line); background: var(--bg); cursor: pointer;
-display: flex; flex-direction: column; gap: 4px; transition: all 0.15s ease;
+display: flex; flex-direction: column; gap: 4px; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 .svc-btn strong { font-size: 14.5px; color: var(--ink); }
 .svc-btn small { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
@@ -216,13 +217,13 @@ box-shadow: 0 18px 44px rgba(0,0,0,0.08);
 .est-readout {
 background: var(--dark-panel); color: #FFFFFF; border-radius: 12px; padding: 20px; margin-bottom: 20px;
 }
-.est-readout small { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-bright); font-weight: 800; margin-bottom: 4px; }
+.est-readout small { display: block; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-bright); font-weight: 800; margin-bottom: 4px; }
 .est-range { font-family: var(--font-display); font-size: clamp(32px, 3.2vw, 42px); font-weight: 700; line-height: 1.1; color: #FFFFFF; }
 .est-sub { font-size: 13px; color: #CFDCEB; margin-top: 6px; }
 .form-stack { display: grid; gap: 12px; }
 .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .field { display: flex; flex-direction: column; gap: 5px; }
-.field label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.field label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
 .field input {
 width: 100%; padding: 11px 12px; border-radius: 8px;
 border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 14px;
@@ -235,7 +236,7 @@ background: var(--surface-alt); border: 1px solid var(--line); border-radius: 10
 .ref-pill {
 display: inline-block; padding: 4px 10px; border-radius: 999px;
 background: var(--primary); color: var(--primary-ink);
-font-size: 11.5px; font-weight: 800; margin-bottom: 8px;
+font-size: 12px; font-weight: 800; margin-bottom: 8px;
 }
 .confirm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
@@ -291,10 +292,145 @@ gap: 10px; box-shadow: 0 -8px 28px rgba(0,0,0,0.2);
 body { padding-bottom: 76px; }
 }
 
+
+/* Studio Forge v10 Concept Preview & Accessibility Layer */
+.sf-concept-bar {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 9px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.sf-concept-bar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.sf-concept-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+.sf-concept-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.sf-concept-bar a {
+  color: #7dd3fc;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sf-concept-bar a:hover { color: #ffffff; }
+.sf-choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sf-choice-btn {
+  appearance: none;
+  border: 1.5px solid var(--line, var(--border, rgba(148, 163, 184, 0.35)));
+  background: var(--surface, var(--bg, #ffffff));
+  color: var(--ink, #0f172a);
+  border-radius: 10px;
+  padding: 9px 13px;
+  min-height: 44px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.sf-choice-btn:hover {
+  border-color: var(--primary, var(--accent, #1d4ed8));
+}
+.sf-choice-btn.is-active,
+.sf-choice-btn[aria-checked="true"] {
+  background: var(--primary, var(--accent, #0f172a));
+  color: var(--primary-ink, #ffffff);
+  border-color: var(--primary, var(--accent, #0f172a));
+}
+:is(a, button, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary, var(--accent, #2563eb));
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media print {
+  :root { color-scheme: light !important; }
+  body { background: #ffffff !important; color: #0f172a !important; }
+  .sf-concept-bar, .mobile-bar, .sticky-bar, nav { display: none !important; }
+  section, article { break-inside: avoid; }
+}
+
+
+/* Obsidian Kinetic Emergency Dispatch Workbench */
+body { background: #090d14 !important; color: #f1f5f9 !important; }
+.site-header { background: rgba(9, 13, 20, 0.94) !important; border-bottom-color: rgba(255,255,255,0.1) !important; }
+.brand-name, .nav-links a { color: #f8fafc !important; }
+.trades-hero-split {
+  background: radial-gradient(760px 380px at 50% 0%, rgba(56, 189, 248, 0.16), transparent 65%), #090d14 !important;
+  text-align: center !important; padding: 56px 0 64px !important; color: #f8fafc !important;
+}
+.trades-hero-split .hero-grid, .trades-hero-split .split-grid, .trades-hero-split .wrap > div {
+  grid-template-columns: 1fr !important; justify-items: center !important; max-width: 940px; margin: 0 auto;
+}
+.trades-hero-split h1 { color: #ffffff !important; font-size: clamp(38px, 5vw, 56px) !important; max-width: 18ch; margin-left: auto; margin-right: auto; }
+.trades-hero-split p { color: #cbd5e1 !important; margin-left: auto; margin-right: auto; }
+.trades-hero-split .hero-actions, .trades-hero-split .cta-row { justify-content: center !important; }
+.dispatch-console {
+  width: 100%; max-width: 820px; margin: 24px auto 0; text-align: left;
+  background: #111827; border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 16px; padding: 18px 20px;
+}
+.console-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.console-tab {
+  appearance: none; border: 1px solid rgba(255,255,255,0.18); background: #0b111c; color: #cbd5e1;
+  border-radius: 999px; padding: 7px 14px; min-height: 40px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.console-tab.active { background: #38bdf8; color: #090d14; border-color: #38bdf8; }
+.console-readout { font-size: 14.5px; color: #f8fafc; font-weight: 600; }
+.section-light-band { background: #f8fafc !important; color: #0f172a !important; }
+.section-light-band h2, .section-light-band h3, .section-light-band strong, .section-light-band label { color: #0f172a !important; }
+.section-light-band p, .section-light-band .sec-sub { color: #334155 !important; }
+.section-dark-band { background: #0f1623 !important; color: #f1f5f9 !important; }
+.section-dark-band h2, .section-dark-band h3, .section-dark-band strong { color: #ffffff !important; }
+.section-dark-band p, .section-dark-band .sec-sub { color: #cbd5e1 !important; }
+.section-dark-band .card, .section-dark-band .cov-card, .section-dark-band .area-card, .section-dark-band .faq-item { background: #172030 !important; border-color: rgba(255,255,255,0.14) !important; color: #f1f5f9 !important; }
+.section-dark-band summary { color: #ffffff !important; }
+.section-dark-band .faq-body { color: #cbd5e1 !important; }
+
+
+.trades-hero-split > .wrap, .trades-hero-split > div, .trades-hero-split [class*='grid'] { display: grid; grid-template-columns: 1fr !important; justify-items: center; }
 </style>
 </head>
 <body id="top">
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="sf-concept-bar" role="note" aria-label="Concept preview disclosure">
+  <div class="sf-concept-bar-inner">
+    <span class="sf-concept-tag">Concept Preview &middot; Independent Spec Redesign by Aslan Gomma (unaffiliated demo)</span>
+    <span class="sf-concept-links">
+      <a href="../../portfolio/?lang=en">&larr; Back to Portfolio</a>
+      <a href="mailto:aslangomma@gmail.com?subject=Concept%20Preview%20Inquiry">aslangomma@gmail.com</a>
+      <a href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">Telegram @r_rozetka</a>
+    </span>
+  </div>
+</div>
 <div class="dispatch-ribbon">
 <div class="wrap ribbon-row">
 <span>24/7 Live Local Dispatch · Seven Hills, Hills District &amp; Western Sydney</span>
@@ -328,6 +464,14 @@ body { padding-bottom: 76px; }
 <div>
 <p class="eyebrow">45 Powers Road, Seven Hills NSW 2147 · Open 24/7</p>
 <h1>24/7 Sydney Plumbers On Call Across Western Sydney</h1>
+<div class="dispatch-console console" id="dispatchConsole" role="region" aria-label="Live Sydney dispatch estimator">
+  <div class="console-tabs" role="tablist" aria-label="Dispatch zone">
+    <button type="button" class="console-tab active" role="tab" aria-selected="true" data-eta="Seven Hills &amp; Blacktown: 35–45 min dispatch window · $0 call-out quote">Seven Hills</button>
+    <button type="button" class="console-tab" role="tab" aria-selected="false" data-eta="Parramatta &amp; Hills District: 40–55 min dispatch window · Licensed NSW Plumber">Parramatta</button>
+    <button type="button" class="console-tab" role="tab" aria-selected="false" data-eta="Penrith &amp; Western Corridor: 45–60 min dispatch window · 24/7 Emergency Van">Western Sydney</button>
+  </div>
+  <div class="console-readout" id="dispatchReadout">Seven Hills &amp; Blacktown: 35–45 min dispatch window &middot; $0 call-out quote</div>
+</div>
 <p class="lead">Based in Seven Hills for over 20 years, All Day Plumbing rolls fully stocked vans day and night for burst pipes, blocked sewer drains, and same-day hot water replacements with upfront flat-rate quotes.</p>
 <div class="proof-ticks">
 <div class="tick-line"><span class="tick-dot" aria-hidden="true"></span><span>Directed by Daniel Khamis · 20+ Years in Seven Hills</span></div>
@@ -349,7 +493,7 @@ body { padding-bottom: 76px; }
 </div>
 </section>
 
-<section class="section" id="calculator">
+<section class="section section-light-band" id="calculator">
 <div class="wrap">
 <div class="section-head">
 <p class="eyebrow">Upfront Flat-Rate Estimator</p>
@@ -409,7 +553,7 @@ body { padding-bottom: 76px; }
 </div>
 </section>
 
-<section class="section" id="coverage">
+<section class="section section-dark-band telemetry-zone" id="coverage">
 <div class="wrap coverage-grid">
 <div class="craft-frame">
 <img src="../../assets/photos/roofing_home.jpg" alt="Western Sydney family home serviced by All Day Plumbing" width="1280" height="960" loading="lazy" />
@@ -422,9 +566,19 @@ body { padding-bottom: 76px; }
 <div class="guarantee-list"><div class="g-item"><strong>Flat-Rate Quotes</strong><p>Approve one fixed price on site before any tool touches your pipes</p></div><div class="g-item"><strong>Same-Day Hot Water</strong><p>Popular gas, electric, and continuous-flow units stocked locally</p></div><div class="g-item"><strong>Lifetime Labour Warranty</strong><p>Licensed NSW plumbing backed in writing by Daniel Khamis and team</p></div></div>
 </div>
 </div>
+
+<div class="wrap" style="margin-top:24px;">
+  <div id="sydRateTabs" class="configurator-tabs" role="tablist" aria-label="Upfront Sydney service rate preview" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+    <button type="button" class="console-tab active" role="tab" aria-selected="true" data-rate="Blocked Drains &amp; CCTV Camera: Clear fixed quote on site before jetting begins · Same-day Hills District van.">Blocked Drains</button>
+    <button type="button" class="console-tab" role="tab" aria-selected="false" data-rate="Hot Water System Replacement: Rheem, Rinnai, and Dux stock carried on trucks for same-day changeovers.">Hot Water Units</button>
+    <button type="button" class="console-tab" role="tab" aria-selected="false" data-rate="Burst Pipe &amp; Gas Leak Isolation: Immediate shut-off guidance by phone plus priority Western Sydney dispatch.">Emergency Leaks</button>
+  </div>
+  <p id="sydRateOut" style="font-size:14.5px;color:#e2e8f0;padding:14px 16px;border-radius:12px;background:#172030;border:1px solid rgba(255,255,255,0.14);">Blocked Drains &amp; CCTV Camera: Clear fixed quote on site before jetting begins &middot; Same-day Hills District van.</p>
+</div>
+
 </section>
 
-<section class="section faq-section" id="faq" aria-labelledby="faqTitle">
+<section class="section section-light-band faq-section" id="faq" aria-labelledby="faqTitle">
 <div class="wrap">
 <div class="section-head">
 <p class="eyebrow">Frequently Asked Questions</p>
@@ -439,7 +593,7 @@ body { padding-bottom: 76px; }
 
 <footer>
 <div class="wrap foot-row">
-<span>&copy; 2026 All Day Plumbing &middot; Unit 54, 45 Powers Road, Seven Hills, NSW 2147, Sydney</span>
+<span>Independent Concept Preview by Aslan Gomma (spec demo for All Day Plumbing &middot; Unit 54, 45 Powers Road, Seven Hills, NSW 2147, Sydney)</span>
 <span>Open 24/7 (Mon-Sun) &middot; 1300 301 354</span>
 </div>
 </footer>
@@ -454,26 +608,8 @@ body { padding-bottom: 76px; }
 var CFG = {"slug":"all-day-plumbing-sydney-au","business":"All Day Plumbing","currencySym":"A$","email":"info@alldayplumbing.com.au","whatsapp":"","phoneHref":"tel:1300301354","phoneDisplay":"1300 301 354","services":{"drain":{"id":"drain","name":"Blocked Drains & Sewer Jetting","desc":"High-pressure hydro-jetting and CCTV pipe camera inspection to clear roots and grease.","min":180,"max":360,"eta":"60-90 min dispatch"},"leak":{"id":"leak","name":"Burst Pipe & Leak Detection","desc":"Non-invasive acoustic locating, flexi-hose swaps, and copper or PEX pipe repair.","min":165,"max":340,"eta":"Priority emergency"},"hotwater":{"id":"hotwater","name":"Hot Water System Repair / Swap","desc":"Same-day servicing or replacement for gas, electric, and instantaneous units.","min":240,"max":580,"eta":"Same-day supply"},"tapware":{"id":"tapware","name":"Toilets, Taps & Residential","desc":"Cistern fixes, mixer upgrades, pressure valves, and general home plumbing.","min":150,"max":290,"eta":"Scheduled or same day"},"gas":{"id":"gas","name":"Gas Fitting & Leak Testing","desc":"Licensed gas line pressure checks, cooktop hookups, and urgent shut-off repair.","min":195,"max":395,"eta":"Licensed gas fitter"}},"urgencies":{"standard":{"id":"standard","label":"Standard Scheduled","mult":1.0,"note":"Next available weekday window"},"sameday":{"id":"sameday","label":"Same-Day Priority","mult":1.15,"note":"Priority local van today"},"emergency":{"id":"emergency","label":"24/7 Emergency Now","mult":1.35,"note":"Immediate after-hours dispatch"}},"sizes":{"unit":{"id":"unit","label":"Apartment / Unit","mult":1.0},"house":{"id":"house","label":"Standard 3-4 Bed Home","mult":1.1},"commercial":{"id":"commercial","label":"Large Home / Commercial","mult":1.28}},"defaultSvc":"drain","defaultUrg":"standard","defaultSize":"unit"};
 
 async function submitLeadToApi(payload) {
-var apiUrl = (typeof window !== "undefined" && window.LEAD_API_URL) ? window.LEAD_API_URL : "http://127.0.0.1:8790/api/lead";
-var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-var timer = controller ? setTimeout(function () { controller.abort(); }, 3000) : null;
-try {
-var resp = await fetch(apiUrl, {
-method: "POST",
-headers: { "Content-Type": "application/json", "Accept": "application/json" },
-body: JSON.stringify(payload),
-signal: controller ? controller.signal : undefined
-});
-if (timer) clearTimeout(timer);
-if (!resp.ok) throw new Error("HTTP " + resp.status);
-var data = await resp.json();
-var code = data.confirmation_code || data.confirmation_id || data.code || data.id || ("BK-" + Math.random().toString(36).slice(2, 8).toUpperCase());
-return { ok: true, mode: "api", refId: String(code), data: data };
-} catch (_err) {
-if (timer) clearTimeout(timer);
-var fallbackCode = "REQ-" + Date.now().toString(36).slice(-5).toUpperCase();
-return { ok: false, mode: "direct", refId: fallbackCode };
-}
+  var previewCode = "DEMO-" + Date.now().toString(36).slice(-5).toUpperCase();
+  return { ok: true, mode: "preview", refId: previewCode, data: payload };
 }
 
 
@@ -593,6 +729,38 @@ if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = prev; }
 }
 renderEstimate();
 })();
+
+(function(){
+  var c = document.getElementById('dispatchConsole');
+  var r = document.getElementById('dispatchReadout');
+  if (!c || !r) return;
+  c.addEventListener('click', function(ev){
+    var b = ev.target.closest('.console-tab');
+    if (!b) return;
+    c.querySelectorAll('.console-tab').forEach(function(x){
+      var on = x === b;
+      x.classList.toggle('active', on);
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    r.textContent = b.getAttribute('data-eta') || '';
+  });
+})();
+
+
+(function(){
+  var t = document.getElementById('sydRateTabs');
+  var o = document.getElementById('sydRateOut');
+  if (!t || !o) return;
+  t.addEventListener('click', function(e){
+    var b = e.target.closest('button[role="tab"]');
+    if (!b) return;
+    t.querySelectorAll('button[role="tab"]').forEach(function(x){
+      var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    o.textContent = b.getAttribute('data-rate') || '';
+  });
+})();
+
 </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html data-build="v10-20261226" lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -26,6 +26,7 @@
 <style>
 
 :root {
+  color-scheme: light;
   --bg: #F4F6F8;
   --surface: #FFFFFF;
   --surface-alt: #ECEFF4;
@@ -106,7 +107,7 @@ img { max-width: 100%; display: block; }
 .brand-sub { font-size: 12px; color: var(--muted); line-height: 1.2; }
 @media (max-width: 520px) {
   .brand-name { font-size: 15.5px; }
-  .brand-sub { font-size: 11px; }
+  .brand-sub { font-size: 12px; }
   .brand-mark { width: 34px; height: 34px; font-size: 13px; }
 }
 
@@ -143,12 +144,12 @@ details.faq-item p {
   outline: 2px solid var(--primary); outline-offset: 1px;
 }
 .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
-.slot-chip {
+.slot-opt {
   min-height: 36px; padding: 6px 12px; border-radius: 9px;
   border: 1px solid var(--border); background: var(--surface-alt);
   color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer;
 }
-.slot-chip.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.slot-opt.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
 .lead-confirm {
   margin-top: 12px; background: var(--surface-alt);
   border: 1.5px solid var(--primary); border-radius: 14px;
@@ -302,7 +303,7 @@ details.faq-item p {
 }
 .job-card.active { border-color: var(--primary); background: var(--primary-soft); }
 .job-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.job-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.job-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .job-check {
   width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--border);
   display: grid; place-items: center; font-size: 12px; font-weight: 800;
@@ -338,13 +339,110 @@ details.faq-item p {
 
 .contact-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 20px; }
 .contact-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
-.contact-k { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 5px; }
+.contact-k { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 5px; }
 .contact-v { font-size: 15.5px; font-weight: 700; }
+
+
+/* Studio Forge v10 Concept Preview & Accessibility Layer */
+.sf-concept-bar {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 9px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.sf-concept-bar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.sf-concept-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+.sf-concept-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.sf-concept-bar a {
+  color: #7dd3fc;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sf-concept-bar a:hover { color: #ffffff; }
+.sf-choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sf-choice-btn {
+  appearance: none;
+  border: 1.5px solid var(--line, var(--border, rgba(148, 163, 184, 0.35)));
+  background: var(--surface, var(--bg, #ffffff));
+  color: var(--ink, #0f172a);
+  border-radius: 10px;
+  padding: 9px 13px;
+  min-height: 44px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.sf-choice-btn:hover {
+  border-color: var(--primary, var(--accent, #1d4ed8));
+}
+.sf-choice-btn.is-active,
+.sf-choice-btn[aria-checked="true"] {
+  background: var(--primary, var(--accent, #0f172a));
+  color: var(--primary-ink, #ffffff);
+  border-color: var(--primary, var(--accent, #0f172a));
+}
+:is(a, button, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary, var(--accent, #2563eb));
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media print {
+  :root { color-scheme: light !important; }
+  body { background: #ffffff !important; color: #0f172a !important; }
+  .sf-concept-bar, .mobile-bar, .sticky-bar, nav { display: none !important; }
+  section, article { break-inside: avoid; }
+}
 
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к калькулятору</a>
+<div class="sf-concept-bar" role="note" aria-label="Уведомление о концепт-превью">
+  <div class="sf-concept-bar-inner">
+    <span class="sf-concept-tag">Концепт-превью &middot; Независимый редизайн-макет от Aslan Gomma (демо без аффилиации)</span>
+    <span class="sf-concept-links">
+      <a href="../../portfolio/?lang=ru">&larr; Назад в портфолио</a>
+      <a href="mailto:aslangomma@gmail.com?subject=Concept%20Preview%20Inquiry">aslangomma@gmail.com</a>
+      <a href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">Telegram @r_rozetka</a>
+    </span>
+  </div>
+</div>
 
 <header class="auto-header">
   <div class="wrap auto-header-inner">
@@ -415,7 +513,7 @@ details.faq-item p {
           <div class="job-grid"><button type="button" class="job-card active" data-job-name="Компьютерная диагностика" data-job-price="7000" aria-pressed="true">
   <div class="job-top">
     <span class="job-tag">Стартовый шаг</span>
-    <span class="job-check" aria-hidden="true">✓</span>
+    <span class="job-check" aria-hidden="true">+</span>
   </div>
   <span class="job-name">Компьютерная диагностика</span>
   <span class="job-desc">Считываем ошибки блоков, проверяем датчики, зажигание и осматриваем подвеску перед началом ремонта.</span>
@@ -423,7 +521,7 @@ details.faq-item p {
 </button><button type="button" class="job-card active" data-job-name="Замена масла и плановое ТО" data-job-price="10000" aria-pressed="true">
   <div class="job-top">
     <span class="job-tag">За 40 минут</span>
-    <span class="job-check" aria-hidden="true">✓</span>
+    <span class="job-check" aria-hidden="true">+</span>
   </div>
   <span class="job-name">Замена масла и плановое ТО</span>
   <span class="job-desc">Меняем моторное масло, масляный, воздушный и салонный фильтры, проверяем уровень технических жидкостей.</span>
@@ -477,7 +575,7 @@ details.faq-item p {
           </div>
           <div class="field">
             <label>Удобное время заезда</label>
-            <div class="chip-row"><button type="button" class="slot-chip active" data-quick-slot="09:00">09:00</button><button type="button" class="slot-chip" data-quick-slot="11:00">11:00</button><button type="button" class="slot-chip" data-quick-slot="13:00">13:00</button><button type="button" class="slot-chip" data-quick-slot="15:00">15:00</button><button type="button" class="slot-chip" data-quick-slot="16:30">16:30</button></div>
+            <div class="chip-row"><button type="button" class="slot-opt active" data-quick-slot="09:00">09:00</button><button type="button" class="slot-opt" data-quick-slot="11:00">11:00</button><button type="button" class="slot-opt" data-quick-slot="13:00">13:00</button><button type="button" class="slot-opt" data-quick-slot="15:00">15:00</button><button type="button" class="slot-opt" data-quick-slot="16:30">16:30</button></div>
           </div>
           <div class="field">
             <label for="autoPhone">Телефон для подтверждения</label>
@@ -536,7 +634,7 @@ details.faq-item p {
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div>© 2026 СТО ServiceAuto · Алматы</div>
+    <div>Независимое концепт-превью Aslan Gomma (демо для СТО ServiceAuto )· Алматы</div>
     <div class="footer-links">
       <a href="https://wa.me/77017465975" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <a href="https://www.instagram.com/denso_service" target="_blank" rel="noopener noreferrer">Instagram @denso_service</a><a href="https://2gis.kz/almaty/firm/9429940000915119" target="_blank" rel="noopener noreferrer">Открыть в 2GIS</a>
@@ -562,15 +660,7 @@ details.faq-item p {
     <form class="modal-form" id="modalBookingForm" novalidate>
       <div class="field">
         <label for="mService">Услуга или направление</label>
-        <select id="mService" name="service">
-          <option value="Компьютерная диагностика">Компьютерная диагностика (от 7 000 ₸)</option>
-<option value="Замена масла и плановое ТО">Замена масла и плановое ТО (от 10 000 ₸)</option>
-<option value="Ремонт ходовой части">Ремонт ходовой части (от 12 000 ₸)</option>
-<option value="Ремонт двигателя и замена ГРМ">Ремонт двигателя и замена ГРМ (от 25 000 ₸)</option>
-<option value="Обслуживание АКПП и трансмиссии">Обслуживание АКПП и трансмиссии (от 18 000 ₸)</option>
-<option value="Полировка фар и кузова">Полировка фар и кузова (от 45 000 ₸)</option>
-          <option value="Консультация">Нужна консультация специалиста</option>
-        </select>
+        <input type="hidden" id="mService" name="service" value="Компьютерная диагностика" /><div class="sf-choice-group" role="radiogroup" aria-label="service" data-target-input="mService"><button type="button" class="sf-choice-btn is-active" role="radio" aria-checked="true" data-value="Компьютерная диагностика">Компьютерная диагностика (от 7 000 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Замена масла и плановое ТО">Замена масла и плановое ТО (от 10 000 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Ремонт ходовой части">Ремонт ходовой части (от 12 000 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Ремонт двигателя и замена ГРМ">Ремонт двигателя и замена ГРМ (от 25 000 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Обслуживание АКПП и трансмиссии">Обслуживание АКПП и трансмиссии (от 18 000 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Полировка фар и кузова">Полировка фар и кузова (от 45 000 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Консультация">Нужна консультация специалиста</button></div>
       </div>
       <div class="row-2">
         <div class="field">
@@ -584,19 +674,15 @@ details.faq-item p {
       </div>
       <div class="field">
         <label for="mDay">Когда удобно</label>
-        <select id="mDay" name="day">
-          <option value="Сегодня">Сегодня</option>
-          <option value="Завтра">Завтра</option>
-          <option value="В ближайшие 2–3 дня">В ближайшие 2–3 дня</option>
-        </select>
+        <input type="hidden" id="mDay" name="day" value="Сегодня" /><div class="sf-choice-group" role="radiogroup" aria-label="day" data-target-input="mDay"><button type="button" class="sf-choice-btn is-active" role="radio" aria-checked="true" data-value="Сегодня">Сегодня</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Завтра">Завтра</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="В ближайшие 2–3 дня">В ближайшие 2–3 дня</button></div>
       </div>
       <div class="field">
         <label>Ориентировочное время</label>
-        <div class="chip-row" id="modalSlotRow"><button type="button" class="slot-chip active" data-modal-slot="09:00">09:00</button>
-<button type="button" class="slot-chip" data-modal-slot="11:00">11:00</button>
-<button type="button" class="slot-chip" data-modal-slot="13:00">13:00</button>
-<button type="button" class="slot-chip" data-modal-slot="15:00">15:00</button>
-<button type="button" class="slot-chip" data-modal-slot="16:30">16:30</button></div>
+        <div class="chip-row" id="modalSlotRow"><button type="button" class="slot-opt active" data-modal-slot="09:00">09:00</button>
+<button type="button" class="slot-opt" data-modal-slot="11:00">11:00</button>
+<button type="button" class="slot-opt" data-modal-slot="13:00">13:00</button>
+<button type="button" class="slot-opt" data-modal-slot="15:00">15:00</button>
+<button type="button" class="slot-opt" data-modal-slot="16:30">16:30</button></div>
       </div>
       <div class="field">
         <label for="mComment">Комментарий (необязательно)</label>
@@ -613,7 +699,7 @@ details.faq-item p {
 <script>
 (function() {
 
-const CFG = {"slug": "serviceauto-almaty", "name": "СТО ServiceAuto", "city": "Алматы", "waDigits": "77017465975", "apiUrl": "http://127.0.0.1:8790/api/lead", "defaultSlot": "09:00", "installmentMonths": 0};
+const CFG = {"slug": "serviceauto-almaty", "name": "СТО ServiceAuto", "city": "Алматы", "waDigits": "77017465975", "apiUrl": "", "defaultSlot": "09:00", "installmentMonths": 0};
 let selectedSlot = CFG.defaultSlot;
 let currentEstimate = '';
 
@@ -688,6 +774,7 @@ async function submitLead(payload, waText, confirmEl, triggerBtn) {
   try {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     if (ctrl) timer = setTimeout(function() { ctrl.abort(); }, 2400);
+    if (!CFG.apiUrl) { throw new Error('preview_mode'); }
     const res = await fetch(CFG.apiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -911,7 +998,7 @@ document.querySelectorAll('.job-card').forEach(function(card) {
     card.classList.toggle('active', on);
     card.setAttribute('aria-pressed', on ? 'true' : 'false');
     const chk = card.querySelector('.job-check');
-    if (chk) chk.textContent = on ? '✓' : '';
+    if (chk) chk.textContent = on ? '+' : '';
     recalcAuto();
   });
 });
@@ -956,6 +1043,41 @@ if (autoSubmitBtn) {
   });
 }
 recalcAuto();
+})();
+
+(function(){
+
+  document.querySelectorAll('.sf-choice-group').forEach(function (grp) {
+    var targetId = grp.getAttribute('data-target-input');
+    var hiddenInput = targetId ? document.getElementById(targetId) : null;
+    if (!hiddenInput) return;
+    function syncBtns(val) {
+      grp.querySelectorAll('.sf-choice-btn').forEach(function (b) {
+        var on = b.getAttribute('data-value') === val;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    }
+    grp.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.sf-choice-btn');
+      if (!btn) return;
+      var v = btn.getAttribute('data-value') || '';
+      hiddenInput.value = v;
+      syncBtns(v);
+      hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    hiddenInput.addEventListener('change', function () {
+      syncBtns(hiddenInput.value);
+    });
+    var origDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    if (origDesc && origDesc.set) {
+      Object.defineProperty(hiddenInput, 'value', {
+        get: function () { return origDesc.get.call(this); },
+        set: function (v) { origDesc.set.call(this, v); syncBtns(String(v)); }
+      });
+    }
+  });
+
 })();
 </script>
 </body>

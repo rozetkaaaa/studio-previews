@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html data-build="v10-20261226" lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -26,6 +26,7 @@
 <style>
 
 :root {
+  color-scheme: dark;
   --bg: #100F12;
   --surface: #19171D;
   --surface-alt: #221F28;
@@ -106,7 +107,7 @@ img { max-width: 100%; display: block; }
 .brand-sub { font-size: 12px; color: var(--muted); line-height: 1.2; }
 @media (max-width: 520px) {
   .brand-name { font-size: 15.5px; }
-  .brand-sub { font-size: 11px; }
+  .brand-sub { font-size: 12px; }
   .brand-mark { width: 34px; height: 34px; font-size: 13px; }
 }
 
@@ -143,12 +144,12 @@ details.faq-item p {
   outline: 2px solid var(--primary); outline-offset: 1px;
 }
 .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
-.slot-chip {
+.slot-opt {
   min-height: 36px; padding: 6px 12px; border-radius: 9px;
   border: 1px solid var(--border); background: var(--surface-alt);
   color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer;
 }
-.slot-chip.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.slot-opt.active { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
 .lead-confirm {
   margin-top: 12px; background: var(--surface-alt);
   border: 1.5px solid var(--primary); border-radius: 14px;
@@ -288,7 +289,7 @@ details.faq-item p {
 .dish-card[hidden] { display: none; }
 .dish-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .dish-badge {
-  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
   color: var(--primary); background: var(--primary-soft); padding: 3px 9px; border-radius: 999px;
 }
 .dish-meta { font-size: 12px; color: var(--muted); }
@@ -343,10 +344,107 @@ details.faq-item p {
 .contact-k { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
 .contact-v { font-size: 15.5px; font-weight: 600; }
 
+
+/* Studio Forge v10 Concept Preview & Accessibility Layer */
+.sf-concept-bar {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 9px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.sf-concept-bar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.sf-concept-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+.sf-concept-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.sf-concept-bar a {
+  color: #7dd3fc;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sf-concept-bar a:hover { color: #ffffff; }
+.sf-choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sf-choice-btn {
+  appearance: none;
+  border: 1.5px solid var(--line, var(--border, rgba(148, 163, 184, 0.35)));
+  background: var(--surface, var(--bg, #ffffff));
+  color: var(--ink, #0f172a);
+  border-radius: 10px;
+  padding: 9px 13px;
+  min-height: 44px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.sf-choice-btn:hover {
+  border-color: var(--primary, var(--accent, #1d4ed8));
+}
+.sf-choice-btn.is-active,
+.sf-choice-btn[aria-checked="true"] {
+  background: var(--primary, var(--accent, #0f172a));
+  color: var(--primary-ink, #ffffff);
+  border-color: var(--primary, var(--accent, #0f172a));
+}
+:is(a, button, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary, var(--accent, #2563eb));
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media print {
+  :root { color-scheme: light !important; }
+  body { background: #ffffff !important; color: #0f172a !important; }
+  .sf-concept-bar, .mobile-bar, .sticky-bar, nav { display: none !important; }
+  section, article { break-inside: avoid; }
+}
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к меню</a>
+<div class="sf-concept-bar" role="note" aria-label="Уведомление о концепт-превью">
+  <div class="sf-concept-bar-inner">
+    <span class="sf-concept-tag">Концепт-превью &middot; Независимый редизайн-макет от Aslan Gomma (демо без аффилиации)</span>
+    <span class="sf-concept-links">
+      <a href="../../portfolio/?lang=ru">&larr; Назад в портфолио</a>
+      <a href="mailto:aslangomma@gmail.com?subject=Concept%20Preview%20Inquiry">aslangomma@gmail.com</a>
+      <a href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">Telegram @r_rozetka</a>
+    </span>
+  </div>
+</div>
 
 <header class="food-header">
   <div class="wrap food-header-inner">
@@ -547,13 +645,7 @@ details.faq-item p {
           </div>
           <div class="field">
             <label for="cartPersons">Приборы, имбирь, васаби</label>
-            <select id="cartPersons">
-              <option value="На 2 персоны">На 2 персоны</option>
-              <option value="На 1 персону">На 1 персону</option>
-              <option value="На 3 персоны">На 3 персоны</option>
-              <option value="На 4 персоны">На 4 персоны</option>
-              <option value="На 6 персон">На 6 персон</option>
-            </select>
+            <input type="hidden" id="cartPersons" name="cartPersons" value="На 2 персоны" /><div class="sf-choice-group" role="radiogroup" aria-label="cartPersons" data-target-input="cartPersons"><button type="button" class="sf-choice-btn is-active" role="radio" aria-checked="true" data-value="На 2 персоны">На 2 персоны</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="На 1 персону">На 1 персону</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="На 3 персоны">На 3 персоны</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="На 4 персоны">На 4 персоны</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="На 6 персон">На 6 персон</button></div>
           </div>
           <div class="field">
             <label for="cartAddress">Адрес доставки в Астане</label>
@@ -621,7 +713,7 @@ details.faq-item p {
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div>© 2026 Yummy Maki · Астана</div>
+    <div>Независимое концепт-превью Aslan Gomma (демо для Yummy Maki )· Астана</div>
     <div class="footer-links">
       <a href="https://wa.me/77084855555" target="_blank" rel="noopener noreferrer">WhatsApp кухни</a>
       <a href="tel:+77084855555">+7 (708) 485-55-55</a>
@@ -647,13 +739,7 @@ details.faq-item p {
     <form class="modal-form" id="modalBookingForm" novalidate>
       <div class="field">
         <label for="mService">Услуга или направление</label>
-        <select id="mService" name="service">
-          <option value="Роллы">Роллы (от 2 490 ₸)</option>
-<option value="Суши">Суши (от 1 490 ₸)</option>
-<option value="Сеты суши и роллов">Сеты суши и роллов (от 7 990 ₸)</option>
-<option value="Пицца">Пицца (от 2 990 ₸)</option>
-          <option value="Консультация">Нужна консультация специалиста</option>
-        </select>
+        <input type="hidden" id="mService" name="service" value="Роллы" /><div class="sf-choice-group" role="radiogroup" aria-label="service" data-target-input="mService"><button type="button" class="sf-choice-btn is-active" role="radio" aria-checked="true" data-value="Роллы">Роллы (от 2 490 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Суши">Суши (от 1 490 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Сеты суши и роллов">Сеты суши и роллов (от 7 990 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Пицца">Пицца (от 2 990 ₸)</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Консультация">Нужна консультация специалиста</button></div>
       </div>
       <div class="row-2">
         <div class="field">
@@ -667,19 +753,15 @@ details.faq-item p {
       </div>
       <div class="field">
         <label for="mDay">Когда удобно</label>
-        <select id="mDay" name="day">
-          <option value="Сегодня">Сегодня</option>
-          <option value="Завтра">Завтра</option>
-          <option value="В ближайшие 2–3 дня">В ближайшие 2–3 дня</option>
-        </select>
+        <input type="hidden" id="mDay" name="day" value="Сегодня" /><div class="sf-choice-group" role="radiogroup" aria-label="day" data-target-input="mDay"><button type="button" class="sf-choice-btn is-active" role="radio" aria-checked="true" data-value="Сегодня">Сегодня</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Завтра">Завтра</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="В ближайшие 2–3 дня">В ближайшие 2–3 дня</button></div>
       </div>
       <div class="field">
         <label>Ориентировочное время</label>
-        <div class="chip-row" id="modalSlotRow"><button type="button" class="slot-chip active" data-modal-slot="Как можно быстрее">Как можно быстрее</button>
-<button type="button" class="slot-chip" data-modal-slot="Через 1 час">Через 1 час</button>
-<button type="button" class="slot-chip" data-modal-slot="К 19:00">К 19:00</button>
-<button type="button" class="slot-chip" data-modal-slot="К 20:30">К 20:30</button>
-<button type="button" class="slot-chip" data-modal-slot="К 22:00">К 22:00</button></div>
+        <div class="chip-row" id="modalSlotRow"><button type="button" class="slot-opt active" data-modal-slot="Как можно быстрее">Как можно быстрее</button>
+<button type="button" class="slot-opt" data-modal-slot="Через 1 час">Через 1 час</button>
+<button type="button" class="slot-opt" data-modal-slot="К 19:00">К 19:00</button>
+<button type="button" class="slot-opt" data-modal-slot="К 20:30">К 20:30</button>
+<button type="button" class="slot-opt" data-modal-slot="К 22:00">К 22:00</button></div>
       </div>
       <div class="field">
         <label for="mComment">Комментарий (необязательно)</label>
@@ -696,7 +778,7 @@ details.faq-item p {
 <script>
 (function() {
 
-const CFG = {"slug": "yummymaki-astana", "name": "Yummy Maki", "city": "Астана", "waDigits": "77084855555", "apiUrl": "http://127.0.0.1:8790/api/lead", "defaultSlot": "Как можно быстрее", "dishes": [{"id": 0, "name": "Филадельфия с охлажденным лососем", "price": 2890}, {"id": 1, "name": "Запеченный ролл с креветкой", "price": 2590}, {"id": 2, "name": "Хрустящая темпура с лососем", "price": 2490}, {"id": 3, "name": "Сет «Левый берег» на двоих", "price": 7990}, {"id": 4, "name": "Сет «Большая компания»", "price": 12990}, {"id": 5, "name": "Ассорти нигири и гунканов", "price": 2490}, {"id": 6, "name": "Нигири с лососем и угрём", "price": 1490}, {"id": 7, "name": "Пицца Пепперони на тонком тесте", "price": 2990}, {"id": 8, "name": "Пицца Четыре сыра", "price": 3290}], "freeThreshold": 10000};
+const CFG = {"slug": "yummymaki-astana", "name": "Yummy Maki", "city": "Астана", "waDigits": "77084855555", "apiUrl": "", "defaultSlot": "Как можно быстрее", "dishes": [{"id": 0, "name": "Филадельфия с охлажденным лососем", "price": 2890}, {"id": 1, "name": "Запеченный ролл с креветкой", "price": 2590}, {"id": 2, "name": "Хрустящая темпура с лососем", "price": 2490}, {"id": 3, "name": "Сет «Левый берег» на двоих", "price": 7990}, {"id": 4, "name": "Сет «Большая компания»", "price": 12990}, {"id": 5, "name": "Ассорти нигири и гунканов", "price": 2490}, {"id": 6, "name": "Нигири с лососем и угрём", "price": 1490}, {"id": 7, "name": "Пицца Пепперони на тонком тесте", "price": 2990}, {"id": 8, "name": "Пицца Четыре сыра", "price": 3290}], "freeThreshold": 10000};
 let selectedSlot = CFG.defaultSlot;
 let currentEstimate = '';
 
@@ -771,6 +853,7 @@ async function submitLead(payload, waText, confirmEl, triggerBtn) {
   try {
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     if (ctrl) timer = setTimeout(function() { ctrl.abort(); }, 2400);
+    if (!CFG.apiUrl) { throw new Error('preview_mode'); }
     const res = await fetch(CFG.apiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1078,6 +1161,41 @@ function scrollToCart() {
 if (headerCartBtn) headerCartBtn.addEventListener('click', scrollToCart);
 if (mobileCartBtn) mobileCartBtn.addEventListener('click', scrollToCart);
 renderCart();
+})();
+
+(function(){
+
+  document.querySelectorAll('.sf-choice-group').forEach(function (grp) {
+    var targetId = grp.getAttribute('data-target-input');
+    var hiddenInput = targetId ? document.getElementById(targetId) : null;
+    if (!hiddenInput) return;
+    function syncBtns(val) {
+      grp.querySelectorAll('.sf-choice-btn').forEach(function (b) {
+        var on = b.getAttribute('data-value') === val;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    }
+    grp.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.sf-choice-btn');
+      if (!btn) return;
+      var v = btn.getAttribute('data-value') || '';
+      hiddenInput.value = v;
+      syncBtns(v);
+      hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    hiddenInput.addEventListener('change', function () {
+      syncBtns(hiddenInput.value);
+    });
+    var origDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    if (origDesc && origDesc.set) {
+      Object.defineProperty(hiddenInput, 'value', {
+        get: function () { return origDesc.get.call(this); },
+        set: function (v) { origDesc.set.call(this, v); syncBtns(String(v)); }
+      });
+    }
+  });
+
 })();
 </script>
 </body>

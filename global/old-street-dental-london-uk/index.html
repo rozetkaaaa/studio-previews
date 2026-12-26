@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-build="v10-20261226" lang="en" data-archetype="swiss_architectural_monolith">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -47,14 +47,14 @@ button { cursor: pointer; }
 .wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.16em;
   text-transform: uppercase; color: var(--accent);
 }
 .ref-pill {
   display: inline-flex; align-items: center; gap: 6px;
   background: var(--primary); color: var(--primary-ink);
   padding: 5px 12px; border-radius: 999px;
-  font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.05em;
   margin-bottom: 10px;
 }
 .faq-section { padding: 76px 0; border-top: 1px solid var(--line); }
@@ -108,6 +108,7 @@ button { cursor: pointer; }
 }
 
 :root {
+  color-scheme: light;
   --bg: #FAF9F6;
   --surface: #FFFFFF;
   --surface-alt: #EFF3F4;
@@ -191,7 +192,7 @@ button { cursor: pointer; }
   border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px;
   box-shadow: 0 18px 40px rgba(23, 34, 38, 0.14);
 }
-.slot-float small { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 800; }
+.slot-float small { display: block; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 800; }
 .slot-float strong { display: block; font-size: 15.5px; margin: 4px 0 10px; color: var(--ink); }
 .mini-slots { display: flex; flex-wrap: wrap; gap: 6px; }
 .mini-slot {
@@ -256,7 +257,7 @@ button { cursor: pointer; }
 .story-photo img { width: 100%; height: 410px; object-fit: cover; }
 .visit-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
 .visit-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
-.visit-card small { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 800; }
+.visit-card small { display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 800; }
 .visit-card strong { display: block; font-size: 14.5px; color: var(--ink); margin-top: 4px; }
 footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; color: var(--muted); }
 .foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
@@ -273,10 +274,130 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
   .selector-panel, .form-panel { padding: 22px 18px; }
 }
 
+
+/* Studio Forge v10 Concept Preview & Accessibility Layer */
+.sf-concept-bar {
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 12.5px;
+  line-height: 1.45;
+  padding: 9px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.sf-concept-bar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.sf-concept-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+.sf-concept-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.sf-concept-bar a {
+  color: #7dd3fc;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sf-concept-bar a:hover { color: #ffffff; }
+.sf-choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sf-choice-btn {
+  appearance: none;
+  border: 1.5px solid var(--line, var(--border, rgba(148, 163, 184, 0.35)));
+  background: var(--surface, var(--bg, #ffffff));
+  color: var(--ink, #0f172a);
+  border-radius: 10px;
+  padding: 9px 13px;
+  min-height: 44px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.sf-choice-btn:hover {
+  border-color: var(--primary, var(--accent, #1d4ed8));
+}
+.sf-choice-btn.is-active,
+.sf-choice-btn[aria-checked="true"] {
+  background: var(--primary, var(--accent, #0f172a));
+  color: var(--primary-ink, #ffffff);
+  border-color: var(--primary, var(--accent, #0f172a));
+}
+:is(a, button, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary, var(--accent, #2563eb));
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media print {
+  :root { color-scheme: light !important; }
+  body { background: #ffffff !important; color: #0f172a !important; }
+  .sf-concept-bar, .mobile-bar, .sticky-bar, nav { display: none !important; }
+  section, article { break-inside: avoid; }
+}
+
+
+/* Swiss Architectural Monolith Hero & Polarity Rhythm */
+.hero-editorial { padding: 48px 0 64px; }
+.hero-grid { grid-template-columns: 1fr !important; gap: 28px !important; max-width: 1120px; }
+.hero-editorial h1 { font-size: clamp(42px, 5.2vw, 62px) !important; max-width: 18ch; }
+.clinic-photo { border-radius: 20px !important; }
+.clinic-photo img.hero-panorama { width: 100%; height: auto !important; aspect-ratio: 21 / 9; object-fit: cover; }
+.swiss-spec-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px;
+}
+.swiss-spec-cell {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+}
+.swiss-spec-cell small { display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.swiss-spec-cell strong { display: block; font-size: 16px; color: var(--ink); margin-top: 4px; }
+.band-dark-clinical { background: #101b24; color: #f4f7f9; border-top: 1px solid rgba(255,255,255,0.1); }
+.band-dark-clinical .sec-h2, .band-dark-clinical strong { color: #ffffff; }
+.band-dark-clinical .sec-sub, .band-dark-clinical p { color: #cbd5e1; }
+.band-dark-clinical .eyebrow { color: #7dd3fc; }
+.band-dark-clinical .visit-card { background: #182734; border-color: rgba(255,255,255,0.14); }
+.band-dark-clinical .visit-card small { color: #7dd3fc; }
+@media (max-width: 720px) { .swiss-spec-grid { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body id="top">
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="sf-concept-bar" role="note" aria-label="Concept preview disclosure">
+  <div class="sf-concept-bar-inner">
+    <span class="sf-concept-tag">Concept Preview &middot; Independent Spec Redesign by Aslan Gomma (unaffiliated demo)</span>
+    <span class="sf-concept-links">
+      <a href="../../portfolio/?lang=en">&larr; Back to Portfolio</a>
+      <a href="mailto:aslangomma@gmail.com?subject=Concept%20Preview%20Inquiry">aslangomma@gmail.com</a>
+      <a href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">Telegram @r_rozetka</a>
+    </span>
+  </div>
+</div>
 <div class="top-note">
   <div class="wrap">
     <span><strong>85 Old Street, London EC1</strong> &middot; Mon-Fri 08:30-18:00 &middot; Sat 09:00-14:00</span>
@@ -321,7 +442,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
           <a class="btn-primary" href="#booking">Pick Treatment &amp; Time Slot</a>
           <a class="btn-outline" href="https://wa.me/447868877923?text=Hello%20Old%20Street%20Dental%20Clinic%2C%20I%20would%20like%20to%20request%20an%20appointment." target="_blank" rel="noopener">WhatsApp Reception</a>
         </div>
-        <div class="pill-facts">
+        <div class="swiss-spec-grid"><div class="swiss-spec-cell"><small>Location</small><strong>3-min walk from Old Street Tube</strong></div><div class="swiss-spec-cell"><small>Clinical Track</small><strong>15+ Years in EC1 London</strong></div><div class="swiss-spec-cell"><small>Extended Hours</small><strong>Saturday Morning Slots 09:00–14:00</strong></div></div><div class="pill-facts" style="display:none;">
           <span class="pill-fact">3-min walk from Old Street Tube</span>
           <span class="pill-fact">15+ Years in EC1</span>
           <span class="pill-fact">Saturday Morning Slots</span>
@@ -330,7 +451,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
 
       <div class="clinic-figure">
         <div class="clinic-photo">
-          <img src="../../assets/photos/dental_clinic_2.jpg" alt="Consultant-led cosmetic dentistry in action at Old Street Dental Clinic London" width="1280" height="853" loading="eager" fetchpriority="high" decoding="async" />
+          <img class="hero-panorama" src="../../assets/photos/dental_clinic_2.jpg" alt="Consultant-led cosmetic dentistry suite concept at Old Street EC1" width="1280" height="548" loading="eager" fetchpriority="high" decoding="async" />
         </div>
         <div class="slot-float">
           <small>Quick City Booking</small>
@@ -341,6 +462,25 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
             <button type="button" class="mini-slot" data-quick-slot="Saturday (09:00-14:00)">Saturday AM</button>
             <button type="button" class="mini-slot" data-quick-slot="Same-Day Urgent Care">Same-Day Urgent</button>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-dark-clinical swiss-spec" id="practice">
+    <div class="wrap story-grid">
+      <div class="story-photo" style="display:grid;gap:12px;"><img src="../../assets/photos/dental_clinic_1.jpg" alt="Modern sunlit treatment room concept" width="1280" height="853" loading="lazy" decoding="async" style="height:200px;border-radius:16px;object-fit:cover;" />
+        <img src="../../assets/photos/dental_smile.jpg" alt="Dental check-up and consultation at Old Street Dental Clinic in EC1" width="1280" height="848" loading="lazy" decoding="async" />
+      </div>
+      <div>
+        <div class="eyebrow">85 Old Street, Central London</div>
+        <h2 class="sec-h2">Punctual Appointments for City &amp; EC1 Schedules</h2>
+        <p class="sec-sub">Led operationally by Practice Manager Natalia Rachkovska-Radu, our team focuses on punctual appointments, digital 3D scanning instead of messy impressions, and plain-English treatment planning so you never feel rushed.</p>
+        <div class="visit-strip">
+          <div class="visit-card"><small>Clinic Address</small><strong>85 Old Street, London EC1</strong></div>
+          <div class="visit-card"><small>Nearest Station</small><strong>Old Street Tube (3-min walk)</strong></div>
+          <div class="visit-card"><small>Opening Hours</small><strong>Mon-Fri 08:30-18:00 · Sat 09:00-14:00</strong></div>
+          <div class="visit-card"><small>Direct Reception</small><strong><a href="tel:+442072535982">020 7253 5982</a></strong></div>
         </div>
       </div>
     </div>
@@ -389,10 +529,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
           <form class="form-stack" id="osBookingForm">
             <div>
               <label for="osService">Treatment Focus</label>
-              <select id="osService" name="service">
-                <option value="New Patient Consultation">New Patient Consultation</option><option value="Dental Implants">Dental Implants</option><option value="Invisalign Clear Aligners">Invisalign Clear Aligners</option><option value="Porcelain Veneers">Porcelain Veneers</option><option value="Teeth Whitening">Teeth Whitening</option><option value="Crowns &amp; Bridges">Crowns &amp; Bridges</option><option value="Wellness Exam &amp; Airflow Hygiene">Wellness Exam &amp; Airflow Hygiene</option>
-                <option value="Emergency Dental Care">Emergency Dental Care</option>
-              </select>
+              <input type="hidden" id="osService" name="service" value="New Patient Consultation" /><div class="sf-choice-group" role="radiogroup" aria-label="service" data-target-input="osService"><button type="button" class="sf-choice-btn is-active" role="radio" aria-checked="true" data-value="New Patient Consultation">New Patient Consultation</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Dental Implants">Dental Implants</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Invisalign Clear Aligners">Invisalign Clear Aligners</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Porcelain Veneers">Porcelain Veneers</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Teeth Whitening">Teeth Whitening</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Crowns &amp; Bridges">Crowns &amp; Bridges</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Wellness Exam &amp; Airflow Hygiene">Wellness Exam &amp; Airflow Hygiene</button><button type="button" class="sf-choice-btn" role="radio" aria-checked="false" data-value="Emergency Dental Care">Emergency Dental Care</button></div>
             </div>
             <div>
               <label for="osSlotInput">Selected Time Window</label>
@@ -422,25 +559,6 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
     </div>
   </section>
 
-  <section class="band band-soft" id="practice">
-    <div class="wrap story-grid">
-      <div class="story-photo">
-        <img src="../../assets/photos/dental_smile.jpg" alt="Dental check-up and consultation at Old Street Dental Clinic in EC1" width="1280" height="848" loading="lazy" decoding="async" />
-      </div>
-      <div>
-        <div class="eyebrow">85 Old Street, Central London</div>
-        <h2 class="sec-h2">Punctual Appointments for City &amp; EC1 Schedules</h2>
-        <p class="sec-sub">Led operationally by Practice Manager Natalia Rachkovska-Radu, our team focuses on punctual appointments, digital 3D scanning instead of messy impressions, and plain-English treatment planning so you never feel rushed.</p>
-        <div class="visit-strip">
-          <div class="visit-card"><small>Clinic Address</small><strong>85 Old Street, London EC1</strong></div>
-          <div class="visit-card"><small>Nearest Station</small><strong>Old Street Tube (3-min walk)</strong></div>
-          <div class="visit-card"><small>Opening Hours</small><strong>Mon-Fri 08:30-18:00 · Sat 09:00-14:00</strong></div>
-          <div class="visit-card"><small>Direct Reception</small><strong><a href="tel:+442072535982">020 7253 5982</a></strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   
 <section class="faq-section" id="faq" aria-labelledby="faqTitle">
   <div class="wrap">
@@ -455,7 +573,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
 
 <footer>
   <div class="wrap foot-row">
-    <span>&copy; 2026 Old Street Dental Clinic &middot; 85 Old Street, London EC1</span>
+    <span>Independent Concept Preview by Aslan Gomma (spec demo for Old Street Dental Clinic &middot; 85 Old Street, London EC1)</span>
     <span>@oldstreetdentalclinic.osdc &middot; 020 7253 5982</span>
   </div>
 </footer>
@@ -471,26 +589,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13.5px; 
   var CFG = {"slug": "old-street-dental-london-uk", "business": "Old Street Dental Clinic", "email": "info@oldstreetdentalclinic.co.uk", "whatsapp": "447868877923", "phoneHref": "tel:+442072535982", "phoneDisplay": "020 7253 5982"};
   
 async function submitLeadToApi(payload) {
-  var apiUrl = (typeof window !== "undefined" && window.LEAD_API_URL) ? window.LEAD_API_URL : "http://127.0.0.1:8790/api/lead";
-  var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
-  var timer = controller ? setTimeout(function () { controller.abort(); }, 3000) : null;
-  try {
-    var resp = await fetch(apiUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(payload),
-      signal: controller ? controller.signal : undefined
-    });
-    if (timer) clearTimeout(timer);
-    if (!resp.ok) throw new Error("HTTP " + resp.status);
-    var data = await resp.json();
-    var code = data.confirmation_code || data.confirmation_id || data.code || data.id || ("BK-" + Math.random().toString(36).slice(2, 8).toUpperCase());
-    return { ok: true, mode: "api", refId: String(code), data: data };
-  } catch (_err) {
-    if (timer) clearTimeout(timer);
-    var fallbackCode = "REQ-" + Date.now().toString(36).slice(-5).toUpperCase();
-    return { ok: false, mode: "direct", refId: fallbackCode };
-  }
+  var previewCode = "DEMO-" + Date.now().toString(36).slice(-5).toUpperCase();
+  return { ok: true, mode: "preview", refId: previewCode, data: payload };
 }
 
 
@@ -589,6 +689,41 @@ async function submitLeadToApi(payload) {
       btn.textContent = prev;
     });
   }
+})();
+
+(function(){
+
+  document.querySelectorAll('.sf-choice-group').forEach(function (grp) {
+    var targetId = grp.getAttribute('data-target-input');
+    var hiddenInput = targetId ? document.getElementById(targetId) : null;
+    if (!hiddenInput) return;
+    function syncBtns(val) {
+      grp.querySelectorAll('.sf-choice-btn').forEach(function (b) {
+        var on = b.getAttribute('data-value') === val;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    }
+    grp.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.sf-choice-btn');
+      if (!btn) return;
+      var v = btn.getAttribute('data-value') || '';
+      hiddenInput.value = v;
+      syncBtns(v);
+      hiddenInput.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    hiddenInput.addEventListener('change', function () {
+      syncBtns(hiddenInput.value);
+    });
+    var origDesc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+    if (origDesc && origDesc.set) {
+      Object.defineProperty(hiddenInput, 'value', {
+        get: function () { return origDesc.get.call(this); },
+        set: function (v) { origDesc.set.call(this, v); syncBtns(String(v)); }
+      });
+    }
+  });
+
 })();
 </script>
 </body>
