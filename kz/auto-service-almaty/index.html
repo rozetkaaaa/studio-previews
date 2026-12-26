@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-build="v12-20261226" lang="ru">
+<html data-build="v13-20261226" lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -40,8 +40,8 @@
   --accent: #128534;
   --accent-hover: #0E6B29;
   --amber: #E8A20B;
-  --wa: #178E48;
-  --wa-hover: #12733A;
+  --wa: #15803d;
+  --wa-hover: #166534;
   --font-display: 'Manrope', 'Segoe UI', sans-serif;
   --font-body: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
 }
@@ -858,6 +858,39 @@ recalc();
     );
   }
 
+  function showDemoToast(isRu, biz) {
+    var existing = document.getElementById("sfDemoPreviewToast");
+    if (!existing) {
+      existing = document.createElement("div");
+      existing.id = "sfDemoPreviewToast";
+      existing.setAttribute("role", "status");
+      existing.setAttribute("aria-live", "polite");
+      existing.style.cssText =
+        "position:fixed;right:16px;bottom:16px;z-index:99999;max-width:360px;background:#0f172a;color:#f8fafc;border:1px solid rgba(148,163,184,0.35);border-radius:12px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,0.45);font-family:system-ui,-apple-system,sans-serif;font-size:13.5px;line-height:1.45;";
+      document.body.appendChild(existing);
+    }
+    var head = isRu
+      ? "Демо-превью · Demo Preview Only"
+      : "Demo Preview Only · Unaffiliated Concept";
+    var desc = isRu
+      ? "Независимое концепт-превью от Aslan Gomma. Прямые звонки, письма и чаты в " + biz + " отключены. Для заказа рабочего сайта напишите Aslan Gomma:"
+      : "Independent concept preview by Aslan Gomma. Direct calls, emails, and chats to " + biz + " are disabled. Contact Aslan Gomma to commission a live site:";
+    existing.innerHTML =
+      '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px;">' +
+      '<strong style="color:#7dd3fc;font-size:13.5px;">' + head + "</strong>" +
+      '<button type="button" aria-label="Close" style="background:transparent;border:0;color:#cbd5e1;cursor:pointer;font-size:18px;line-height:1;padding:0 4px;">&times;</button>' +
+      "</div>" +
+      '<p style="margin:0 0 10px;color:#e2e8f0;font-size:13px;">' + desc + "</p>" +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+      '<a class="sf-preview-cta" href="' + aslanEmail + '" style="display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:8px;background:#38bdf8;color:#0a0d14;font-weight:700;text-decoration:none;font-size:12.5px;">Email Aslan Gomma</a>' +
+      '<a class="sf-preview-cta" href="' + aslanTg + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:8px;background:#1e293b;color:#f8fafc;border:1px solid rgba(148,163,184,0.4);font-weight:700;text-decoration:none;font-size:12.5px;">Telegram @r_rozetka</a>' +
+      "</div>";
+    var closeBtn = existing.querySelector("button");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () { existing.remove(); });
+    }
+  }
+
   function rewriteConfirmPanels() {
     var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
     var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
@@ -942,13 +975,26 @@ recalc();
   }, true);
 
   document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (a) {
+      var href = a.getAttribute("href") || "";
+      if (isThirdPartyHref(href)) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
+        var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
+        biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "эту компанию" : "this business");
+        showDemoToast(isRu, biz);
+        return;
+      }
+    }
     var btn = ev.target && ev.target.closest ? ev.target.closest("button, [type='submit']") : null;
     if (!btn) return;
     var id = (btn.id || "").toLowerCase();
     if (btn.type === "submit" || id.indexOf("submit") !== -1 || id.indexOf("confirm") !== -1 || id.indexOf("send") !== -1) {
       scheduleRewrite();
     }
-  }, false);
+  }, true);
 })();
 
 </script>
