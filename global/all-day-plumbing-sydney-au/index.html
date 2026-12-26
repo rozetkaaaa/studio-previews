@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-build="v11-20261226" lang="en" data-theme="dark" data-archetype="obsidian_kinetic_product">
+<html data-build="v12-20261226" lang="en" data-theme="dark" data-archetype="obsidian_kinetic_product">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -831,39 +831,119 @@ renderEstimate();
 (function () {
   var aslanEmail = "mailto:aslangomma@gmail.com?subject=Concept%20Preview%20Build%20Inquiry";
   var aslanTg = "https://t.me/r_rozetka";
-  document.addEventListener("submit", function (ev) {
-    var form = ev.target;
-    if (!form || form.tagName !== "FORM") return;
-    setTimeout(function () {
-      var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
-      var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
-      biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "компании" : "this business");
-      document.querySelectorAll(".confirm-panel, .lead-confirm, [id$='Confirm'], [id$='Result']").forEach(function (panel) {
-        if (!panel) return;
-        var st = window.getComputedStyle(panel);
-        if (st.display === "none" && !panel.classList.contains("show") && panel.hidden) return;
-        var refEl = panel.querySelector(".ref-pill, [id$='Ref'], .lead-confirm-head");
-        if (refEl) {
-          refEl.textContent = isRu
-            ? "Демо-превью · заявка не отправлена"
-            : "Demo Preview Only · Nothing Sent";
+  var PANEL_SEL = ".confirm-panel, .confirm-box, .lead-confirm, .lead-result, [id$='Confirm'], [id$='Result'], [id$='Confirmation']";
+
+  function buildCtaHtml(isRu) {
+    return (
+      '<a class="btn btn-primary sf-preview-cta" href="' + aslanEmail + '" style="display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border-radius:8px;background:#0f172a;color:#ffffff;font-weight:700;text-decoration:none;border:1px solid #0f172a;">' +
+      (isRu ? "Написать Aslan Gomma (Email)" : "Email Aslan Gomma") +
+      "</a>" +
+      '<a class="btn btn-outline sf-preview-cta" href="' + aslanTg + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 15px;border-radius:8px;background:#f8fafc;color:#0f172a;font-weight:700;text-decoration:none;border:1.5px solid #0f172a;">Telegram @r_rozetka</a>'
+    );
+  }
+
+  function isThirdPartyHref(href) {
+    if (!href) return false;
+    var h = href.toLowerCase();
+    if (h.indexOf("aslangomma@gmail.com") !== -1 || h.indexOf("t.me/r_rozetka") !== -1) return false;
+    return (
+      h.indexOf("mailto:") === 0 ||
+      h.indexOf("tel:") === 0 ||
+      h.indexOf("wa.me") !== -1 ||
+      h.indexOf("whatsapp.com") !== -1
+    );
+  }
+
+  function rewriteConfirmPanels() {
+    var isRu = (document.documentElement.lang || "").toLowerCase().startsWith("ru");
+    var biz = (document.querySelector(".brand-name, .brand-title, .brand") || {}).textContent || "";
+    biz = biz.replace(/\s+/g, " ").trim().slice(0, 60) || (isRu ? "этой компании" : "this business");
+    var titleTxt = isRu
+      ? "Демо-превью · Demo Preview Only · Ничего не отправлено"
+      : "Demo Preview Only · Nothing Sent";
+    var bodyTxt = isRu
+      ? "Это независимое концепт-превью от Aslan Gomma. Данные никуда не отправлялись и не бронировались в " + biz + ". Для заказа рабочего сайта напишите Aslan Gomma напрямую."
+      : "Demo preview only. No data was sent to " + biz + " and no booking was created. To commission a live build like this, contact Aslan Gomma directly.";
+
+    document.querySelectorAll(PANEL_SEL).forEach(function (panel) {
+      if (!panel) return;
+      var st = window.getComputedStyle(panel);
+      if (panel.hidden || (st.display === "none" && !panel.classList.contains("show"))) return;
+
+      var headEl = panel.querySelector(".ref-pill, [id$='Ref'], .lead-confirm-head, .lead-result-head");
+      if (headEl) {
+        var strongInside = headEl.querySelector("strong");
+        if (strongInside) {
+          strongInside.textContent = titleTxt;
+        } else if (headEl.classList.contains("ref-pill")) {
+          headEl.textContent = titleTxt;
+        } else {
+          headEl.textContent = "";
+          var sEl = document.createElement("strong");
+          sEl.textContent = titleTxt;
+          headEl.appendChild(sEl);
         }
-        var msgEl = panel.querySelector("p, [id$='ConfirmMsg']");
-        if (msgEl) {
-          msgEl.textContent = isRu
-            ? "Это независимое концепт-превью от Aslan Gomma. Данные никуда не отправлялись и не бронировались в " + biz + ". Для заказа рабочего сайта напишите Aslan Gomma напрямую."
-            : "Demo preview only. No data was sent to " + biz + " and no booking was created. To commission a live build like this, contact Aslan Gomma directly.";
+      } else {
+        var firstStrong = panel.querySelector("strong");
+        if (firstStrong) {
+          firstStrong.textContent = titleTxt;
+        } else {
+          var badge = document.createElement("strong");
+          badge.className = "ref-pill";
+          badge.textContent = titleTxt;
+          panel.insertBefore(badge, panel.firstChild);
         }
-        var linksEl = panel.querySelector(".confirm-links");
-        if (linksEl) {
-          linksEl.innerHTML =
-            '<a class="btn-primary" href="' + aslanEmail + '" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:8px;">' +
-            (isRu ? "Написать Aslan Gomma (Email)" : "Email Aslan Gomma") +
-            '</a>' +
-            '<a class="btn-outline" href="' + aslanTg + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:8px;">Telegram @r_rozetka</a>';
+      }
+
+      var msgEl = panel.querySelector("p, .lead-result-desc, [id$='ConfirmMsg'], [id$='ConfirmText'], #confirmText");
+      if (msgEl) {
+        msgEl.textContent = bodyTxt;
+      }
+
+      var linksEl = panel.querySelector(".confirm-links, .confirm-actions");
+      if (linksEl) {
+        linksEl.innerHTML = buildCtaHtml(isRu);
+      }
+
+      var hadRemoved = false;
+      panel.querySelectorAll("a[href]").forEach(function (a) {
+        if (a.classList.contains("sf-preview-cta")) return;
+        if (isThirdPartyHref(a.getAttribute("href")) || a.classList.contains("btn-wa")) {
+          hadRemoved = true;
+          a.remove();
         }
       });
-    }, 35);
+
+      if (!linksEl && (hadRemoved || !panel.querySelector(".sf-preview-cta"))) {
+        var wrap = panel.querySelector(".sf-preview-actions");
+        if (!wrap) {
+          wrap = document.createElement("div");
+          wrap.className = "sf-preview-actions";
+          wrap.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;";
+          panel.appendChild(wrap);
+        }
+        wrap.innerHTML = buildCtaHtml(isRu);
+      }
+    });
+  }
+
+  function scheduleRewrite() {
+    setTimeout(rewriteConfirmPanels, 35);
+    setTimeout(rewriteConfirmPanels, 160);
+    setTimeout(rewriteConfirmPanels, 360);
+  }
+
+  document.addEventListener("submit", function (ev) {
+    if (ev.target && ev.target.tagName === "FORM") scheduleRewrite();
+  }, false);
+
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest("button, [type='submit']") : null;
+    if (!btn) return;
+    var id = (btn.id || "").toLowerCase();
+    if (btn.type === "submit" || id.indexOf("submit") !== -1 || id.indexOf("confirm") !== -1 || id.indexOf("send") !== -1) {
+      scheduleRewrite();
+    }
   }, false);
 })();
 

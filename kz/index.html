@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-build="v11-20261226">
+<html lang="ru" data-build="v12-20261226">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -99,9 +99,12 @@ h1 {
 .card-addr { font-size: 12.5px; color: var(--muted); }
 .card-foot { padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; }
 .btn-open {
-  color: #FFFFFF; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-  padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
+  background: #38BDF8; color: #0A0D14; text-shadow: none;
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
+  transition: background 0.15s ease, transform 0.15s ease;
 }
+.btn-open:hover { background: #7DD3FC; transform: translateY(-1px); }
 .foot { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--muted); }
 .foot a { color: var(--ink); display: inline-flex; align-items: center; min-height: 36px; }
 .foot a:hover { text-decoration: underline; }
@@ -169,7 +172,7 @@ h1 {
     <p class="card-desc">Стоматология и имплантация на пр. Аль-Фараби в Алматы</p>
     <div class="card-addr">г. Алматы, пр. Аль-Фараби 13</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #146AA2, #2D903A);" href="./alfa-stom-almaty/">Открыть концепт →</a>
+      <a class="btn-open" href="./alfa-stom-almaty/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="dental" data-city="Астана" data-search="astana dent астана стоматология г. астана, левый берег astana-dent-astana">
@@ -186,7 +189,7 @@ h1 {
     <p class="card-desc">Многопрофильная стоматология Astana Dent на Левом берегу</p>
     <div class="card-addr">г. Астана, Левый берег</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #422DC9, #9C26A1);" href="./astana-dent-astana/">Открыть концепт →</a>
+      <a class="btn-open" href="./astana-dent-astana/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="auto" data-city="Алматы" data-search="автосервис auto-service.kz алматы авто и детейлинг ул. серке кожамкулова, 39, алматы auto-service-almaty">
@@ -203,7 +206,7 @@ h1 {
     <p class="card-desc">Автосервис на Кожамкулова, 39: диагностика и ремонт в Алматы</p>
     <div class="card-addr">ул. Серке Кожамкулова, 39, Алматы</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #0E2A47, #129230);" href="./auto-service-almaty/">Открыть концепт →</a>
+      <a class="btn-open" href="./auto-service-almaty/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="beauty" data-city="Алматы" data-search="barberhouse алматы барбершоп г. алматы, улица берегового 35 barberhouse-almaty">
@@ -220,7 +223,7 @@ h1 {
     <p class="card-desc">Мужские стрижки и уход за бородой в BarberHouse Алматы</p>
     <div class="card-addr">г. Алматы, улица Берегового 35</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #DF9E1C, #4197E7);" href="./barberhouse-almaty/">Открыть концепт →</a>
+      <a class="btn-open" href="./barberhouse-almaty/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="vet" data-city="Алматы" data-search="центр ветеринарной медицины цвм алматы ветеринарная клиника г. алматы, ул. жамакаева 32 cvm-vetklinika-almaty">
@@ -237,7 +240,7 @@ h1 {
     <p class="card-desc">Центр ветеринарной медицины ЦВМ 24/7 в Алматы с 2011 года</p>
     <div class="card-addr">г. Алматы, ул. Жамакаева 32</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #BA3317, #202935);" href="./cvm-vetklinika-almaty/">Открыть концепт →</a>
+      <a class="btn-open" href="./cvm-vetklinika-almaty/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="beauty" data-city="Алматы" data-search="barbershop лесоруб алматы барбершоп г. алматы, пр. жибек-жолы, 37 lesorub-almaty">
@@ -254,7 +257,7 @@ h1 {
     <p class="card-desc">Классический барбершоп на Жибек-Жолы в Алматы</p>
     <div class="card-addr">г. Алматы, пр. Жибек-Жолы, 37</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #EB5E5E, #1BDADA);" href="./lesorub-almaty/">Открыть концепт →</a>
+      <a class="btn-open" href="./lesorub-almaty/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="food" data-city="Алматы" data-search="maki maki алматы суши и доставка алматы, 3-й микрорайон, 29а makimaki-almaty">
@@ -271,7 +274,7 @@ h1 {
     <p class="card-desc">Доставка свежих сетов и пиццы по Алматы до 02:00 ночи</p>
     <div class="card-addr">Алматы, 3-й микрорайон, 29а</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #E4C425, #E65156);" href="./makimaki-almaty/">Открыть концепт →</a>
+      <a class="btn-open" href="./makimaki-almaty/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="food" data-city="Алматы" data-search="mysato sushi алматы суши и доставка г. алматы, центральный район mysato-sushi-almaty">
@@ -288,7 +291,7 @@ h1 {
     <p class="card-desc">Сеты роллов, WOK и горячая пицца с доставкой по Алматы</p>
     <div class="card-addr">г. Алматы, центральный район</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #6092C8, #E8485E);" href="./mysato-sushi-almaty/">Открыть концепт →</a>
+      <a class="btn-open" href="./mysato-sushi-almaty/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="auto" data-city="Астана" data-search="nnn detailing астана детейлинг-центр г. астана, ул. нажимеденова 17 nnn-detailing-astana">
@@ -305,7 +308,7 @@ h1 {
     <p class="card-desc">Детейлинг-центр и оклейка PPF в Астане с гарантией 10 лет</p>
     <div class="card-addr">г. Астана, ул. Нажимеденова 17</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #E8EA52, #4AE638);" href="./nnn-detailing-astana/">Открыть концепт →</a>
+      <a class="btn-open" href="./nnn-detailing-astana/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="auto" data-city="Алматы" data-search="сто serviceauto алматы авто и детейлинг ул. омская 125 а, уг. пр. рыскулова, г. алматы, 050018 serviceauto-almaty">
@@ -322,7 +325,7 @@ h1 {
     <p class="card-desc">СТО ServiceAuto на Омской уг. Рыскулова в Алматы</p>
     <div class="card-addr">ул. Омская 125 А, уг. пр. Рыскулова, г. Алматы, 050018</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #CA1C19, #997033);" href="./serviceauto-almaty/">Открыть концепт →</a>
+      <a class="btn-open" href="./serviceauto-almaty/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="beauty" data-city="Алматы" data-search="star nails алматы салон красоты г. алматы, ул. желтоксан, 129 starnails-almaty">
@@ -339,7 +342,7 @@ h1 {
     <p class="card-desc">Сеть ногтевых студий Star Nails в Алматы с 1998 года</p>
     <div class="card-addr">г. Алматы, ул. Желтоксан, 129</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #6B3A4D, #A17551);" href="./starnails-almaty/">Открыть концепт →</a>
+      <a class="btn-open" href="./starnails-almaty/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="dental" data-city="Астана" data-search="стоматология стоминвест астана стоматология г. астана, ул. сарайшык, 36 stominvest-astana">
@@ -356,7 +359,7 @@ h1 {
     <p class="card-desc">Профессорская стоматологическая клиника «Стоминвест» в Астане</p>
     <div class="card-addr">г. Астана, ул. Сарайшык, 36</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #1669B5, #997033);" href="./stominvest-astana/">Открыть концепт →</a>
+      <a class="btn-open" href="./stominvest-astana/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="beauty" data-city="Астана" data-search="студия красоты sakura астана салон красоты г. астана, ул. иманбаевой, 9 studiosakura-astana">
@@ -373,7 +376,7 @@ h1 {
     <p class="card-desc">Студия красоты Sakura на Иманбаевой, 9 в Астане</p>
     <div class="card-addr">г. Астана, ул. Иманбаевой, 9</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #CC191E, #708B23);" href="./studiosakura-astana/">Открыть концепт →</a>
+      <a class="btn-open" href="./studiosakura-astana/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="vet" data-city="Алматы" data-search="ветеринарная клиника талисман алматы ветеринарная клиника алматы, ауэзова, 145/8 talisman-vetclinic-almaty">
@@ -390,7 +393,7 @@ h1 {
     <p class="card-desc">Круглосуточная ветеринарная клиника «Талисман» в Алматы</p>
     <div class="card-addr">Алматы, Ауэзова, 145/8</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #197472, #E53384);" href="./talisman-vetclinic-almaty/">Открыть концепт →</a>
+      <a class="btn-open" href="./talisman-vetclinic-almaty/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="vet" data-city="Астана" data-search="ветклиника vetspectr астана ветеринарная клиника алексея петрова, 18/1, астана vetspectr-astana">
@@ -407,7 +410,7 @@ h1 {
     <p class="card-desc">Ветклиника VetSpectr в Астане: профилактика, пакеты ухода и выезд врача на дом</p>
     <div class="card-addr">Алексея Петрова, 18/1, Астана</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #12645C, #E54C2A);" href="./vetspectr-astana/">Открыть концепт →</a>
+      <a class="btn-open" href="./vetspectr-astana/">Открыть концепт →</a>
     </div>
   </div>
 </article><article class="site-card" data-niche="food" data-city="Астана" data-search="yummy maki астана суши и доставка г. астана, левый берег yummymaki-astana">
@@ -424,7 +427,7 @@ h1 {
     <p class="card-desc">Свежие сеты и горячая пицца с быстрой доставкой по Астане</p>
     <div class="card-addr">г. Астана, Левый берег</div>
     <div class="card-foot">
-      <a class="btn-open" style="background:linear-gradient(135deg, #EABC53, #EB5E5E);" href="./yummymaki-astana/">Открыть концепт →</a>
+      <a class="btn-open" href="./yummymaki-astana/">Открыть концепт →</a>
     </div>
   </div>
 </article>
