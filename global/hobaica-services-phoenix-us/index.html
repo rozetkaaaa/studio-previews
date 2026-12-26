@@ -665,26 +665,12 @@ var textEl = document.getElementById("confirmText");
 var actEl = document.getElementById("confirmActions");
 var boxEl = document.getElementById("confirmBox");
 
-if (refEl) refEl.textContent = (res.ok ? "Dispatch Logged · Ref " : "Direct Dispatch Request · Ref ") + res.refId;
+if (refEl) refEl.textContent = "Demo Preview Only · Nothing Sent";
 if (textEl) {
-textEl.textContent = res.ok
-? "Thank you, " + name + ". Your " + s.name + " request (" + est.label + ") is logged under reference " + res.refId + "."
-: "Thank you, " + name + ". Send or call your " + s.name + " estimate (" + est.label + ") straight to dispatch:";
+textEl.textContent = "Demo preview only. No data was sent to " + CFG.business + " and no booking was created. To commission a live build like this, contact Aslan Gomma directly.";
 }
 if (actEl) {
-actEl.innerHTML = "";
-var tel = document.createElement("a");
-tel.className = "btn btn-primary";
-tel.href = CFG.phoneHref;
-tel.textContent = "Call " + CFG.phoneDisplay;
-actEl.appendChild(tel);
-if (CFG.email) {
-var ml = document.createElement("a");
-ml.className = "btn btn-outline";
-ml.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent("Service Request: " + s.name + " (" + res.refId + ")") + "&body=" + encodeURIComponent(msg);
-ml.textContent = "Email Dispatch";
-actEl.appendChild(ml);
-}
+actEl.innerHTML = '<a class="btn btn-primary sf-preview-cta" href="mailto:aslangomma@gmail.com?subject=Concept%20Preview%20Build%20Inquiry">Email Aslan Gomma</a><a class="btn btn-outline sf-preview-cta" href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">Telegram @r_rozetka</a>';
 }
 if (boxEl) {
 boxEl.setAttribute("data-confirmation-id", res.refId);
@@ -803,8 +789,8 @@ renderEstimate();
   }
 
   document.addEventListener("submit", function (ev) {
-    if (ev.target && ev.target.tagName === "FORM") scheduleRewrite();
-  }, false);
+    if (ev.target && ev.target.tagName === "FORM") { rewriteConfirmPanels(); scheduleRewrite(); }
+  }, true);
 
   document.addEventListener("click", function (ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest("button, [type='submit']") : null;

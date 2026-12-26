@@ -737,35 +737,12 @@ var textEl = document.getElementById("confirmText");
 var actEl = document.getElementById("confirmActions");
 var boxEl = document.getElementById("confirmBox");
 
-if (refEl) refEl.textContent = (res.ok ? "Appointment Saved · Ref " : "Direct Clinic Request · Ref ") + res.refId;
+if (refEl) refEl.textContent = "Demo Preview Only · Nothing Sent";
 if (textEl) {
-textEl.textContent = res.ok
-? "Thank you, " + name + ". Your " + state.treatment + " request for " + dtVal + " (" + state.slot + ") is saved under reference " + res.refId + "."
-: "Thank you, " + name + ". Confirm your " + state.treatment + " request for " + dtVal + " (" + state.slot + ") directly with reception:";
+textEl.textContent = "Demo preview only. No data was sent to " + CFG.business + " and no booking was created. To commission a live build like this, contact Aslan Gomma directly.";
 }
 if (actEl) {
-actEl.innerHTML = "";
-if (CFG.whatsapp) {
-var wa = document.createElement("a");
-wa.className = "btn btn-primary";
-wa.href = "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(msg);
-wa.target = "_blank";
-wa.rel = "noopener";
-wa.textContent = "Confirm on WhatsApp";
-actEl.appendChild(wa);
-}
-if (CFG.email) {
-var ml = document.createElement("a");
-ml.className = CFG.whatsapp ? "btn btn-outline" : "btn btn-primary";
-ml.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent("Appointment Request: " + state.treatment) + "&body=" + encodeURIComponent(msg);
-ml.textContent = "Email Reception";
-actEl.appendChild(ml);
-}
-var tel = document.createElement("a");
-tel.className = "btn btn-outline";
-tel.href = CFG.phoneHref;
-tel.textContent = "Call " + CFG.phoneDisplay;
-actEl.appendChild(tel);
+actEl.innerHTML = '<a class="btn btn-primary sf-preview-cta" href="mailto:aslangomma@gmail.com?subject=Concept%20Preview%20Build%20Inquiry">Email Aslan Gomma</a><a class="btn btn-outline sf-preview-cta" href="https://t.me/r_rozetka" target="_blank" rel="noopener noreferrer">Telegram @r_rozetka</a>';
 }
 if (boxEl) {
 boxEl.setAttribute("data-confirmation-id", res.refId);
@@ -919,8 +896,8 @@ syncSelectedPill();
   }
 
   document.addEventListener("submit", function (ev) {
-    if (ev.target && ev.target.tagName === "FORM") scheduleRewrite();
-  }, false);
+    if (ev.target && ev.target.tagName === "FORM") { rewriteConfirmPanels(); scheduleRewrite(); }
+  }, true);
 
   document.addEventListener("click", function (ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest("button, [type='submit']") : null;

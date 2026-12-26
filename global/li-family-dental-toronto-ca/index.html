@@ -718,8 +718,8 @@ async function submitLeadToApi(payload) {
   }
 
   document.addEventListener("submit", function (ev) {
-    if (ev.target && ev.target.tagName === "FORM") scheduleRewrite();
-  }, false);
+    if (ev.target && ev.target.tagName === "FORM") { rewriteConfirmPanels(); scheduleRewrite(); }
+  }, true);
 
   document.addEventListener("click", function (ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest("button, [type='submit']") : null;
